@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{3bb2824d-10ae-4bbb-bcb5-6f86dc89bef5}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140457778725904</ptr>
+                <uuid>{270cfe1f-d769-480a-8a3a-85323e7fab60}</uuid>
+                <label>colorize</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: colorize
+//OVE shader_description: This script takes an image as input and desaturates it
+//OVE shader_description: into a gray-scale image. Then a color is applied to the
+//OVE shader_description: gray scale.
+//OVE shader_version: 1.0
+
+//OVE name: input image
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description: input image to be processed
+uniform sampler2D input;
+
+//OVE name: final tone
+//OVE type: COLOR
+//OVE default: RGBA( 0.5,0.4 ,0.1,  1)
+//OVE description: color applied to the grayscale
+uniform vec4 tone;
+
+//OVE name: intensity
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 3.0
+//OVE default: 1.0
+//OVE description: a multiplication factor for the final image. Not very
+//OVE description: useful, but it's one more input
+uniform float intensity;
+
+//OVE name: bypass effect
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE, NOT_KEYFRAMABLE
+//OVE default: false
+//OVE description: when True, the input is passed to output as is.
+uniform bool disable;
+
+// unused variable
+uniform int ove_iteration;
+
+// texture coorinates
+varying vec2 ove_texcoord;
+
+//OVE end
+
+void main(void) {
+
+    vec2 pixel_coord = ove_texcoord;
+    vec4 composite = texture2D( input, pixel_coord);
+
+    if (disable == false)
+    {
+        // make an average of red, green and blue and apply this mean value to
+        // all components. This produces a gray scale.
+        // Then multiply the gray scale for a given color
+        vec4 colorized = vec4( composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
+                                composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
+                                composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
+                                1.0) * tone;
+
+        colorized *= intensity;
+
+        gl_FragColor = colorized;
+    }
+    else
+    {
+        // just pass the input, as is
+        gl_FragColor = composite;
+    }
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="input">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tone">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0.5</track>
+                            <track>0.4000000059604645</track>
+                            <track>0.10000000149011612</track>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.5</key>
+                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.18376106023788452</key>
+                            </track>
+                            <track>
+                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.4000000059604645</key>
+                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.5000001192092896</key>
+                            </track>
+                            <track>
+                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.10000000149011612</key>
+                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.053220901638269424</key>
+                            </track>
+                            <track>
+                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
+                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
+                            </track>
+                        </keyframes>
+                        <csinput></csinput>
+                        <csdisplay></csdisplay>
+                        <csview></csview>
+                        <cslook></cslook>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="intensity">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="disable">
+                    <primary>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="input" element="-1">
+                        <output>140457778743504</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140457778725904">
+                <expanded>0</expanded>
+                <x>-2.30769</x>
+                <y>0</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140457778689312</sequence>
+                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAAB3PwBAAAABfwAAAAAAAAD/QAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAABAMAAAM1AAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAAB3PwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAHXAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAHdAAAAYgAAADoA/////AAAAkUAAASfAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAABfQAAAVsAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABuoAAABOAAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>
