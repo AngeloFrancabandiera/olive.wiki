@@ -93,7 +93,7 @@ We have created a filter that colorize a video. It can be used to make a Black &
 
 ![keyframe_color](/shader/images/keyframe_color.jpg)
 
-## Analysing the script
+## Analyzing the script
 
 Let’s take a step back and try to understand what we have done.
 The purpose of the whole script is to give a value to the gl_FragColor variable: this will become the output of the script. The script operates on red, green and blue (r,g,b) components of the input color and assign a mean value to all of them; this desaturates the input image. After that, the result is multiplied by the color selected by the user.
@@ -129,8 +129,8 @@ Each tag defines an attribute of the uniform that is defined below; when the dec
 + type: defines the type of input. It’s value must be one of the following:
   - TEXTURE an image, a video or the output of another node
   - COLOR a color that can be selected with the color-select widget
-  - FLOAT a floating point value that becomes a spinbox in GUI
-  - INTEGER an integral value that becomes a spinbox in GUI
+  - FLOAT a floating point value that becomes a spin box in GUI
+  - INTEGER an integral value that becomes a spin box in GUI
   - BOOLEAN a true/false value that becomes a checkbox in GUI
 
 Attribute type should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to convert the string in the comment in a value.
@@ -143,7 +143,7 @@ Attribute type should be declared before the ones that are described below becau
 
 If more flags are present, they must be in the same line separated by a space or comma.
 
-+ description: is a breif description of the input. Olive does not use this attribute
++ description: is a brief description of the input. Olive does not use this attribute
 + min: is the minimum value. Applicable for FLOAT or INTEGER types
 + max: is the maximum value. Applicable for FLOAT or INTEGER types
 + default: is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(r,g,b,a), where r, g, b and a are red, green, blue and alpha components in range 0.0 to 1.0.
@@ -151,8 +151,8 @@ If more flags are present, they must be in the same line separated by a space or
 There is a final keyword: end. When a line that begins with //OVE end is found, the parser stops reading the code to find inputs. This can save some time in large scripts where the inputs are all at the begin.
 
 The type of the uniform must be consistent with the type declared in metadata, according to this table:
-
-
+|  |  |
+| :---: | :---: |
 | TEXTURE | sampler2D |
 | COLOR | vec4 |
 | FLOAT | float |
@@ -163,7 +163,7 @@ When you want to add a new input, you may use a code snippet provided by the edi
 
 ![code_snippet](/shader/images/code_snippet.jpg)
 
-A more advanced example
+## A more advanced example
 Let’s add two new inputs to our code. They will not really make out filter more useful, but they will show two kind of inputs. We will add a floating value in range 0 to 3 to increase the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is.
 Click on the beam icon again and paste the following code:
 
@@ -239,129 +239,44 @@ void main(void) {
 }
 ```
 
-As you can see, the GUI is updated as soon as the editor is closed with the controls of the new inputs. When any of the inputs is changed, the cache is invalidated and the ouput is produced.
+As you can see, the GUI is updated as soon as the editor is closed with the controls of the new inputs. When any of the inputs is changed, the cache is invalidated and the output is produced.
 
 ![output_invalidated](/shader/images/output_invalidated.jpg)
 
 ## Errors in metadata
 Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so Olive can not detect if minimum, maximum and default attributes are applicable.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+![typo](/shader/images/typo.jpg)
 
 When you close the editor, the following message box shows:
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+![error_message_box](/shader/images/error_message_box.jpg)
 
 As you can see, you are warned that the type of input is invalid and, as a consequence, “min” and “max” attributes loose sense. For each error, the line number is shown.
 
 Nevertheless, Olive will use other inputs and the GUI is updated: there is one input missing.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+![wrong_input](/shader/images/wrong_input.jpg)
 
 (You may also have noticed that we can’t see the keyframes for the color input that is still valid, (although they are still working), but this is just a bug to be fixed).
 
-You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black ouput and suspect this is due to an error in the shader code, you shuld launch Olive from the command line and reopen the project: there you will see any error in the shader code.
+You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect this is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
 
 
-
-Share your filter
-
+# Share your filter
 
 As the filter that you’ve just created is very cool, I expect you to feel the urge to:
 
-save it, so you can reuse it in other projects
-
-share it with all other Olive users, so that anyone can use it for free and thus make Olive more featureful
+- save it, so you can reuse it in other projects
+- share it with all other Olive users, so that anyone can use it for free and thus make Olive more featureful
 
 One possible way is to save the shader as a text file but the users of your filter will likely be video makers and not GLSL programmers, so they don’t want to deal with code. A better way is to copy the full node. If you click on your shader node from the node editor and hit CTRL+C, (or “copy” from menu), you can paste the node in a text editor.
 
+![copy_node](/shader/images/copy_node.jpg)
 
+This is the result (in linked file):
 
+[node_copy_text](shader/node_copy_text.xml)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-This is the result (in attached file):
-
-
-
-TBD !!!
-
-
-
-This XML file holds the shader code as an XML tag. You can save this file, or send it by email or post it on a forum. You may also upoad it in the database of Olive filters, where users can search (by name or by the description) if someone has implemented a filter that you may need, but unfortunately such database does not exist.
-
-
-
+This XML file holds the shader code as an XML tag. You can save this file, or send it by email or post it on a forum. You may also upload it in the database of Olive filters, where users can search (by name or by the description) if someone has implemented a filter that you may need, but unfortunately such database does not exist.
 
