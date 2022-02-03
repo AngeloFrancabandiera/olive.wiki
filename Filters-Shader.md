@@ -22,12 +22,12 @@ Let's start with an example. Let's:
 
 Inside the node editor, right click and select, from context menu: filters > shader.
 
-![menu filter shader](/shader/images/menuFilterShader.jpg)
+![menu filter shader](./shader/images/menuFilterShader.jpg)
 
 A new node will show with no connectable inputs.
 If you watch the node parameters, you will see a non-connectable input named Shader code. This is a text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon).
 
-![before editing](/shader/images/beforeEditing.jpg)
+![before editing](./shader/images/beforeEditing.jpg)
 
 As soon as you click 'edit' button, a code editor will show.
 Now, just trust me and paste the following code. We will dig it later.
@@ -80,18 +80,18 @@ void main(void) {
 Click “OK” button, so the code editor hides.
 By closing the editor, the code is parsed. The node has now the label “colorize” and the node gains two new inputs:
 
-![colorize two inputs](/shader/images/colorizeTwoInputs.jpg)
+![colorize two inputs](./shader/images/colorizeTwoInputs.jpg)
 
 - `input image` is a texture, i.e. you can connect the output of another node or an image or a video;
 - `final tone` is a color that can be set by the color picker dialog;
 
 Let's connect the input to the output of a video node and keep the default `final tone`. The result is:
 
-![output_1](/shader/images/output_1.jpg)
+![output_1](./shader/images/output_1.jpg)
 
-We have created a filter that colorize a video. It can be used to make a Black & White effect or the so called sepia tone. The “final tone” input can be keyframed so that it changes over time.
+We have created a filter that colorize a video. It can be used to make a Black & White effect or the so called sepia tone. The “final tone” input can be key-framed so that it changes over time.
 
-![keyframe_color](/shader/images/keyframe_color.jpg)
+![keyframe_color](./shader/images/keyframeColor.jpg)
 
 ## Analyzing the script
 
@@ -100,7 +100,7 @@ The purpose of the whole script is to give a value to the gl_FragColor variable:
 
 If we look at the source code in editor, we can see that commented lines can have two different colors. Regular comments are in light green; Olive special comments are in bluish green. Olive comments all start with //OVE , but it is not enough to start with //OVE to be highlighted as Olive comments.
 
-![editor](/shader/images/editor.jpg)
+![editor](./shader/images/editor.jpg)
 
 The tag must be followed by one of the following keywords:
 
@@ -161,7 +161,7 @@ The type of the uniform must be consistent with the type declared in metadata, a
 
 When you want to add a new input, you may use a code snippet provided by the editor. As the following picture shows, from menu Edit>Add input, you can add a snippet with all the attributes supported by a given type of input.
 
-![code_snippet](/shader/images/code_snippet.jpg)
+![code_snippet](./shader/images/codeSnippet.jpg)
 
 ## A more advanced example
 Let’s add two new inputs to our code. They will not really make out filter more useful, but they will show two kind of inputs. We will add a floating value in range 0 to 3 to increase the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is.
@@ -241,24 +241,23 @@ void main(void) {
 
 As you can see, the GUI is updated as soon as the editor is closed with the controls of the new inputs. When any of the inputs is changed, the cache is invalidated and the output is produced.
 
-![output_invalidated](/shader/images/output_invalidated.jpg)
+![output_invalidated](./shader/images/outputInvalidated.jpg)
+
 
 ## Errors in metadata
 Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so Olive can not detect if minimum, maximum and default attributes are applicable.
 
-![typo](/shader/images/typo.jpg)
+![typo](./shader/images/typo.jpg)
 
 When you close the editor, the following message box shows:
 
-![error_message_box](/shader/images/error_message_box.jpg)
+![error_message_box](./shader/images/errorMessageBox.jpg)
 
 As you can see, you are warned that the type of input is invalid and, as a consequence, “min” and “max” attributes loose sense. For each error, the line number is shown.
 
 Nevertheless, Olive will use other inputs and the GUI is updated: there is one input missing.
 
-![wrong_input](/shader/images/wrong_input.jpg)
-
-(You may also have noticed that we can’t see the keyframes for the color input that is still valid, (although they are still working), but this is just a bug to be fixed).
+![wrong_input](./shader/images/wrongInput.jpg)
 
 You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect this is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
 
@@ -272,11 +271,11 @@ As the filter that you’ve just created is very cool, I expect you to feel the 
 
 One possible way is to save the shader code as a text file but the users of your filter will likely be video makers and not GLSL programmers, so they don’t want to deal with code. A better way is to copy the full node. If you click on your Shader node from the node editor and hit CTRL+C, (or “copy” from menu), you can paste the node in a text editor.
 
-![copy_node](/shader/images/copy_node.jpg)
+![copy_node](./shader/images/copyNode.jpg)
 
 This is the result (in linked file):
 
-[node_copy_text](shader/node_copy_text.xml)
+[node_copy_text](./shader/colorize_node.xml)
 
-This XML file holds the shader code as an XML tag. You can save this file, or send it by email or post it on a forum. You may also upload it in the database of Olive filters, where users can search (by name or by the description) if someone has implemented a filter that you may need, but unfortunately such database does not exist.
+The same text can be pasted in the node editor in another project to create a clone of the original node. This XML text holds the shader code as one of its XML tags. You can save this in a file, or send it by email or post it on a forum. You may also upload it in the database of Olive filters, where users can search (by name or by the description) if someone has implemented a filter that they need, but unfortunately such database does not exist.
 
