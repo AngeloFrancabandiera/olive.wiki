@@ -1,6 +1,6 @@
 # Shader node in Olive 0.2
 
-In this wiki you will learn to create a shader inside Olive video editor and how to integrate it with the node system. Shaders are based on GLSL language and allow to create video effects that are not built-in in Olive.
+In this wiki you will learn how to create a shader inside Olive video editor and how to integrate it with the node system. Shaders are based on GLSL language and allow to create video effects that are not built-in in Olive.
 
 The GLSL shading language is a C-style language for composing and elaborating images and videos. If you are new to GLSL language, please visit: https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language and https://en.wikipedia.org/wiki/OpenGL_Shading_Language.
 
@@ -20,12 +20,12 @@ Let's start with an example. Let's:
 - drag the footage on the timeline and click over the generated clip
 - go the node editor
 
-Inside the node editor, right click and select, from context menu: filters > shader.
+Inside the node editor, right click and select, from context menu: Filter > Shader.
 
 ![menu filter shader](./shader/images/menuFilterShader.jpg)
 
 A new node will show with no connectable inputs.
-If you watch the node parameters, you will see a non-connectable input named Shader code. This is a text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon).
+If you watch the node parameters pane, you will see a non-connectable input named Shader code. This is a text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon).
 
 ![before editing](./shader/images/beforeEditing.jpg)
 
@@ -78,7 +78,7 @@ void main(void) {
 ```
 
 Click “OK” button, so the code editor hides.
-By closing the editor, the code is parsed. The node has now the label “colorize” and the node gains two new inputs:
+When the editor is closed, the code is parsed. The node has now the label “colorize” and it has two new inputs:
 
 ![colorize two inputs](./shader/images/colorizeTwoInputs.jpg)
 
@@ -89,20 +89,20 @@ Let's connect the input to the output of a video node and keep the default `fina
 
 ![output_1](./shader/images/output_1.jpg)
 
-We have created a filter that colorize a video. It can be used to make a Black & White effect or the so called sepia tone. The “final tone” input can be key-framed so that it changes over time.
+We have created a filter that colorizes a video. It can be used to make a Black & White effect or the so called sepia tone. The `final tone` input can be key-framed so that it changes over time.
 
 ![keyframe_color](./shader/images/keyframeColor.jpg)
 
 ## Analyzing the script
 
 Let’s take a step back and try to understand what we have done.
-The purpose of the whole script is to give a value to the gl_FragColor variable: this will become the output of the script. The script operates on red, green and blue (r,g,b) components of the input color and assign a mean value to all of them; this desaturates the input image. After that, the result is multiplied by the color selected by the user.
+The purpose of the whole script is to give a value to the `gl_FragColor` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
 
-If we look at the source code in editor, we can see that commented lines can have two different colors. Regular comments are in light green; Olive special comments are in bluish green. Olive comments all start with //OVE , but it is not enough to start with //OVE to be highlighted as Olive comments.
+If we look at the source code in editor, we can see that commented lines can have two different colors. Regular comments are in light green; Olive special comments are in bluish green. Olive comments all start with `//OVE` , but it is not enough to start with `//OVE` to be highlighted as Olive comments.
 
 ![editor](./shader/images/editor.jpg)
 
-The tag must be followed by one of the following keywords:
+Highlighted comments are the ones where OVE tag is followed by one of the following keywords:
 
 - **shader_name**:
 - **shader_description**:
@@ -119,26 +119,27 @@ The tag must be followed by one of the following keywords:
 (note the colon at the end of the keyword).
 
 The first three keywords refer to the whole shader:
-+ **shader_name** is the name of the filter that the shader implements; this will become the name of the node in the project.
++ **shader_name** is the name of the filter that the shader implements; this will become the label of the node in the project.
 + **shader_description** is a description of what the filter does. Currently, this is not used by the application but may be useful if the code is shared.
 + **shader_version** can be used if the shader code evolves, but currently is not used by the application.
 
-The other keywords are used to define a uniform, i.e. a variable that will be exported as an input in the GUI. If you want to know what exactly an uniform is, please see: https://www.khronos.org/opengl/wiki/Uniform_(GLSL)
-Each tag defines an attribute of the uniform that is defined below; when the declaration of a uniform is found, these attributes are applied to such uniform and, after that, they are reset.
+The other keywords are used to set the attributes of a *uniform*, i.e. a variable that will be exported as an input in the GUI. If you want to know what exactly an *uniform* is, please see: https://www.khronos.org/opengl/wiki/Uniform_(GLSL) .
+
+Each tag defines an attribute of the *uniform* that is defined below; when the declaration of a *uniform* is found, these attributes are applied to it and, after that, they are reset.
 + **name** is the “human name” of the input, i.e. the name that the GUI will show in node parameter view. Currently, it is not possible to translate this name in a local language.
 + **type** defines the type of input. It’s value must be one of the following:
-  - TEXTURE an image, a video or the output of another node
-  - COLOR a color that can be selected with the color-select widget
-  - FLOAT a floating point value that becomes a spin box in GUI
-  - INTEGER an integral value that becomes a spin box in GUI
-  - BOOLEAN a true/false value that becomes a checkbox in GUI
+  - TEXTURE: an image, a video or the output of another node
+  - COLOR: a color that can be selected with the color-select widget
+  - FLOAT: a floating point value that becomes a spin box in GUI
+  - INTEGER: an integral value that becomes a spin box in GUI
+  - BOOLEAN: a true/false value that becomes a checkbox in GUI
 
-Attribute type should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to convert the string in the comment in a value.
+Attribute **type** should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to be converted in a value.
 
 + **flag** specifies some features of the input. Values can be:
   - ARRAY means that the input is actually a set of inputs
-  - NOT_CONNECTABLE means that the input can be set in the parameter view window, but it is not an input of the node in the node editor. Using this flag make your node more usable and keep the node editor interface neat.
-  - NOT_KEYFRAMABLE means that the value can’t change over time
+  - NOT_CONNECTABLE means that the input can be set in the parameter view pane, but it is not an input of the node in the node editor. Using this flag makes your node more usable and keeps the node editor interface neat.
+  - NOT_KEYFRAMABLE means that the value of this input can’t change over time
   - HIDDEN means that the input is not shown either in node editor or in parameter view pane
 
 If more flags are present, they must be in the same line separated by a space or comma.
@@ -148,7 +149,7 @@ If more flags are present, they must be in the same line separated by a space or
 + **max** is the maximum value. Applicable for FLOAT or INTEGER types
 + **default** is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(*r*,*g*,*b*,*a*), where *r*, *g*, *b* and *a* are red, green, blue and alpha components in range 0.0 to 1.0.
 
-There is a final keyword: end. When a line that begins with `//OVE end` is found, the parser stops reading the code to find inputs. This can save some time in large scripts where the inputs are all at the begin.
+There is a final keyword: end. When a line that begins with `//OVE end` is found, the parser stops reading the code to find inputs. This can save some time in large scripts where all the inputs are  at the begin.
 
 The type of the uniform must be consistent with the type declared in metadata, according to this table:
 |  |  |
@@ -164,8 +165,8 @@ When you want to add a new input, you may use a code snippet provided by the edi
 ![code_snippet](./shader/images/codeSnippet.jpg)
 
 ## A more advanced example
-Let’s add two new inputs to our code. They will not really make out filter more useful, but they will show two kind of inputs. We will add a floating value in range 0 to 3 to increase the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is.
-Click on the beam icon again and paste the following code:
+Let’s add two new inputs to our shader. They will not really make our filter more useful, but they will show two kinds of input. We will add a floating value in range 0 to 3 to increase or decrease the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is.
+Click on the beam icon again and replace the code with the following:
 
 ```C
 //OVE shader_name: colorize
@@ -239,13 +240,13 @@ void main(void) {
 }
 ```
 
-As you can see, the GUI is updated as soon as the editor is closed with the controls of the new inputs. When any of the inputs is changed, the cache is invalidated and the output is produced.
+As you can see, the GUI is updated as soon as the editor is closed with the controls for the new inputs. When any of the inputs is changed, the cache is invalidated and the output is produced.
 
 ![output_invalidated](./shader/images/outputInvalidated.jpg)
 
 
 ## Errors in metadata
-Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so Olive can not detect if minimum, maximum and default attributes are applicable.
+Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable.
 
 ![typo](./shader/images/typo.jpg)
 
@@ -259,7 +260,7 @@ Nevertheless, Olive will use other inputs and the GUI is updated: there is one i
 
 ![wrong_input](./shader/images/wrongInput.jpg)
 
-You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect this is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
+You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect it is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
 
 
 ## Share your filter
@@ -269,13 +270,13 @@ As the filter that you’ve just created is very cool, I expect you to feel the 
 - save it, so you can reuse it in other projects
 - share it with all other Olive users, so that anyone can use it for free and thus make Olive more featureful
 
-One possible way is to save the shader code as a text file but the users of your filter will likely be video makers and not GLSL programmers, so they don’t want to deal with code. A better way is to copy the full node. If you click on your Shader node from the node editor and hit CTRL+C, (or “copy” from menu), you can paste the node in a text editor.
+One possible way would be to save the shader code as a text file, but the users of your filter will likely be video makers and not GLSL programmers, so they don’t want to deal with code. A better way is to copy the full node. If you click on your Shader node from the node editor and hit CTRL+C, (or “copy” from menu), you have copied the node as an XML fragments, that you can paste in a text editor.
 
 ![copy_node](./shader/images/copyNode.jpg)
 
-This is the result (in linked file):
+Just for reference, this is the result (in linked file):
 
 [node_copy_text](./shader/colorize_node.xml)
 
-The same text can be pasted in the node editor in another project to create a clone of the original node. This XML text holds the shader code as one of its XML tags. You can save this in a file, or send it by email or post it on a forum. You may also upload it in the database of Olive filters, where users can search (by name or by the description) if someone has implemented a filter that they need, but unfortunately such database does not exist.
+The same text can be pasted in the node editor in another project to create a clone of the original node. This XML text holds the shader code as one of its XML tags. You can save this in a file, or send it by email or post it on a forum. You may also upload it in the official Olive filters database, where users can search (by name or by description) if someone has implemented a filter that they need, but unfortunately such database does not exist.
 
