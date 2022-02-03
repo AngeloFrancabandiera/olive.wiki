@@ -82,10 +82,10 @@ By closing the editor, the code is parsed. The node has now the label “coloriz
 
 ![colorize two inputs](/shader/images/colorizeTwoInputs.jpg)
 
-- "input image" is a texture, i.e. you can connect the output of another node or an image or a video;
-- "final tone" is a color that can be set by the color picker dialog;
+- `input image` is a texture, i.e. you can connect the output of another node or an image or a video;
+- `final tone` is a color that can be set by the color picker dialog;
 
-Let's connect the input to a sample video and keep the default color. The result is:
+Let's connect the input to the output of a video node and keep the default `final tone`. The result is:
 
 ![output_1](/shader/images/output_1.jpg)
 
@@ -104,29 +104,29 @@ If we look at the source code in editor, we can see that commented lines can hav
 
 The tag must be followed by one of the following keywords:
 
-- shader_name:
-- shader_description:
-- shader_version:
-- name:
-- type:
-- flag:
-- description:
-- min:
-- max:
-- default:
-- end:
+- **shader_name**:
+- **shader_description**:
+- **shader_version**:
+- **name**:
+- **type**:
+- **flag**:
+- **description**:
+- **min**:
+- **max**:
+- **default**:
+- **end**:
 
 (note the colon at the end of the keyword).
 
 The first three keywords refer to the whole shader:
-+ shader_name is the name of the filter that the shader implements; this will become the name of the node in the project.
-+ shader_description is a description of what the filter does. Currently, this is not used by the application but may be useful if the code is shared.
-+ shader_version can be used if the shader code evolves, but currently is not used by the application.
++ **shader_name** is the name of the filter that the shader implements; this will become the name of the node in the project.
++ **shader_description** is a description of what the filter does. Currently, this is not used by the application but may be useful if the code is shared.
++ **shader_version** can be used if the shader code evolves, but currently is not used by the application.
 
 The other keywords are used to define a uniform, i.e. a variable that will be exported as an input in the GUI. If you want to know what exactly an uniform is, please see: https://www.khronos.org/opengl/wiki/Uniform_(GLSL)
 Each tag defines an attribute of the uniform that is defined below; when the declaration of a uniform is found, these attributes are applied to such uniform and, after that, they are reset.
-+ name: is the “human name” of the input, i.e. the name that the GUI will show in node parameter view. Currently, it is not possible to translate this name in a local language.
-+ type: defines the type of input. It’s value must be one of the following:
++ **name** is the “human name” of the input, i.e. the name that the GUI will show in node parameter view. Currently, it is not possible to translate this name in a local language.
++ **type** defines the type of input. It’s value must be one of the following:
   - TEXTURE an image, a video or the output of another node
   - COLOR a color that can be selected with the color-select widget
   - FLOAT a floating point value that becomes a spin box in GUI
@@ -135,7 +135,7 @@ Each tag defines an attribute of the uniform that is defined below; when the dec
 
 Attribute type should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to convert the string in the comment in a value.
 
-+ flag: specifies some features of the input. Values can be:
++ **flag** specifies some features of the input. Values can be:
   - ARRAY means that the input is actually a set of inputs
   - NOT_CONNECTABLE means that the input can be set in the parameter view window, but it is not an input of the node in the node editor. Using this flag make your node more usable and keep the node editor interface neat.
   - NOT_KEYFRAMABLE means that the value can’t change over time
@@ -143,12 +143,12 @@ Attribute type should be declared before the ones that are described below becau
 
 If more flags are present, they must be in the same line separated by a space or comma.
 
-+ description: is a brief description of the input. Olive does not use this attribute
-+ min: is the minimum value. Applicable for FLOAT or INTEGER types
-+ max: is the maximum value. Applicable for FLOAT or INTEGER types
-+ default: is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(r,g,b,a), where r, g, b and a are red, green, blue and alpha components in range 0.0 to 1.0.
++ **description** is a brief description of the input. Olive does not use this attribute
++ **min** is the minimum value. Applicable for FLOAT or INTEGER types
++ **max** is the maximum value. Applicable for FLOAT or INTEGER types
++ **default** is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(*r*,*g*,*b*,*a*), where *r*, *g*, *b* and *a* are red, green, blue and alpha components in range 0.0 to 1.0.
 
-There is a final keyword: end. When a line that begins with //OVE end is found, the parser stops reading the code to find inputs. This can save some time in large scripts where the inputs are all at the begin.
+There is a final keyword: end. When a line that begins with `//OVE end` is found, the parser stops reading the code to find inputs. This can save some time in large scripts where the inputs are all at the begin.
 
 The type of the uniform must be consistent with the type declared in metadata, according to this table:
 |  |  |
@@ -263,14 +263,14 @@ Nevertheless, Olive will use other inputs and the GUI is updated: there is one i
 You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect this is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
 
 
-# Share your filter
+## Share your filter
 
 As the filter that you’ve just created is very cool, I expect you to feel the urge to:
 
 - save it, so you can reuse it in other projects
 - share it with all other Olive users, so that anyone can use it for free and thus make Olive more featureful
 
-One possible way is to save the shader as a text file but the users of your filter will likely be video makers and not GLSL programmers, so they don’t want to deal with code. A better way is to copy the full node. If you click on your shader node from the node editor and hit CTRL+C, (or “copy” from menu), you can paste the node in a text editor.
+One possible way is to save the shader code as a text file but the users of your filter will likely be video makers and not GLSL programmers, so they don’t want to deal with code. A better way is to copy the full node. If you click on your Shader node from the node editor and hit CTRL+C, (or “copy” from menu), you can paste the node in a text editor.
 
 ![copy_node](/shader/images/copy_node.jpg)
 
