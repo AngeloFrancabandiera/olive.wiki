@@ -25,17 +25,14 @@ Let's start with an example. Let's:
 
 Inside the node editor, right click and select, from context menu: filters > shader.
 
-[[|menu filter shader]]
+![menu filter shader](/shader/images/menuFilterShader,pjg)
 
 A new node will show with no connectable inputs.
 If you watch the node parameters, you will see a non-connectable input named Shader code. This is a text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon).
 
-
-![]
-
+![before editing](/shader/images/beforeEditing.jpg)
 
 As soon as you click 'edit' button, a code editor will show.
-
 Now, just trust me and paste the following code. We will dig it later.
 
 ```C
@@ -86,9 +83,7 @@ void main(void) {
 Click “OK” button, so the code editor hides.
 By closing the editor, the code is parsed. The node has now the label “colorize” and the node gains two new inputs:
 
-
-![]
-
+![colorize two inputs](/shader/images/colorizeTwoInputs.jpg)
 
 - "input image" is a texture, i.e. you can connect the output of another node or an image or a video;
 - "final tone" is a color that can be set by the color picker dialog;
