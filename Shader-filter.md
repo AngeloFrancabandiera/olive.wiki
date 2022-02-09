@@ -42,7 +42,7 @@ Now, just trust me and paste the following code. We will dig it later.
 //OVE type: TEXTURE
 //OVE flag: NOT_KEYFRAMABLE
 //OVE description: input image to be processed
-uniform sampler2D input;
+uniform sampler2D input_img;
 
 //OVE name: final tone
 //OVE type: COLOR
@@ -61,7 +61,7 @@ varying vec2 ove_texcoord;
 void main(void) {
 
    vec2 pixel_coord = ove_texcoord;
-   vec4 composite = texture2D( input, pixel_coord);
+   vec4 composite = texture2D( input_img, pixel_coord);
 
    // make an average of red, green and blue and apply this mean value to
    // all components. This produces a gray scale.
@@ -179,7 +179,7 @@ Click on the beam icon again and replace the code with the following:
 //OVE type: TEXTURE
 //OVE flag: NOT_KEYFRAMABLE
 //OVE description: input image to be processed
-uniform sampler2D input;
+uniform sampler2D input_img;
 
 //OVE name: final tone
 //OVE type: COLOR
@@ -215,7 +215,7 @@ varying vec2 ove_texcoord;
 void main(void) {
 
    vec2 pixel_coord = ove_texcoord;
-   vec4 composite = texture2D( input, pixel_coord);
+   vec4 composite = texture2D( input_img, pixel_coord);
 
    if (disable == false)
    {
