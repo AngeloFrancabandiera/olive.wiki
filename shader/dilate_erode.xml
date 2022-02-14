@@ -1,0 +1,214 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{381ba625-d820-4b24-b17e-4caef24663e2}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140683667220640</ptr>
+                <uuid>{d6ef7835-7ec6-43c1-aede-ef4b039624c3}</uuid>
+                <label>dilate/erode</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: dilate/erode
+//OVE shader_description: written by Thomas Wilshaw.
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description: input image
+uniform sampler2D tex_in;
+
+//OVE name: method
+//OVE type: SELECTION
+//OVE flag: NOT_KEYFRAMABLE, NOT_CONNECTABLE
+//OVE values: &quot;BOX&quot;, &quot;DISTANCE&quot;
+//OVE values: &quot;GAUSSIAN&quot;
+//OVE default: 1
+//OVE description: algorithm used for process
+uniform int method_in;
+
+//OVE name: size
+//OVE type: INTEGER
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 5
+//OVE description: dilate when &gt;0, erode when &lt;0
+uniform int pixels_in;
+
+//OVE end
+
+uniform vec2 resolution_in;
+
+uniform int ove_iteration;
+
+varying vec2 ove_texcoord;
+
+// Gaussian function uses PI
+#define M_PI 3.1415926535897932384626433832795
+
+float gaussian2(float x, float y, float sigma) {
+    return (1.0/((sigma*sigma)*2.0*M_PI))*exp(-0.5*(((x*x) + (y*y))/(sigma*sigma)));
+}
+
+void main(void) {
+    vec2 pixel_coord;
+    vec2 offset;
+    vec4 sample;
+    vec4 composite;
+
+    int size = int(abs(float(pixels_in)));
+
+    if (pixels_in == 0) {
+        gl_FragColor = texture2D(tex_in, ove_texcoord);
+        return;
+    }
+
+
+    pixel_coord = ove_texcoord;
+
+    // Constants for gaussian method
+    float sigma = float(size) / 2.0;
+    float max_weight = gaussian2(0.0, 0.0, sigma);
+    size*=3;
+
+    // GLSL has no FLOAT_MIN or FLOAT_MAX
+    // Gaussian erode essentially inverts the image, does a gaussian dilate and then
+    // reinverts the image hence there being a special case here for method_in == 2
+    composite = pixels_in &gt; 0 || method_in == 2 ? vec4(-9999.0) : vec4(9999.0);
+    for (int j = -size; j &lt;= size; j++) {
+        for(int i = -size; i &lt;= size; i++) {
+
+            offset.x = float(i) / resolution_in.x;
+            offset.y = float(j) / resolution_in.y;
+
+            if (method_in == 0) { // Box
+                sample = texture2D(tex_in, pixel_coord+offset);
+                if (pixels_in &gt; 0) {
+                    composite = max(sample, composite);
+                } else if (pixels_in &lt; 0) {
+                    composite = min(sample, composite);
+                }
+            } else if (method_in == 1) { // Distance
+                float len = length(offset);
+                float scaled_size = float(size) / length(resolution_in);
+                if (len &lt;= scaled_size){
+                    sample = texture2D(tex_in, pixel_coord+offset);
+                    if (pixels_in &gt; 0) {
+                        composite = max(sample, composite);
+                    } else if (pixels_in &lt; 0) {
+                        composite = min(sample, composite);
+                    }
+                }
+            } else if (method_in == 2) { // Gaussian
+                float weight = gaussian2(float(i), float(j), sigma) / max_weight;
+
+                sample = texture2D(tex_in, pixel_coord+offset);
+                if (pixels_in &gt; 0) {
+                    // weight^2 seems to give a better result
+                    composite = max(sample*weight*weight, composite);
+                } else if (pixels_in &lt; 0) {
+                    composite = max((1.0-sample)*weight*weight, composite);
+                }
+            }
+        }
+    }
+    if (method_in == 2 &amp;&amp; pixels_in &lt; 0) {
+        gl_FragColor = vec4(1.0-composite);
+    } else{
+        gl_FragColor = vec4(composite);
+    }
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex_in">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="method_in">
+                    <primary>
+                        <standard>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="pixels_in">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>10</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex_in" element="-1">
+                        <output>140683667214368</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140683667220640">
+                <expanded>0</expanded>
+                <x>-1.94477</x>
+                <y>0.4</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140683667177904</sequence>
+                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACCvwBAAAABfwAAAAAAAADmQAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA58AAAOZAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABrvwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFMAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFSAAAAYQAAADoA/////AAAAbkAAAUrAAAAmgD////6AAAAAAIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABuoAAABOAAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

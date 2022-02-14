@@ -111,6 +111,7 @@ Olive comments are the ones where OVE tag is followed by one of the following ke
 - **name**:
 - **type**:
 - **flag**:
+- **values**:
 - **description**:
 - **min**:
 - **max**:
@@ -134,6 +135,7 @@ Each tag defines an attribute of the *uniform* that is defined below; when the d
   - FLOAT: a floating point value that becomes a spin box in GUI
   - INTEGER: an integral value that becomes a spin box in GUI
   - BOOLEAN: a true/false value that becomes a checkbox in GUI
+  - SELECTION: an `int` uniform that becomes a combo in GUI. You can specify the entries as a list of strings
 
 Attribute **type** should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to be converted in a value.
 
@@ -145,10 +147,11 @@ Attribute **type** should be declared before the ones that are described below b
 
 If more flags are present, they must be in the same line separated by a space or comma.
 
++ **values** is used to specify the entries of a selection combo box. These are enclosed in double quotes and can be separated by spaces or comma
 + **description** is a brief description of the input. Olive does not use this attribute
 + **min** is the minimum value. Applicable for FLOAT or INTEGER types
 + **max** is the maximum value. Applicable for FLOAT or INTEGER types
-+ **default** is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(*r*,*g*,*b*,*a*), where *r*, *g*, *b* and *a* are red, green, blue and alpha components in range 0.0 to 1.0.
++ **default** is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(*r*,*g*,*b*,*a*), where *r*, *g*, *b* and *a* are red, green, blue and alpha components in range 0.0 to 1.0. For SELECTION, the value must be an integer between 0 and the number of entries of the selection minus 1
 
 There is a final keyword: end. When a line that begins with `//OVE end` is found, the parser stops reading the code to find inputs. This can save some time in large scripts where all the inputs are  at the begin.
 
@@ -161,6 +164,7 @@ The type of the uniform must be consistent with the type declared in metadata, a
 | FLOAT | float |
 | INTEGER | int |
 | BOOLEAN | bool |
+| SELECTION | int |
 
 
 When you want to add a new input, you may use a code snippet provided by the editor. As the following picture shows, from menu Edit>Add input, you can add a snippet with all the attributes supported by a given type of input.
@@ -262,7 +266,24 @@ As you can see, you are warned that the type of input is invalid and, as a conse
 Nevertheless, Olive will use other inputs and the GUI is updated: there is one input missing.
 
 You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect it is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
+Note that line numbers shown in error log differ by 4 (or by 2 on MacOS) from your source code. This is due to the fact that Olive prepends an header to your shader code that is:
 
+```C
+#version 100
+
+precision highp float;
+
+```
+
+and on MacOS is
+
+```C
+#version 120
+
+```
+(note the blank lines).
+
+This has 2 implications: the first is the shift in line numbers in output messages; the second is that you can not specify your own `#version` directive, because it will not be the first statement in the script, as it should be. Also, you should only use features available in version 1.00 of GLSL.
 
 ## Share your filter
 
@@ -291,3 +312,31 @@ When you select external editor, you have to fill two lines. The first is the ex
 The second line is the list of arguments that the editor requires to open a specific file. You must replace the path of the file to be edited by `%FILE` and the line number (if applicable) with `%LINE`.
 With this settings, when you click the beam button for a shader code, a temporary file is created and the external editor is launched with this file. Whenever this file is saved, Olive updates the inputs of the node according to the shader code.
 The temporary file is deleted as soon as Olive quits or when the node is deleted. If your external editor detects that the file does not exist anymore, don't try to save it again with the same name: the link with Olive is broken. Instead, return to Olive and click the edit button again.
+
+If your editor does not have a specific highlight for GLSL language, the one for C/C++ will be decent.
+
+## Example of SELECTION input
+Consider the code in this link, that implements a shader that dilates or erodes a mask as proposed by Thomas Wilshaw:
+
+[dilate_erode.xml](./shader/dilate_erode.xml)
+
+This shader is (or will soon be) built-in in Olive, but suppose you want to make it your own, (for example to make some tweaks). One of the input is a "method", that is a value that can be selected from a set of finite values.
+Here's the snippet of the code:
+
+```C
+//OVE name: method
+//OVE type: SELECTION
+//OVE flag: NOT_KEYFRAMABLE, NOT_CONNECTABLE
+//OVE values: "BOX", "DISTANCE"
+//OVE values: "GAUSSIAN"
+//OVE default: 1
+//OVE description: algorithm used for process
+uniform int method_in;
+
+```
+
+This uniform has type int, but the `//OVE type` is SELECTION. This means that the GUI will show a combo box, (or drop-down menu), with the labels listed in values.
+Values must be enclosed in double quotes. Each value can internally have spaces but not double quotes (there is no escape character to use double quotes internally). Values can be separated by comma or by spaces, (actually, also by anithing else); they can be listed all in the same line or in different lines: in any case, they are numbered from 0 and keep growing as they are found in the same or in another line.
+When you define the default value, use an integer in range 0 to number of items minus one.
+
+![dilate_erode.jpg](./shader/images/dilate_erode.jpg)
