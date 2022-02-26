@@ -342,7 +342,7 @@ When you define the default value, use an integer in range 0 to number of items 
 ![dilate_erode.jpg](./shader/images/dilate_erode.jpg)
 
 ## Stealing stuff from ShaderToy
-Suppose you want a simple brightness/contrast filter and you don't find it in Olive. You don't want to reinvent the wheel so you google for "glsl brightness contrast shader" and one of the first results if from [www.shadertoy.com](www.shadertoy.com).
+Suppose you want a simple brightness/contrast filter and you don't find it in Olive. You don't want to reinvent the wheel so you google for "glsl brightness contrast shader" and one of the first results if from [www.shadertoy.com](https://www.shadertoy.com).
 ShaderToy is a very useful site where you can test your shaders within the web browser. We will discuss now how to port shaders into Olive.
 In [this link](https://www.shadertoy.com/view/XdcXzn) we find the following code:
 
@@ -488,7 +488,7 @@ Here is an example of output (the image on the right):
 ![brightness_contrast](./shader/images/brigthness_constrast.jpg)
 
 
-##One last example
+## One last example
 
 In this example we will show how to pass from an RGB color space to an HSV color space. The shader in this node:
 
