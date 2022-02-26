@@ -50,7 +50,7 @@ uniform bool disable;
 // unused variable
 uniform int ove_iteration;
 
-// texture coorinates
+// pixel coordinates in range [0..1]x[0..1]
 varying vec2 ove_texcoord;
 
 //OVE end

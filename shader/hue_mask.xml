@@ -1,0 +1,272 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{9c659826-c636-4299-8124-38af97d9366c}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94823695559424</ptr>
+                <uuid>{af9e16ec-6ce7-4d58-b6f4-d91e46aead3f}</uuid>
+                <label>Hue filter</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: Hue filter
+//OVE shader_description: Transform an image into a gray scale, except for one color tone.
+//OVE shader_description: Credits to Iñigo Quiles and https://thebookofshaders.com/06/
+//OVE shader_version: 0.1
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description: input image or video
+uniform sampler2D tex_in;
+
+//OVE name: color
+//OVE type: COLOR
+//OVE default: RGBA(0.2, 0.8, 0.2,  1)
+//OVE description: key color to preserve. Works better with high saturation
+uniform vec4 reference;
+
+
+//OVE name: hue span
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 1.0
+//OVE default: 0.2
+//OVE description: tolerance in hue
+uniform float hue_span;
+
+//OVE name: satur. span
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 1.0
+//OVE default: 0.8
+//OVE description: tolerance in saturation
+uniform float saturation_span;
+
+//OVE name: value span
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 1.0
+//OVE default: 0.8
+//OVE description: tolerance in value
+uniform float value_span;
+
+
+//OVE name: show original
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE, NOT_KEYFRAMABLE
+//OVE default: false
+//OVE description: see original image. Useful to pick a color
+uniform bool bypass;
+
+
+//OVE end
+
+// texture coorinates
+varying vec2 ove_texcoord;
+
+// ref: https://thebookofshaders.com/06/
+vec3 rgb2hsb( in vec3 c ){
+    vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+    vec4 p = mix(vec4(c.bg, K.wz),
+                 vec4(c.gb, K.xy),
+                 step(c.b, c.g));
+    vec4 q = mix(vec4(p.xyw, c.r),
+                 vec4(c.r, p.yzx),
+                 step(p.x, c.r));
+    float d = q.x - min(q.w, q.y);
+    float e = 1.0e-10;
+    return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)),
+                d / (q.x + e),
+                q.x);
+}
+
+//  Function from Iñigo Quiles
+//  https://www.shadertoy.com/view/MsS3Wc
+vec3 hsb2rgb( in vec3 c ){
+   vec3 rgb = clamp(abs(mod(c.x*6.0+vec3(0.0,4.0,2.0),
+                             6.0)-3.0)-1.0,
+                             0.0,
+                             1.0 );
+   rgb = rgb*rgb*(3.0-2.0*rgb);
+   return c.z * mix(vec3(1.0), rgb, c.y);
+}
+
+void main(void) {
+
+   // [0]: hue; [1]: saturation; [2]: value;
+   vec3 reference_hsb = rgb2hsb(reference.rgb);
+   vec4 image_in = texture2D( tex_in, ove_texcoord);
+
+   if (bypass) {
+      gl_FragColor = image_in;
+   }
+   else {
+
+      vec3 hsb_texture = rgb2hsb( image_in.rgb);
+
+      float hue_start = max( 0., reference_hsb[0] - hue_span);
+      float hue_end = min( 1., reference_hsb[0] + hue_span);
+
+      float saturation_start = max( 0., reference_hsb[1] - saturation_span);
+      float saturation_end = min( 1., reference_hsb[1] + saturation_span);
+
+      float value_start = max( 0., reference_hsb[2] - value_span);
+      float value_end = min( 1., reference_hsb[2] + value_span);
+
+      // change saturation according to limits. Set to zero if out of range;
+      // use original if in range
+      hsb_texture[1] = min( hsb_texture[1], step( hue_start, hsb_texture[0]) - step( hue_end, hsb_texture[0]));
+      hsb_texture[1] = min( hsb_texture[1], step( saturation_start, hsb_texture[1]) - step( saturation_end, hsb_texture[1]));
+      hsb_texture[1] = min( hsb_texture[1], step( value_start, hsb_texture[1]) - step( value_end, hsb_texture[2]));
+
+      vec3 color = hsb2rgb(hsb_texture);
+
+      gl_FragColor = vec4(color,1.0);
+   }
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex_in">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="reference">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.002725837053731084</track>
+                            <track>0.29750707745552063</track>
+                            <track>0.6200957894325256</track>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                            <track/>
+                            <track/>
+                            <track/>
+                        </keyframes>
+                        <csinput></csinput>
+                        <csdisplay></csdisplay>
+                        <csview></csview>
+                        <cslook></cslook>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="hue_span">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.2</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="saturation_span">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="value_span">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.8</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="bypass">
+                    <primary>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex_in" element="-1">
+                        <output>94823695296608</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94823695559424">
+                <expanded>0</expanded>
+                <x>-1.87771</x>
+                <y>-1.14667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>94823691292672</sequence>
+                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAAB3PwBAAAABfwAAAAAAAADmQAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA58AAAOZAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAAB3PwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAADoA/////AAAAakAAAVPAAAAmgD////6AAAAAAIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

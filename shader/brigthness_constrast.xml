@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{7f1d7bab-550c-4fdf-95bc-bd9fa49aff1c}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94090643791280</ptr>
+                <uuid>{cb1714a1-6f05-45d5-8485-ad76a2145fbe}</uuid>
+                <label>Brightness/Contrast</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: Brightness/Contrast
+//OVE shader_description: https://www.shadertoy.com/view/XdcXzn
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D iChannel0;
+
+//OVE name: brightness
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 10.0
+//OVE default: 0.15
+//OVE description:
+uniform float brightness;
+
+//OVE name: contrast
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 10.0
+//OVE default: 1.2
+//OVE description:
+uniform float contrast;
+
+//OVE name: saturation
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 10.0
+//OVE default: 1.5
+//OVE description:
+uniform float saturation;
+
+//OVE end
+
+
+mat4 brightnessMatrix( float brightness )
+{
+    return mat4( 1, 0, 0, 0,
+                 0, 1, 0, 0,
+                 0, 0, 1, 0,
+                 brightness, brightness, brightness, 1 );
+}
+
+mat4 contrastMatrix( float contrast )
+{
+   float t = ( 1.0 - contrast ) / 2.0;
+
+    return mat4( contrast, 0, 0, 0,
+                 0, contrast, 0, 0,
+                 0, 0, contrast, 0,
+                 t, t, t, 1 );
+
+}
+
+mat4 saturationMatrix( float saturation )
+{
+    vec3 luminance = vec3( 0.3086, 0.6094, 0.0820 );
+
+    float oneMinusSat = 1.0 - saturation;
+
+    vec3 red = vec3( luminance.x * oneMinusSat );
+    red+= vec3( saturation, 0, 0 );
+
+    vec3 green = vec3( luminance.y * oneMinusSat );
+    green += vec3( 0, saturation, 0 );
+
+    vec3 blue = vec3( luminance.z * oneMinusSat );
+    blue += vec3( 0, 0, saturation );
+
+    return mat4( red,     0,
+                 green,   0,
+                 blue,    0,
+                 0, 0, 0, 1 );
+}
+
+
+
+// texture coorinates
+varying vec2 ove_texcoord;
+
+//void mainImage( out vec4 fragColor, in vec2 fragCoord )
+void main(void)
+{
+    vec4 composite = texture2D( iChannel0, ove_texcoord);
+
+   gl_FragColor = brightnessMatrix( brightness ) *
+            contrastMatrix( contrast ) *
+            saturationMatrix( saturation ) *
+            composite;
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="iChannel0">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="brightness">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.3</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="contrast">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1.5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="saturation">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1.5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="iChannel0" element="-1">
+                        <output>94090601717600</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94090643791280">
+                <expanded>0</expanded>
+                <x>-1.86193</x>
+                <y>-1.25333</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline/>
+            <state></state>
+        </layout>
+    </project>
+</olive>

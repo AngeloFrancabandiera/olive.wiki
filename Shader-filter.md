@@ -53,7 +53,7 @@ uniform vec4 tone;
 // internal variable
 uniform int ove_iteration;
 
-// texture coordinates
+// pixel coordinates in range [0..1]x[0..1]
 varying vec2 ove_texcoord;
 
 //OVE end
@@ -329,7 +329,7 @@ Here's the snippet of the code:
 //OVE flag: NOT_KEYFRAMABLE, NOT_CONNECTABLE
 //OVE values: "BOX", "DISTANCE"
 //OVE values: "GAUSSIAN"
-//OVE default: 1
+//OVE default: 5
 //OVE description: algorithm used for process
 uniform int method_in;
 
@@ -340,3 +340,172 @@ Values must be enclosed in double quotes. Each value can internally have spaces 
 When you define the default value, use an integer in range 0 to number of items minus one.
 
 ![dilate_erode.jpg](./shader/images/dilate_erode.jpg)
+
+## Stealing stuff from ShaderToy
+Suppose you want a simple brightness/contrast filter and you don't find it in Olive. You don't want to reinvent the wheel so you google for "glsl brightness contrast shader" and one of the first results if from [www.shadertoy.com](www.shadertoy.com).
+ShaderToy is a very useful site where you can test your shaders within the web browser. We will discuss now how to port shaders into Olive.
+In [this link](https://www.shadertoy.com/view/XdcXzn) we find the following code:
+
+```C
+mat4 brightnessMatrix( float brightness )
+{
+    return mat4( 1, 0, 0, 0,
+                 0, 1, 0, 0,
+                 0, 0, 1, 0,
+                 brightness, brightness, brightness, 1 );
+}
+
+mat4 contrastMatrix( float contrast )
+{
+   float t = ( 1.0 - contrast ) / 2.0;
+
+    return mat4( contrast, 0, 0, 0,
+                 0, contrast, 0, 0,
+                 0, 0, contrast, 0,
+                 t, t, t, 1 );
+
+}
+
+mat4 saturationMatrix( float saturation )
+{
+    vec3 luminance = vec3( 0.3086, 0.6094, 0.0820 );
+
+    float oneMinusSat = 1.0 - saturation;
+
+    vec3 red = vec3( luminance.x * oneMinusSat );
+    red+= vec3( saturation, 0, 0 );
+
+    vec3 green = vec3( luminance.y * oneMinusSat );
+    green += vec3( 0, saturation, 0 );
+
+    vec3 blue = vec3( luminance.z * oneMinusSat );
+    blue += vec3( 0, 0, saturation );
+
+    return mat4( red,     0,
+                 green,   0,
+                 blue,    0,
+                 0, 0, 0, 1 );
+}
+
+const float brightness = 0.55;
+const float contrast = 1.8;
+const float saturation = 3.5;
+
+void mainImage( out vec4 fragColor, in vec2 fragCoord )
+{
+    vec4 color = texture( iChannel0, fragCoord/iResolution.xy );
+
+   fragColor = brightnessMatrix( brightness ) *
+            contrastMatrix( contrast ) *
+            saturationMatrix( saturation ) *
+            color;
+}
+
+
+```
+
+The first thing to do is to add a name to the filter and to give a description that references the source: stealing is fine, but steal honestly.
+
+```C
+//OVE shader_name: Brightness/Contrast
+//OVE shader_description: taken from https://www.shadertoy.com/view/XdcXzn
+```
+
+The first functions can be used as they are: they define the matrices that implement Brightness, Contrast and Saturation adjustment.
+Then we find:
+
+```C
+const float brightness = 0.55;
+const float contrast = 1.8;
+const float saturation = 3.5;
+```
+These are the settings that are applied to the filter: we want to expose these values as inputs. They are float values but it's not quite clear what are the valid ranges for each one. We must turn them into uniforms, and uniforms can not be assigned with a value. However we can use the proposed values as default.
+
+```C
+//OVE name: brightness
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 10.0
+//OVE default: 0.15
+//OVE description:
+uniform float brightness;
+
+//OVE name: contrast
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 10.0
+//OVE default: 1.2
+//OVE description:
+uniform float contrast;
+
+//OVE name: saturation
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 10.0
+//OVE default: 1.5
+//OVE description:
+uniform float saturation;
+```
+
+Then we find this line:
+
+```C
+void mainImage( out vec4 fragColor, in vec2 fragCoord )
+```
+
+In ShaderToy the main function is not directly visible, but such main function calls this `mainImage` that has the fragment coordinates as input and the final fragment color as output parameter.
+Clearly, in our `main` function, we have to transform `fragColor` into the global variable `gl_FragColor`, while input parameter `fragCoord` must be mapped to Olive's `varyng` type `ove_texcoord`. Note that `fragColor` in ShaderToy holds the screen coordinates, (eg. [0-1920]x[0-1080]), while Olive's `ove_texcoord` are normalized in range [0..1]x[0..1]. For this reason there is no need to divide by the resolution, and line:
+
+```C
+vec4 color = texture( iChannel0, fragCoord/iResolution.xy );
+```
+
+becomes
+
+```C
+vec4 composite = texture2D( iChannel0, ove_texcoord);
+```
+
+In ShaderToy, the input images (or videos) are named `iChannel-n`, where n goes from 0 to 3. We will make it in input of type `TEXTURE`:
+
+```C
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D iChannel0;
+```
+
+You can download the final node here:
+
+[brigthness_constrast.xml](./shader/brigthness_constrast.xml)
+
+Here is an example of output (the image on the right):
+
+![brightness_contrast](./shader/images/brigthness_constrast.jpg)
+
+
+##One last example
+
+In this example we will show how to pass from an RGB color space to an HSV color space. The shader in this node:
+
+[hue_mask.xml](./shader/hue_mask.xml)
+
+has a color input that indicates a hue to be preserved, while all other values of hue are converted to gray scale. This works mainly with a high saturated color. Then you can select the tolerance in terms of hue, saturation and value.
+
+Internally we have to functions that transform a color in RGB space into a HSV space and vice versa.
+
+This is an example of output:
+
+![hue_mask_screenshot](./shader/images/hue_mask_screenshot.jpg)
+
+
+
+
+
+
+
+
