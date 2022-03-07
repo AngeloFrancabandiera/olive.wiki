@@ -496,7 +496,7 @@ In this example we will show how to pass from an RGB color space to an HSV color
 
 has a color input that indicates a hue to be preserved, while all other values of hue are converted to gray scale. This works mainly with a high saturated color. Then you can select the tolerance in terms of hue, saturation and value.
 
-Internally we have to functions that transform a color in RGB space into a HSV space and vice versa.
+Internally we have two functions that transform a color from RGB space into HSV space and vice versa.
 
 This is an example of output:
 
