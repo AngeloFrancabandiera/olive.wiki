@@ -488,7 +488,7 @@ Here is an example of output (the image on the right):
 ![brightness_contrast](./shader/images/brigthness_constrast.jpg)
 
 
-## One last example
+## Color space example
 
 In this example we will show how to pass from an RGB color space to an HSV color space. The shader in this node:
 
@@ -503,9 +503,21 @@ This is an example of output:
 ![hue_mask_screenshot](./shader/images/hue_mask_screenshot.jpg)
 
 
+## Slide transition example
 
+In this example we will try to build a slide transition, that is a transition where the outgoing clip and the incoming one move together in horizontal or vertical direction.
+First, let's position the two clips in the sequence. We will apply our shader to the last part of the first clip; the second clip is needed just to be connected to the "slide" node in the node-context of the first clip. After making the clips, position the playhead at the frame where you want the transition to start.
 
+![slide_1](./shader/images/slide_1.jpg)
 
+Now copy the node in this [xml file](./shader/slide_transition.xml) into the node editr and connect the outgoing frame into "outoging" input, and the incoming frame into "incoming" input. (You need to select both clip in the timeline to show all required nodes in node editor).
+
+The next step is to indicate when the transition must begin and end. Our node has a non connectable input named "duration". This is a float value that must be manually set to 0.0 at the begin of the transition and 1.0 at the end.
+
+![slide_2](./shader/images/slide_2.jpg)
+![slide_3](./shader/images/slide_3.jpg)
+
+The last thing to do is select the direction of the slide move. This can be selected by the drop down menu. This can be horizontal or vertical.
 
 
 
