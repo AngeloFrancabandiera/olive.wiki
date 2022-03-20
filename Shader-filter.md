@@ -136,6 +136,7 @@ Each tag defines an attribute of the *uniform* that is defined below; when the d
   - INTEGER: an integral value that becomes a spin box in GUI
   - BOOLEAN: a true/false value that becomes a checkbox in GUI
   - SELECTION: an `int` uniform that becomes a combo in GUI. You can specify the entries as a list of strings
+  - POINT: a pair of numbers that represent the coordinates of a pixel normalized by the resolution. In GUI, this becomes a pair of spin boxes.
 
 Attribute **type** should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to be converted in a value.
 
@@ -151,7 +152,10 @@ If more flags are present, they must be in the same line separated by a space or
 + **description** is a brief description of the input. Olive does not use this attribute
 + **min** is the minimum value. Applicable for FLOAT or INTEGER types
 + **max** is the maximum value. Applicable for FLOAT or INTEGER types
-+ **default** is the default value. Applicable for FLOAT, INTEGER or COLOR types. For colors, the value must be written in the form RGBA(*r*,*g*,*b*,*a*), where *r*, *g*, *b* and *a* are red, green, blue and alpha components in range 0.0 to 1.0. For SELECTION, the value must be an integer between 0 and the number of entries of the selection minus 1
++ **default** is the default value. Applicable for FLOAT, INTEGER and:
+  - for COLOR, the value must be written in the form `RGBA(*r*,*g*,*b*,*a*)`, where *r*, *g*, *b* and *a* are red, green, blue and alpha components in range 0.0 to 1.0;
+  - for SELECTION, the value must be an integer between 0 and the number of entries of the selection minus 1;
+  - for POINT, the value must be written in the for `(*x*,*y*)` where *x* and *y* are float values. If these values are between 0 and 1, the point is inside the visible frame, but a point may be outside the visible frame as well;
 
 There is a final keyword: end. When a line that begins with `//OVE end` is found, the parser stops reading the code to find inputs. This can save some time in large scripts where all the inputs are  at the begin.
 
@@ -165,9 +169,10 @@ The type of the uniform must be consistent with the type declared in metadata, a
 | INTEGER | int |
 | BOOLEAN | bool |
 | SELECTION | int |
+| POINT | vec2 |
 
 
-When you want to add a new input, you may use a code snippet provided by the editor. As the following picture shows, from menu Edit>Add input, you can add a snippet with all the attributes supported by a given type of input.
+When you want to add a new input, you may use a code snippet provided by the editor menu. As the following picture shows, from menu 'Edit'>'Add input', you can add a snippet with all the attributes supported by a given type of input.
 
 ![code_snippet](./shader/images/codeSnippet.jpg)
 
@@ -341,9 +346,23 @@ When you define the default value, use an integer in range 0 to number of items 
 
 ![dilate_erode.jpg](./shader/images/dilate_erode.jpg)
 
+## Example of POINT input
+In this example we will define three points in the screen, named RED, GREEN and BLUE. The following node:
+
+[points.xml](./shader/points.xml)
+
+uses the `distance` function to evaluate the distance of each point in the screen from each of the three main point. The value of output red, green and blue values for each point is related to the distance from the main points. You can also animate the position of the poins by the spin boxes in the parameter editor (not very convenient), or by directly dragging with the mouse in the output preview window. The points can also go off-screen.
+The coordinates of the points are normalized by the resolution, this means that (0,0) is the top-left of the frame and (1,1) is the bottom-right.
+
+Currently, the type POINT does not support 'min' and 'max' attributes.
+
+This is an example of the output:
+
+![points_out.jpg](./shader/images/points_out.jpg)
+
 ## Stealing stuff from ShaderToy
-Suppose you want a simple brightness/contrast filter and you don't find it in Olive. You don't want to reinvent the wheel so you google for "glsl brightness contrast shader" and one of the first results if from [www.shadertoy.com](https://www.shadertoy.com).
-ShaderToy is a very useful site where you can test your shaders within the web browser. We will discuss now how to port shaders into Olive.
+Suppose you want a simple brightness/contrast filter and you don't find it in Olive. You don't want to reinvent the wheel so you google for "glsl brightness contrast shader" and one of the first results is from [www.shadertoy.com](https://www.shadertoy.com).
+ShaderToy is a very useful site where you can test your shaders within the web browser. We will now discuss how to port shaders into Olive.
 In [this link](https://www.shadertoy.com/view/XdcXzn) we find the following code:
 
 ```C
@@ -427,7 +446,7 @@ These are the settings that are applied to the filter: we want to expose these v
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0.0
 //OVE max: 10.0
-//OVE default: 0.15
+//OVE default: 0.55
 //OVE description:
 uniform float brightness;
 
@@ -436,7 +455,7 @@ uniform float brightness;
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0.0
 //OVE max: 10.0
-//OVE default: 1.2
+//OVE default: 1.8
 //OVE description:
 uniform float contrast;
 
@@ -445,7 +464,7 @@ uniform float contrast;
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0.0
 //OVE max: 10.0
-//OVE default: 1.5
+//OVE default: 3.5
 //OVE description:
 uniform float saturation;
 ```

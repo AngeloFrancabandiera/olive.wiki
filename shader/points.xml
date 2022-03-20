@@ -1,0 +1,37 @@
+//OVE shader_name: points
+
+//OVE name: RED
+//OVE type: POINT
+//OVE default: (0.2,0.2)
+//OVE description:
+uniform vec2 red;
+
+//OVE name: GREEN
+//OVE type: POINT
+//OVE default: (0.4,0.4)
+//OVE description:
+uniform vec2 green;
+
+//OVE name: BLUE
+//OVE type: POINT
+//OVE default: (0.6,0.8)
+//OVE description:
+uniform vec2 blue;
+
+
+varying vec2 ove_texcoord;
+
+void main(void) {
+
+   vec2 pixel_coord = ove_texcoord;
+
+   float dr = distance( pixel_coord, red);
+   float dg = distance( pixel_coord, green);
+   float db = distance( pixel_coord, blue);
+
+
+   gl_FragColor = vec4( (1. - (dr/(dr+dg+db))),
+                         1. - (dg/(dr+dg+db)),
+                         1. - (db/(dr+dg+db)), 1.0);
+
+}
