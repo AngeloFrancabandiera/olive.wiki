@@ -271,24 +271,17 @@ As you can see, you are warned that the type of input is invalid and, as a conse
 Nevertheless, Olive will use other inputs and the GUI is updated: there is one input missing.
 
 You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect it is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
-Note that line numbers shown in error log differ by 4 (or by 2 on MacOS) from your source code. This is due to the fact that Olive prepends an header to your shader code that is:
+Note that line numbers shown in error log differ by 4 from your source code. This is due to the fact that Olive prepends an header to your shader code that is:
 
 ```C
-#version 100
+#version 150
 
 precision highp float;
 
 ```
-
-and on MacOS is
-
-```C
-#version 120
-
-```
 (note the blank lines).
 
-This has 2 implications: the first is the shift in line numbers in output messages; the second is that you can not specify your own `#version` directive, because it will not be the first statement in the script, as it should be. Also, you should only use features available in version 1.00 of GLSL.
+This has 2 implications: the first is the shift in line numbers in output messages; the second is that you can not specify your own `#version` directive, because it will not be the first statement in the script, as it should be. Also, you should only use features available in version 1.50 of GLSL (OpenGL 3.2).
 
 ## Share your filter
 
