@@ -92,16 +92,18 @@ mat4 saturationMatrix( float saturation )
 }
 
 
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
 
-// texture coorinates
-varying vec2 ove_texcoord;
 
 //void mainImage( out vec4 fragColor, in vec2 fragCoord )
 void main(void)
 {
     vec4 composite = texture2D( iChannel0, ove_texcoord);
 
-   gl_FragColor = brightnessMatrix( brightness ) *
+   frag_color = brightnessMatrix( brightness ) *
             contrastMatrix( contrast ) *
             saturationMatrix( saturation ) *
             composite;

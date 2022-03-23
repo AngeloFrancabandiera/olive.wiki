@@ -25,7 +25,7 @@ Inside the node editor, right click and select, from context menu: Filter > Shad
 ![menu filter shader](./shader/images/menuFilterShader.jpg)
 
 A new node will show with no connectable inputs.
-If you watch the node parameters pane, you will see two non-connectable inpus. The are named `Shader code` and `Issues`: both are text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon). Both can not be edited from  text area shown in `Video Nodes` pane.
+If you watch the node parameters pane, you will see two non-connectable inpus. The are named `Shader code` and `Issues`: both are text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon). Both can not be edited from text area shown in `Video Nodes` pane.
 
 ![before editing](./shader/images/beforeEditing.jpg)
 
@@ -54,7 +54,9 @@ uniform vec4 tone;
 uniform int ove_iteration;
 
 // pixel coordinates in range [0..1]x[0..1]
-varying vec2 ove_texcoord;
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
 
 //OVE end
 
@@ -67,12 +69,10 @@ void main(void) {
    // all components. This produces a gray scale.
    // Then multiply the gray scale for a given color
 
-   vec4 colorized = vec4( composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
-                          composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
-                          composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
+   vec4 colorized = vec4( vec3(composite.r*0.333 + composite.g*0.333 + composite.b*0.333),
                           1.0) * tone;
 
-   gl_FragColor = colorized;
+   frag_color = colorized;
 }
 
 ```
@@ -90,14 +90,14 @@ Let's connect the input to the output of a video node and keep the default `fina
 
 ![output_1](./shader/images/output_1.jpg)
 
-We have created a filter that colorizes a video. It can be used to make a Black & White effect or the so called sepia tone. The `final tone` input can be key-framed so that it changes over time.
+We have created a filter that colorizes a video. It can be used to make a Black & White effect or the so called "sepia" tone. The `final tone` input can be key-framed so that it changes over time.
 
 ![keyframe_color](./shader/images/keyframeColor.jpg)
 
 ## Analyzing the script
 
 Let’s take a step back and try to understand what we have done.
-The purpose of the whole script is to give a value to the `gl_FragColor` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
+The purpose of the whole script is to give a value to the `frag_color` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
 
 If we look at the source code in editor, we can see that commented lines can have two different colors. Regular comments are in light green; Olive special comments are in bluish green. Olive comments all start with `//OVE` , but it is not enough to start with `//OVE` to be highlighted as Olive comments.
 
@@ -105,18 +105,18 @@ If we look at the source code in editor, we can see that commented lines can hav
 
 Olive comments are the ones where OVE tag is followed by one of the following keywords:
 
-- **shader_name**:
-- **shader_description**:
-- **shader_version**:
-- **name**:
-- **type**:
-- **flag**:
-- **values**:
-- **description**:
-- **min**:
-- **max**:
-- **default**:
-- **end**:
+- **shader_name:**
+- **shader_description:**
+- **shader_version:**
+- **name:**
+- **type:**
+- **flag:**
+- **values:**
+- **description:**
+- **min:**
+- **max:**
+- **default:**
+- **end:**
 
 (note the colon at the end of the keyword).
 
@@ -219,8 +219,10 @@ uniform bool disable;
 // unused variable
 uniform int ove_iteration;
 
-// texture coorinates
-varying vec2 ove_texcoord;
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
 
 //OVE end
 
@@ -242,12 +244,12 @@ void main(void) {
 
       colorized *= intensity;
 
-      gl_FragColor = colorized;
+      frag_color = colorized;
    }
    else
    {
       // just pass the input, as is
-      gl_FragColor = composite;
+      frag_color = composite;
    }
 }
 ```
@@ -327,7 +329,7 @@ Here's the snippet of the code:
 //OVE flag: NOT_KEYFRAMABLE, NOT_CONNECTABLE
 //OVE values: "BOX", "DISTANCE"
 //OVE values: "GAUSSIAN"
-//OVE default: 5
+//OVE default: 1
 //OVE description: algorithm used for process
 uniform int method_in;
 
@@ -469,7 +471,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
 ```
 
 In ShaderToy the main function is not directly visible, but such main function calls this `mainImage` that has the fragment coordinates as input and the final fragment color as output parameter.
-Clearly, in our `main` function, we have to transform `fragColor` into the global variable `gl_FragColor`, while input parameter `fragCoord` must be mapped to Olive's `varyng` type `ove_texcoord`. Note that `fragColor` in ShaderToy holds the screen coordinates, (eg. [0-1920]x[0-1080]), while Olive's `ove_texcoord` are normalized in range [0..1]x[0..1]. For this reason there is no need to divide by the resolution, and line:
+Clearly, in our `main` function, we have to transform `fragColor` into the global variable `frag_color`, while input parameter `fragCoord` must be mapped to Olive's `varyng` type `ove_texcoord`. Note that `fragColor` in ShaderToy holds the screen coordinates, (eg. [0-1920]x[0-1080]), while Olive's `ove_texcoord` are normalized in range [0..1]x[0..1]. For this reason there is no need to divide by the resolution, and line:
 
 ```C
 vec4 color = texture( iChannel0, fragCoord/iResolution.xy );

@@ -47,13 +47,13 @@ uniform float intensity;
 //OVE description: when True, the input is passed to output as is.
 uniform bool disable;
 
-// unused variable
-uniform int ove_iteration;
+//OVE end
 
 // pixel coordinates in range [0..1]x[0..1]
-varying vec2 ove_texcoord;
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
 
-//OVE end
 
 void main(void) {
 
@@ -65,19 +65,17 @@ void main(void) {
         // make an average of red, green and blue and apply this mean value to
         // all components. This produces a gray scale.
         // Then multiply the gray scale for a given color
-        vec4 colorized = vec4( composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
-                                composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
-                                composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
+        vec4 colorized = vec4( vec3(composite.r*0.333 + composite.g*0.333 + composite.b*0.333),
                                 1.0) * tone;
 
         colorized *= intensity;
 
-        gl_FragColor = colorized;
+        frag_color = colorized;
     }
     else
     {
         // just pass the input, as is
-        gl_FragColor = composite;
+        frag_color = composite;
     }
 }
 </track>

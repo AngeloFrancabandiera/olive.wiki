@@ -52,8 +52,10 @@ uniform int direction;
 #define BOTTOM_TO_TOP  3
 
 
-// texture coorinates range (0-1)x(0-1)
-varying vec2 ove_texcoord;
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
 
 
 void main()
@@ -67,28 +69,28 @@ void main()
       color1_in = texture2D( tex_enter, ove_texcoord - vec2(frame-1.0, 0.0));
       color2_in = texture2D( tex_exit, ove_texcoord - vec2(frame, 0.0));
       mask = vec4( vec3(step(frame, ove_texcoord.x)), 1.0);
-      gl_FragColor = color1_in*(1.0 - mask) + color2_in*mask;
+      frag_color = color1_in*(1.0 - mask) + color2_in*mask;
    }
    else if (direction == RIGHT_TO_LEFT)
    {
       color1_in = texture2D( tex_enter, ove_texcoord - vec2(1.0 - frame, 0.0));
       color2_in = texture2D( tex_exit, ove_texcoord - vec2(-frame, 0.0));
       mask = vec4( vec3(step(1.0 - frame, ove_texcoord.x)), 1.0);
-      gl_FragColor = color2_in*(1.0 - mask) + color1_in*mask;
+      frag_color = color2_in*(1.0 - mask) + color1_in*mask;
    }
    else if (direction == TOP_TO_BOTTOM)
    {
       color1_in = texture2D( tex_enter, ove_texcoord - vec2(0.0, frame-1.0));
       color2_in = texture2D( tex_exit, ove_texcoord - vec2( 0.0, frame));
       mask = vec4( vec3(step(frame, ove_texcoord.y)), 1.0);
-      gl_FragColor = color1_in*(1.0 - mask) + color2_in*mask;
+      frag_color = color1_in*(1.0 - mask) + color2_in*mask;
    }
    else if (direction == BOTTOM_TO_TOP)
    {
       color1_in = texture2D( tex_enter, ove_texcoord - vec2(0.0, 1.0 - frame));
       color2_in = texture2D( tex_exit, ove_texcoord - vec2(0.0, -frame));
       mask = vec4( vec3(step(1.0 - frame, ove_texcoord.y)), 1.0);
-      gl_FragColor = color2_in*(1.0 - mask) + color1_in*mask;
+      frag_color = color2_in*(1.0 - mask) + color1_in*mask;
    }
 
 }

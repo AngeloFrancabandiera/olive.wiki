@@ -68,8 +68,10 @@ uniform bool bypass;
 
 //OVE end
 
-// texture coorinates
-varying vec2 ove_texcoord;
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
 
 // ref: https://thebookofshaders.com/06/
 vec3 rgb2hsb( in vec3 c ){
@@ -105,7 +107,7 @@ void main(void) {
    vec4 image_in = texture2D( tex_in, ove_texcoord);
 
    if (bypass) {
-      gl_FragColor = image_in;
+      frag_color = image_in;
    }
    else {
 
@@ -128,7 +130,7 @@ void main(void) {
 
       vec3 color = hsb2rgb(hsb_texture);
 
-      gl_FragColor = vec4(color,1.0);
+      frag_color = vec4(color,1.0);
    }
 }
 
