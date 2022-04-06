@@ -1,0 +1,271 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140318729599568</ptr>
+                <uuid>{bde31f68-e6ab-42c9-a77a-88d42c467223}</uuid>
+                <label>green screen</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: green screen
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex;
+
+//OVE name: my color
+//OVE type: COLOR
+//OVE default: RGBA(0, 1, 0,  1)
+//OVE description:
+uniform vec3 key_color;
+
+//OVE name: lower tolerance
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 100.0
+//OVE default: 5.0
+//OVE description:
+uniform float tola;
+
+//OVE name: upper tolerance
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 100.0
+//OVE default: 25.0
+//OVE description:
+uniform float tolb;
+
+//OVE name: mode
+//OVE type: SELECTION
+//OVE values: &quot;Composite&quot;, &quot;Alpha&quot;, &quot;Original&quot;
+//OVE default: 0
+//OVE description:
+uniform int mode;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+float rgb2y (vec3 c) {
+   /*a utility function to convert colors in RGB into YCbCr*/
+
+// This isn’t colour managed and is a huge mess, but in the
+// short term, using correct weights will give significantly
+// more ideal results. The correct weights for REC.709 are
+// 0.2126 R, 0.7152 G, and 0.722 B. Easy change.
+// The coefficients for YCbCr are calculated off of the
+// REC.709 values.
+   return (0.2126*c.r + 0.7152*c.g + 0.0722*c.b);
+}
+
+float rgb2cb (vec3 c) {
+   /*a utility function to convert colors in RGB into YCbCr*/
+   return (0.5 + -0.1145721061*c.r - 0.3854278939*c.g + 0.5*c.b);
+}
+
+float rgb2cr (vec3 c) {
+   /*a utility function to convert colors in RGB into YCbCr*/
+   return (0.5 + 0.5*c.r - 0.4541529083*c.g - 0.0458470917*c.b);
+}
+
+float colorclose(float Cb_p,float Cr_p,float Cb_key,float Cr_key,float tola,float tolb) {
+   /*decides if a color is close to the specified hue*/
+   float temp = sqrt(((Cb_key-Cb_p)*(Cb_key-Cb_p))+((Cr_key-Cr_p)*(Cr_key-Cr_p)));
+   if (temp &lt; tola) {return (0.0);}
+   if (temp &lt; tolb) {return ((temp-tola)/(tolb-tola));}
+   return (1.0);
+}
+
+void main(void) {
+   float cb_key = rgb2cb(key_color);
+   float cr_key = rgb2cr(key_color);
+
+   vec4 texture_color = texture2D(tex, ove_texcoord);
+
+   float cb = rgb2cb(texture_color.rgb);
+   float cr = rgb2cr(texture_color.rgb);
+   float mask = colorclose(cb, cr, cb_key, cr_key, (tola/100.0), (tolb/100.0));
+
+   if (mode == 0) { // composite
+      //float submask = 1.0-mask;
+      float submask = 0.0;
+      texture_color.r = max(texture_color.r - submask*key_color.r, 0.0) + submask;
+      texture_color.g = max(texture_color.g - submask*key_color.g, 0.0) + submask;
+      texture_color.b = max(texture_color.b - submask*key_color.b, 0.0) + submask;
+      texture_color.a *= (1.0 - mask);
+
+      // premultiply
+      texture_color.rgb *= texture_color.a;
+   } else if (mode == 1) { // alpha
+      texture_color.rgb = vec3(mask);
+   } else if (mode == 2) { // original
+   }
+
+   frag_color = texture_color;
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="key_color">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.41943359375</track>
+                            <track>0.8232421875</track>
+                            <track>0.058807373046875</track>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                            <track/>
+                            <track/>
+                            <track/>
+                        </keyframes>
+                        <csinput></csinput>
+                        <csdisplay></csdisplay>
+                        <csview></csview>
+                        <cslook></cslook>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tola">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>20</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tolb">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>25</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="mode">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex" element="-1">
+                        <output>140318729699648</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="key_color" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="mode" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="tex" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="tola" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="tolb" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140318729599568">
+                <expanded>0</expanded>
+                <x>-1.98028</x>
+                <y>-0.8</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140318729123920</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAAEkA/////AAAAakAAAVPAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

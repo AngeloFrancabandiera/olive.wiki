@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140318729598080</ptr>
+                <uuid>{64220438-4ed7-4b3d-9f72-1a418ff2b179}</uuid>
+                <label>bulge L</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: bulge L
+//OVE shader_description: port from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex0;
+
+
+//OVE name: radius
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 0.15
+//OVE description:
+uniform float bulgeRadius;
+
+//OVE name: center
+//OVE type: POINT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: (0.5, 0.5)
+//OVE description:
+uniform vec2 center;
+
+//OVE name: strength
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 2.0
+//OVE description:
+uniform float bulgeStrength;
+
+
+//OVE end
+
+uniform vec2 resolution_in;
+
+in vec2 ove_texcoord;
+out vec4 frag_color;
+
+
+
+void main(void) {
+    vec2 r = resolution_in.xy;
+    vec2 c = center*resolution_in / r.y;
+
+    vec2 uv = (ove_texcoord * r) / r.y;
+    uv -= c;                // centered coordinates
+    float l = length(uv);   // polar coordinates
+    float d = smoothstep(0.,1., l / bulgeRadius );
+    d = pow(d, bulgeStrength);
+    float a = atan(uv.y, uv.x);
+    uv = l* d * vec2(cos(a),sin(a));
+    frag_color = texture(tex0, (uv+c) *r.y/r );
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex0">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="bulgeRadius">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0.06</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="bulgeRadius" time="5/8" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="bulgeRadius" time="38023/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.06</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="center">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.4470297944398329</track>
+                            <track>0.352</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="bulgeStrength">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1.5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex0" element="-1">
+                        <output>140318729607376</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140318729598080">
+                <expanded>0</expanded>
+                <x>-2.03156</x>
+                <y>-1.04</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140318729123920</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAAEkA/////AAAAakAAAVPAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

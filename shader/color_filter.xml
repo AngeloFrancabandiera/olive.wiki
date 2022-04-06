@@ -1,0 +1,256 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94690669971072</ptr>
+                <uuid>{992215d9-21cd-4e6b-8455-e60a5a901b52}</uuid>
+                <label>filter color</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>/* Filter by color characteristic simple program
+Based on Edward Cannon's Simple Chroma Key (adaptation by Olive Team)
+RGB to HSV based on MattKC's toonify source code
+Feel free to modify and use at will */
+
+//OVE shader_name: filter color
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex;
+
+//OVE name: Lower Limit
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 0
+//OVE description:
+uniform float loc;
+
+//OVE name: Upper Limit
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 100
+//OVE description:
+uniform float hic;
+
+//OVE name: Find by
+//OVE type: SELECTION
+//OVE values: &quot;Luminance&quot;, &quot;Value&quot;, &quot;Hue&quot;, &quot;Saturation&quot;,
+//OVE values: &quot;Red&quot;, &quot;Green&quot;, &quot;Blue&quot;
+//OVE default: 0
+//OVE description:
+uniform int compo;
+
+//OVE name: invert
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: false
+//OVE description:
+uniform bool invert;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+float rgb2luma(vec3 c) {
+    return (max(max(c.r,c.g), c.b) + min(min(c.r,c.g), c.b))/2.0;
+}
+
+vec3 rgb2hsv(vec3 c)
+{
+    float r = c.r;
+    float b = c.b;
+    float g = c.g;
+    float minv, maxv, delta;
+    vec3 res;
+
+    minv = min(min(r, g), b);
+    maxv = max(max(r, g), b);
+    res.z = maxv;            // v
+
+    delta = maxv - minv;
+
+    if( maxv != 0.0 )
+        res.y = delta / maxv;      // s
+    else {
+        // r = g = b = 0      // s = 0, v is undefined
+        res.y = 0.0;
+        res.x = -1.0;
+        return res;
+    }
+
+    if( r == maxv )
+        res.x = ( g - b ) / delta;      // between yellow &amp; magenta
+    else if( g == maxv )
+        res.x = 2.0 + ( b - r ) / delta;   // between cyan &amp; yellow
+    else
+        res.x = 4.0 + ( r - g ) / delta;   // between magenta &amp; cyan
+
+    res.x = res.x * 60.0;            // degrees
+    if( res.x &lt; 0.0 )
+        res.x = res.x + 360.0;
+
+    return res;
+}
+
+bool isNotIncreasingSequence(float a, float b, float c) {
+    return (c &lt; b || a &gt; b);
+}
+
+void main(void) {
+   vec4 texture_color = texture2D(tex, ove_texcoord);
+   vec3 color = texture_color.rgb;
+   float toCheck = 0.0;
+
+   if (compo == 0) {
+       toCheck = rgb2luma(color)*100.0;
+   } else if (compo == 4) {
+       toCheck = color.r*100.0;
+   } else if (compo == 5) {
+       toCheck = color.g*100.0;
+   } else if (compo == 6) {
+       toCheck = color.b*100.0;
+   } else if (compo == 1) {
+       toCheck = rgb2hsv(color).z*100.0;
+   } else if (compo == 2) {
+       toCheck = rgb2hsv(color).x/3.6;
+   } else if (compo == 3) {
+       toCheck = rgb2hsv(color).y*100.0;
+   }
+
+   texture_color.a = isNotIncreasingSequence(loc, toCheck, hic) ? (invert ? texture_color.a : 0.0) : (invert ? 0.0 : texture_color.a);
+   texture_color.rgb *= texture_color.a;
+   frag_color = texture_color;
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="loc">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>25</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="hic">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>100</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="compo">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="invert">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex" element="-1">
+                        <output>94690724326288</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94690669971072">
+                <expanded>0</expanded>
+                <x>-1.71992</x>
+                <y>-1.44</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140318729123920</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAAEkA/////AAAAakAAAVPAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

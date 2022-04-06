@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94854357314896</ptr>
+                <uuid>{0c4c4040-218c-40e7-9d2f-2edb2178f2cf}</uuid>
+                <label>cross stich</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: cross stich
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex0;
+
+//OVE name: time
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 0
+//OVE description: to be manually animated
+uniform float time;
+
+//OVE name: stitching size
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 15
+//OVE description:
+uniform float stitching_size;
+
+//OVE name: invert
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: false
+//OVE description:
+uniform bool invert;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+uniform vec2 resolution_in;
+
+
+
+vec4 PostFX(sampler2D tex, vec2 uv, float time) {
+
+   vec4 c = vec4(0.0);
+   float size = stitching_size;
+   vec2 cPos = uv * resolution_in;
+   vec2 tlPos = floor(cPos / vec2(size, size));
+   tlPos *= size;
+   int remX = int(mod(cPos.x, size));
+   int remY = int(mod(cPos.y, size));
+   if (remX == 0 &amp;&amp; remY == 0)
+      tlPos = cPos;
+   vec2 blPos = tlPos;
+   blPos.y += (size - 1.0);
+   if ((remX == remY) ||
+       (((int(cPos.x) - int(blPos.x)) == (int(blPos.y) - int(cPos.y)))))
+   {
+      if (!invert)
+         c = vec4(0.2, 0.15, 0.05, 1.0);
+      else
+         c = texture2D(tex, tlPos * vec2(1.0/resolution_in.x, 1.0/resolution_in.y)) * 1.4;
+   }
+   else
+   {
+      if (!invert)
+         c = texture2D(tex, tlPos * vec2(1.0/resolution_in.x, 1.0/resolution_in.y)) * 1.4;
+      else
+         c = vec4(0.0, 0.0, 0.0, 1.0);
+   }
+   return c;
+}
+
+void main(void) {
+   vec2 uv = ove_texcoord;
+   frag_color = PostFX(tex0, uv, time);
+}</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex0">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="time">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="stitching_size">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>15</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="invert">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="invert" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="invert" time="2051/1200" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex0" element="-1">
+                        <output>94854300581376</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94854357314896">
+                <expanded>0</expanded>
+                <x>-1.96844</x>
+                <y>-1.38667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140070963198032</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAF1AAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAF7AAAASQAAAEkA/////AAAAcoAAAUuAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

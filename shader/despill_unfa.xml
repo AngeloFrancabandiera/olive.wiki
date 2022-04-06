@@ -1,0 +1,223 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94854301541504</ptr>
+                <uuid>{ef8a5439-3058-4d7b-80ac-1138f81fa4dd}</uuid>
+                <label>unfa - despill</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: unfa - despill
+//OVE shader_description: ported from Olive 0.1 filters. Written by Unfa
+
+/***
+    Despill - for cleaning up keying residue.
+    Written by unfa for Olive Video Editor.
+***/
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex;
+
+//OVE name: color
+//OVE type: SELECTION
+//OVE values: &quot;RED&quot;, &quot;GREEN&quot;, &quot;BLUE&quot;
+//OVE default: 1
+//OVE description:
+uniform int channel;
+
+//OVE name: factor
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 100
+//OVE description:
+uniform float factorIn;
+
+//OVE name: balance
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: -100
+//OVE max: 100
+//OVE default: 0
+//OVE description:
+uniform float balanceIn;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+uniform vec2 resolution_in;
+
+const vec2 renderScale = vec2(1.0, 1.0);
+
+float average(float a, float b, float balance)
+{
+    return float ( ( (a * ( 1.0 + balance)) + (b * (1.0 - balance)) ) * 0.5 );
+}
+
+float composite(float a, float b, float factor)
+{
+    return (( min(a, b) * factor ) + (a * ( 1.0 - factor)));
+}
+
+void main(void)
+{
+
+    float factor  = factorIn  * 0.01; // convert factor from 0..100 scale to 0..1 scale
+    float balance = balanceIn * 0.01; // convert balance from -100..100 scale to -1..1 scale
+
+    vec4 col = texture2D(tex, ove_texcoord);
+
+    // separate channels
+
+    float r = col.r;
+    float g = col.g;
+    float b = col.b;
+    float a = col.a;
+
+    // Select despilled channel: 0 = RED; 1 = GREEN; 2 = BLUE;
+
+    if (channel == 0) // RED
+    {
+        // replace new channel by avaraging between existing channels
+        float r2 = average(g, b, balance);
+
+        // now composite the original and new channel using the &quot;darken&quot; mode
+        r = composite(r, r2, factor);
+    }
+
+    if (channel == 1) // GREEN
+    {
+        float g2 = average(r, b, balance);
+
+        g = composite(g, g2, factor);
+    }
+
+    if (channel == 2) // BLUE
+    {
+        float b2 = average(r, g, balance);
+
+        b = composite(b, b2, factor);
+    }
+
+    // return the result
+    frag_color = vec4(r, g, b, a);
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="channel">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="factorIn">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>90</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="balanceIn">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex" element="-1">
+                        <output>140070963674784</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94854301541504">
+                <expanded>0</expanded>
+                <x>-1.13215</x>
+                <y>0.693333</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140070963198032</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAF1AAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAF7AAAASQAAAEkA/////AAAAcoAAAUuAAAAtAD////6AAAAAAIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

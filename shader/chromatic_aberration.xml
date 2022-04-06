@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140318729663936</ptr>
+                <uuid>{4125babc-f7b1-4f45-b8aa-619e1f97b557}</uuid>
+                <label>chromatic aberration</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: chromatic aberration
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: my input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex;
+
+//OVE name: red
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 350
+//OVE description:
+uniform float red_amount;
+
+//OVE name: green
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: -40
+//OVE description:
+uniform float green_amount;
+
+//OVE name: blue
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: -250
+//OVE description:
+uniform float blue_amount;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+uniform vec2 resolution_in;
+
+void main(void) {
+   vec2 rOffset = vec2(red_amount*0.01)/resolution_in;
+   vec2 gOffset = vec2(green_amount*0.01)/resolution_in;
+   vec2 bOffset = vec2(blue_amount*0.01)/resolution_in;
+
+    vec4 rValue = texture2D(tex, ove_texcoord - rOffset);
+    vec4 gValue = texture2D(tex, ove_texcoord - gOffset);
+    vec4 bValue = texture2D(tex, ove_texcoord - bOffset);
+
+    frag_color = vec4(rValue.r, gValue.g, bValue.b, texture2D(tex, ove_texcoord).a);
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="red_amount">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>2000</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="red_amount" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="red_amount" time="43043/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">2000</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="green_amount">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="green_amount" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="green_amount" time="43043/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="blue_amount">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>-2000</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="blue_amount" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="blue_amount" time="43043/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">-2000</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex" element="-1">
+                        <output>140318729802464</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140318729663936">
+                <expanded>0</expanded>
+                <x>-1.71598</x>
+                <y>-1.68</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140318729123920</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAAEkA/////AAAAakAAAVPAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

@@ -1,0 +1,290 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140070963738304</ptr>
+                <uuid>{c4339256-f7f4-4f11-9e5c-3d2775b10a26}</uuid>
+                <label>despill</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: despill
+//OVE shader_description: made by Thomas Wilshaw
+
+//OVE name: tex_in
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex_in;
+
+//OVE name: color_in
+//OVE type: SELECTION
+//OVE values: &quot;GREEN&quot;, &quot;BLUE&quot;
+//OVE default: 0
+//OVE description:
+uniform int color_in;
+
+//OVE name: color_in
+//OVE type: SELECTION
+//OVE values: &quot;AVERAGE&quot;, &quot;DOUBLE RED AV.&quot;
+//OVE values: &quot;DOUBLE AV.&quot;, &quot;BLUE LIMIT&quot;
+//OVE default: 0
+//OVE description:
+uniform int method_in;
+
+//OVE name: preserve_luminance_input
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE, NOT_KEYFRAMABLE
+//OVE default: false
+//OVE description:
+uniform bool preserve_luminance_input;
+
+//OVE name: luma_coeff1
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 1.0
+//OVE description:
+uniform float luma_coeff1;
+
+//OVE name: luma_coeff2
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 1.0
+//OVE description:
+uniform float luma_coeff2;
+
+//OVE name: luma_coeff3
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 1.0
+//OVE description:
+uniform float luma_coeff3;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+void main(void) {
+    vec4 tex_col = texture2D(tex_in, ove_texcoord);
+    float color_average = 0.0;
+
+    if(color_in == 0) { // Green screen
+            if(method_in == 0) { // Average
+            color_average = dot(tex_col.rb, vec2(0.5)); // (tex_col.r + tex_col.b) / 2.0
+            tex_col.g = tex_col.g &gt; color_average ? color_average: tex_col.g;
+        } else if (method_in == 1) { // Double red average
+            color_average = dot(tex_col.rb, vec2(2.0, 1.0) / 3.0); // (2.0 * tex_col.r + tex_col.b) / 3.0
+            tex_col.g = tex_col.g &gt; color_average ? color_average : tex_col.g;
+        } else if (method_in == 2) { // Double average
+            color_average = dot(tex_col.br, vec2(2.0, 1.0) / 3.0); // (2.0 * tex_col.b + tex_col.r) / 3.0
+            tex_col.g = tex_col.g &gt; color_average ? color_average : tex_col.g;
+        } else if (method_in == 3) { // Blue Limit
+            tex_col.g = tex_col.g &gt; tex_col.b ? tex_col.b : tex_col.g;
+        }
+    } else { // Blue screen
+        if(method_in == 0) { // Average
+            color_average = dot(tex_col.rg, vec2(0.5)); // (tex_col.r + tex_col.g) / 2.0
+            tex_col.b = tex_col.b &gt; color_average ? color_average : tex_col.b;
+        } else if (method_in == 1) { // Double red average
+            color_average = dot(tex_col.rg, vec2(2.0, 1.0) / 3.0); // (2.0 * tex_col.r + tex_col.g) / 3.0
+            tex_col.b = tex_col.b &gt; color_average ? color_average : tex_col.b;
+        } else if (method_in == 2) { // Double average
+            color_average = dot(tex_col.gr, vec2(2.0, 1.0) / 3.0); // (2.0 * tex_col.g+ tex_col.r) / 3.0
+            tex_col.b = tex_col.b &gt; color_average ? color_average : tex_col.b;
+        } else if (method_in == 3) { // Blue Limit
+            tex_col.b = tex_col.b &gt; tex_col.g ? tex_col.g : tex_col.b;
+        }
+    }
+
+    if (preserve_luminance_input) {
+        vec4 original_col = texture2D(tex_in, ove_texcoord);
+        vec4 diff = original_col - tex_col;
+        float luma = dot(abs(diff.rgb), vec3(luma_coeff1, luma_coeff2, luma_coeff3));
+        tex_col.rgb += vec3(luma);
+    }
+
+    frag_color = tex_col;
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex_in">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="color_in">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="method_in">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="preserve_luminance_input">
+                    <primary>
+                        <standard>
+                            <track>true</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="luma_coeff1">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1.5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="luma_coeff2">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.2</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="luma_coeff3">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex_in" element="-1">
+                        <output>140070963674784</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="color_in" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="luma_coeff1" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="luma_coeff2" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="luma_coeff3" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="method_in" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="preserve_luminance_input" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="tex_in" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140070963738304">
+                <expanded>0</expanded>
+                <x>-1.10454</x>
+                <y>-1.73333</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140070963198032</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAF1AAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAF7AAAASQAAAEkA/////AAAAcoAAAUuAAAAtAD////6AAAAAAIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>

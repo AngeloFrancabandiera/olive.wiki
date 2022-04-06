@@ -1,0 +1,270 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94854356423648</ptr>
+                <uuid>{29a23a6d-fb64-438b-b4ee-e04aa8cb6443}</uuid>
+                <label>crop</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: crop
+//OVE shader_description: port from Olive 0.1 filters
+
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D myTexture;
+
+//OVE name: left
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 0
+//OVE description:
+uniform float left;
+
+//OVE name: top
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 0
+//OVE description:
+uniform float top;
+
+//OVE name: right
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 0
+//OVE description:
+uniform float right;
+
+//OVE name: bottom
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 100
+//OVE default: 0
+//OVE description:
+uniform float bottom;
+
+//OVE name: feather
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 0
+//OVE description:
+uniform float feather;
+
+//OVE name: invert
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: false
+//OVE description:
+uniform bool invert;
+
+
+//OVE end
+
+uniform mediump float amount_val;
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+
+void main(void) {
+
+   vec4 textureColor = texture2D(myTexture, ove_texcoord);
+   float alpha = textureColor.a;
+
+   if (feather == 0.0) {
+      if (ove_texcoord.x &lt; (left*0.01) || ove_texcoord.y &lt; (top*0.01) ||
+          ove_texcoord.x &gt; (1.0-(right*0.01)) || ove_texcoord.y &gt; (1.0-(bottom*0.01))) {
+         alpha = 0.0;
+      }
+   } else {
+      float f = pow(2.0, 10.0-(feather*0.1));
+      if (left &gt; 0.0)
+         alpha = alpha * clamp(((ove_texcoord.x+(0.5/f))-(left*0.01))*f, 0.0, 1.0); // left
+      if (top &gt; 0.0)
+         alpha = alpha * clamp(((ove_texcoord.y+(0.5/f))-(top*0.01))*f, 0.0, 1.0); // top
+      if (right &gt; 0.0)
+         alpha = alpha * clamp((((1.0-ove_texcoord.x)+(0.5/f))-(right*0.01))*f, 0.0, 1.0); // right
+      if (bottom &gt; 0.0)
+         alpha = alpha * clamp((((1.0-ove_texcoord.y)+(0.5/f))-(bottom*0.01))*f, 0.0, 1.0); // bottom
+   }
+
+   if (invert)
+   {
+      frag_color = vec4( textureColor.r*(1.0 - alpha),
+                         textureColor.g*(1.0 - alpha),
+                         textureColor.b*(1.0 - alpha),
+                         1.0 - alpha );
+   }
+   else{
+      frag_color = vec4( textureColor.r*(alpha),
+                         textureColor.g*(alpha),
+                         textureColor.b*(alpha),
+                         alpha );
+   }
+}</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="myTexture">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="left">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>100</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="left" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">100</key>
+                                <key input="left" time="1001/1000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="top">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="right">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="bottom">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="bottom" time="1001/1000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="bottom" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="bottom" time="3003/1000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">100</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="feather">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="invert">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="myTexture" element="-1">
+                        <output>94854335039376</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94854356423648">
+                <expanded>0</expanded>
+                <x>-1.95266</x>
+                <y>-1.38667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140070963198032</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAAEkA/////AAAAakAAAVPAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>
