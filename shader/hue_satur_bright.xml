@@ -1,0 +1,204 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>139870040519728</ptr>
+                <uuid>{6cc763f9-2d69-40da-aafe-56e3f83f6279}</uuid>
+                <label>Hue/Saturation/Brightness</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: Hue/Saturation/Brightness
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D myTexture;
+
+//OVE name: hue
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 0
+//OVE description:
+uniform float hue;
+
+//OVE name: saturation
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 100
+//OVE description:
+uniform float saturation;
+
+//OVE name: brightness
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 100
+uniform float brightness;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+vec3 rgb2hsv(vec3 c) {
+    vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+    vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+    vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+
+    float d = q.x - min(q.w, q.y);
+    float e = 1.0e-10;
+    return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + e)), d / (q.x + e), q.x);
+}
+
+vec3 hsv2rgb(vec3 c) {
+    vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+    vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+    return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+void main(void) {
+   vec4 tex_color = texture2D(myTexture, ove_texcoord);
+
+   vec3 hsv = rgb2hsv(tex_color.rgb);
+   hsv.r += (hue/360.0);
+   hsv.g *= (saturation*0.01);
+   hsv.b *= (brightness*0.01);
+
+   vec3 rgb = hsv2rgb(hsv);
+
+   frag_color = vec4(
+      rgb.r,
+      rgb.g,
+      rgb.b,
+      tex_color.a
+   );
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="myTexture">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="hue">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="hue" time="1001/480" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="hue" time="10809/4000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">-20</key>
+                                <key input="hue" time="548599/168000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">20</key>
+                                <key input="hue" time="10817/2800" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="saturation">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>100</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="saturation" time="29029/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">100</key>
+                                <key input="saturation" time="4016/2625" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">130</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="brightness">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>100</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="brightness" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">100</key>
+                                <key input="brightness" time="11011/24000" type="2" inhandlex="-0.229396" inhandley="0" outhandlex="0.0625625" outhandley="0">100</key>
+                                <key input="brightness" time="7607/12000" type="2" inhandlex="-0.0625625" inhandley="0" outhandlex="0.0625625" outhandley="0">170</key>
+                                <key input="brightness" time="133319/168000" type="2" inhandlex="-0.0625625" inhandley="0" outhandlex="1" outhandley="0">100</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="myTexture" element="-1">
+                        <output>139870040501296</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="139870040519728">
+                <expanded>0</expanded>
+                <x>-2.02367</x>
+                <y>-1.68</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>139870039218896</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>

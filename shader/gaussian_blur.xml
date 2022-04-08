@@ -1,0 +1,225 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>139870040469040</ptr>
+                <uuid>{18bd8436-3dab-438f-80b9-2d3f4a106ee7}</uuid>
+                <label>gaussian blur</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: gaussian blur
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D image;
+
+//OVE name: sigma
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE default: 5.5
+//OVE description:
+uniform float sigma;
+
+//OVE name: horizontal
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: true
+//OVE description:
+uniform bool horiz_blur;
+
+//OVE name: vertical
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: true
+//OVE description:
+uniform bool vert_blur;
+
+
+//OVE end
+
+uniform vec2 resolution_in;
+
+#define M_PI 3.1415926535897932384626433832795
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+float gaussian(float x, float sigma) {
+   return (1.0/(sigma*sqrt(2.0*M_PI)))*exp(-0.5*pow(x/sigma, 2.0));
+}
+
+float gaussian2(float x, float y, float sigma) {
+   return (1.0/(pow(sigma, 2.0)*2.0*M_PI))*exp(-0.5*((pow(x, 2.0) + pow(y, 2.0))/pow(sigma, 2.0)));
+}
+
+void main(void) {
+   float rad = ceil(3.0 * sigma);
+
+   float sum = 0.0;
+
+   vec4 color = vec4(0.0);
+
+   bool radius_is_zero = (rad == 0.0 || sigma == 0.0);
+
+   int pass = 0;
+
+   if (!radius_is_zero) {
+      for (float x=-rad+0.5;x&lt;=rad;x+=2.0) {
+         sum += gaussian2(x, 0.0, sigma);
+      }
+   }
+
+   if ((!horiz_blur &amp;&amp; !vert_blur) || (radius_is_zero)) {
+      color = texture2D(image, ove_texcoord);
+   }
+
+   if (horiz_blur &amp;&amp; !radius_is_zero) {
+
+      pass++;
+      for (float x=-rad+0.5;x&lt;=rad;x+=2.0) {
+         float weight = (gaussian2(x, 0.0, sigma)/sum);
+         color += texture2D(image, (vec2(ove_texcoord.x + x/resolution_in.x, ove_texcoord.y)))*(weight);
+      }
+   }
+
+   if (vert_blur &amp;&amp; !radius_is_zero) {
+
+      pass++;
+      for (float y=-rad+0.5;y&lt;=rad;y+=2.0) {
+         float weight = (gaussian2(0.0, y, sigma)/sum);
+         color += texture2D(image, (vec2(ove_texcoord.x, ove_texcoord.y+y/resolution_in.y)))*(weight);
+      }
+   }
+
+   if (pass == 2) {
+      // color has twice the brightness it should have
+      color /= 2.;
+   }
+
+   frag_color = color;
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="image">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="sigma">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>10</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="horiz_blur">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="horiz_blur" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="horiz_blur" time="29029/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="horiz_blur" time="21021/8000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="vert_blur">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="vert_blur" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="vert_blur" time="29029/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="vert_blur" time="21021/8000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="image" element="-1">
+                        <output>139870040450944</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="139870040469040">
+                <expanded>0</expanded>
+                <x>-2.07101</x>
+                <y>-0.4</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>139870039218896</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>

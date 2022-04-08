@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>93965200713760</ptr>
+                <uuid>{e44a26a9-62d1-4ee2-9db5-7f3e78ce6b59}</uuid>
+                <label>noise</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: noise
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D myTexture;
+
+//OVE name: time
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE description: seed for randomness. To be manually animated
+uniform float time;
+
+//OVE name: amount
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 0
+//OVE default: 20
+//OVE description:
+uniform float amount;
+
+//OVE name: color noise
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: false
+//OVE description:
+uniform bool color;
+
+//OVE name: blend
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: true
+//OVE description:
+uniform bool blend;
+
+//OVE end
+
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+float PHI = 1.61803398874989484820459 * 00000.1; // Golden Ratio
+float PI  = 3.14159265358979323846264 * 00000.1; // PI
+float SQ2 = 1.41421356237309504880169 * 10000.0; // Square Root of Two
+
+float gold_noise(vec2 coordinate, float seed){
+    return fract(tan(distance(coordinate*(seed+PHI), vec2(PHI, PI)))*SQ2)*(amount*0.01);
+}
+
+void main(void) {
+   vec3 noise;
+   if (color) {
+      noise = vec3(gold_noise(ove_texcoord, time + 42069.0), gold_noise(ove_texcoord, time + 69220.0), gold_noise(ove_texcoord, time + 1337.0));
+   } else {
+      noise = vec3(gold_noise(ove_texcoord, time + 69420.0));
+   }
+
+   if (blend) {
+      noise = (noise - vec3(amount*0.005))*vec3(2.0);
+
+      vec4 textureColor = texture2D(myTexture, vec2(ove_texcoord.x, ove_texcoord.y));
+      frag_color = vec4(textureColor.rgb+noise, textureColor.a);
+   } else {
+      frag_color = vec4(noise, 1.0);
+   }
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="myTexture">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="time">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="time" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0"></key>
+                                <key input="time" time="9009/4000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">10</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="amount">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>20</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="color">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="blend">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>true</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="myTexture" element="-1">
+                        <output>93965201326736</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="93965200713760">
+                <expanded>0</expanded>
+                <x>-2.07101</x>
+                <y>-0.506667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>139870039218896</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>
