@@ -1,0 +1,241 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94629583998496</ptr>
+                <uuid>{de651482-5f9e-400e-b164-95e516d9ae06}</uuid>
+                <label>sphere</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: sphere
+//OVE shader_description: ported from Olive 0.1 filters
+
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description: scene buffer
+uniform sampler2D tex0;
+
+//OVE name: center
+//OVE type: POINT
+//OVE default: (0.5,0.5)
+//OVE description:
+uniform vec2 center;
+
+//OVE name: scale
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE max: 150
+//OVE default: 75
+//OVE description:
+uniform float scale;
+
+//OVE name: tile
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: true
+//OVE description:
+uniform bool tile;
+
+//OVE name: hide edges
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: false
+//OVE description:
+uniform bool hide_edges;
+
+//OVE name: stretch
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: true
+//OVE description:
+uniform bool stretch;
+
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+uniform vec2 resolution_in;
+
+
+void main(void) {
+   vec2 texCoord = ove_texcoord;
+
+   vec2 offset = center;
+
+   float xoff = center.x;
+   float yoff = center.y;
+
+   if (!stretch) {
+      if (resolution_in.x &gt; resolution_in.y) {
+         offset.x = (resolution_in.x/resolution_in.y);
+         texCoord.x *= offset.x;
+      } else {
+         offset.y = (resolution_in.y/resolution_in.x);
+         texCoord.y *= offset.y;
+      }
+   }
+
+   vec2 p = 2.0 * texCoord - offset;
+   vec2 adj_tc = 2.0 * ove_texcoord - 1.0;
+   float r = dot(p,p);
+   if (r &gt; 1.0) discard;
+   float f = (1.0-sqrt(1.0-r))/(r);
+   vec2 uv;
+   uv.x = (adj_tc.x*(1.5-scale*0.01))*f+0.5-(xoff*0.01);
+   uv.y = (adj_tc.y*(1.5-scale*0.01))*f+0.5-(yoff*0.01);
+   if (tile) {
+      uv.x = mod(uv.x, 1.0);
+      uv.y = mod(uv.y, 1.0);
+   } else if (hide_edges &amp;&amp; (uv.x &lt; 0.0 || uv.x &gt; 1.0 || uv.y &lt; 0.0 || uv.y &gt; 1.0)) {
+      discard;
+   }
+   frag_color = vec4(texture2D(tex0,uv));
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex0">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="center">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0.021902586020489286</track>
+                            <track>0.0935490957248347</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="center" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.021902586020489286</key>
+                                <key input="center" time="11011/2400" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.9560314282102006</key>
+                            </track>
+                            <track>
+                                <key input="center" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.0935490957248347</key>
+                                <key input="center" time="11011/2400" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.9609349420016589</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="scale">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>100</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tile">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="hide_edges">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="stretch">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex0" element="-1">
+                        <output>94629585805152</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94629583998496">
+                <expanded>0</expanded>
+                <x>-2.01972</x>
+                <y>-0.826667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140570521581952</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>

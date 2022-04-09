@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140706687097824</ptr>
+                <uuid>{972caa2e-6d25-4107-9cd7-ccfbffeacc5c}</uuid>
+                <label>swirl</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: swirl
+//OVE shader_description: ported from Olive 0.1 filters
+
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description: scene buffer
+uniform sampler2D myTexture;
+
+//OVE name: radius
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 20
+//OVE description:
+uniform float radius;
+
+//OVE name: angle
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 10
+//OVE description: angle in degrees
+uniform float angle;
+
+//OVE name: center
+//OVE type: POINT
+//OVE default: (0.5,0.5)
+//OVE description:
+uniform vec2 center;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+uniform vec2 resolution_in;
+
+#define M_PI 3.1415926535897932384626433832795
+
+
+void main(void) {
+
+   vec2 uv = ove_texcoord.st;
+
+   vec2 tc = uv;
+   tc -= center;
+   float dist = length(tc);
+   if (dist &lt; radius) {
+      float percent = (radius - dist) / radius;
+      float theta = percent * percent * (-angle*0.05*M_PI/180.0) * 8.0;
+      float s = sin(theta);
+      float c = cos(theta);
+      tc = vec2(dot(tc, vec2(c, -s)), dot(tc, vec2(s, c)));
+   }
+   tc += center;
+   frag_color = texture2D(myTexture, tc);
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="myTexture">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="radius">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="angle">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>180</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="center">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>0.058679312090950356</track>
+                            <track>0.5207039345948287</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="center" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="center" time="19019/4000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
+                            </track>
+                            <track>
+                                <key input="center" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.5</key>
+                                <key input="center" time="19019/4000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.5</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="myTexture" element="-1">
+                        <output>140706687079136</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140706687097824">
+                <expanded>0</expanded>
+                <x>-2.01972</x>
+                <y>-0.986667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140706685467008</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>

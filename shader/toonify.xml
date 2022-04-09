@@ -1,0 +1,353 @@
+<?xml version="1.0"?>
+<olive>
+    <version>211228</version>
+    <project>
+        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94275954547056</ptr>
+                <uuid>{340bbe91-efc2-4143-b57e-b8b623aa159c}</uuid>
+                <label>toonify</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: toonify
+//OVE shader_description: ported from Olive 0.1 filters
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description: scene buffer
+uniform sampler2D tex0;
+
+//OVE name: colors
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 360
+//OVE default: 12
+//OVE description:
+uniform float colors;
+
+//OVE name: saturation levels
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 4
+//OVE description:
+uniform float sat_levels;
+
+//OVE name: brightness levels
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 4
+//OVE description:
+uniform float bri_levels;
+
+//OVE name: edge tolerance
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE default: 20
+//OVE description:
+uniform float edge_thres;
+
+//OVE name: edge strength
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 5
+//OVE description:
+uniform float edge_thres2;
+
+//OVE end
+
+in vec2 ove_texcoord;
+out vec4 frag_color;
+
+vec3 RGBtoHSV( float r, float g, float b)
+{
+     float minv, maxv, delta;
+     vec3 res;
+
+     minv = min(min(r, g), b);
+     maxv = max(max(r, g), b);
+     res.z = maxv;            // v
+
+     delta = maxv - minv;
+
+     if( maxv != 0.0 )
+            res.y = delta / maxv;      // s
+     else {
+            // r = g = b = 0      // s = 0, v is undefined
+            res.y = 0.0;
+            res.x = -1.0;
+            return res;
+     }
+
+     if( r == maxv )
+            res.x = ( g - b ) / delta;      // between yellow &amp; magenta
+     else if( g == maxv )
+            res.x = 2.0 + ( b - r ) / delta;   // between cyan &amp; yellow
+     else
+            res.x = 4.0 + ( r - g ) / delta;   // between magenta &amp; cyan
+
+     res.x = res.x * 60.0;            // degrees
+     if( res.x &lt; 0.0 )
+            res.x = res.x + 360.0;
+
+     return res;
+}
+
+vec3 HSVtoRGB(float h, float s, float v )
+{
+     int i;
+     float f, p, q, t;
+     vec3 res;
+
+     if( s == 0.0 )
+     {
+            // achromatic (grey)
+            res.x = v;
+            res.y = v;
+            res.z = v;
+            return res;
+     }
+
+     h /= 60.0;         // sector 0 to 5
+     i = int(floor( h ));
+     f = h - float(i);         // factorial part of h
+     p = v * ( 1.0 - s );
+     q = v * ( 1.0 - s * f );
+     t = v * ( 1.0 - s * ( 1.0 - f ) );
+
+     switch(i)
+     {
+            case 0:
+                 res.x = v;
+                 res.y = t;
+                 res.z = p;
+                 break;
+            case 1:
+                 res.x = q;
+                 res.y = v;
+                 res.z = p;
+                 break;
+            case 2:
+                 res.x = p;
+                 res.y = v;
+                 res.z = t;
+                 break;
+            case 3:
+                 res.x = p;
+                 res.y = q;
+                 res.z = v;
+                 break;
+            case 4:
+                 res.x = t;
+                 res.y = p;
+                 res.z = v;
+                 break;
+            default:      // case 5:
+                 res.x = v;
+                 res.y = p;
+                 res.z = q;
+                 break;
+     }
+     return res;
+}
+
+// averaged pixel intensity from 3 color channels
+float avg_intensity(vec4 pix)
+{
+ return (pix.r + pix.g + pix.b)/3.;
+}
+
+vec4 get_pixel(vec2 coords, float dx, float dy)
+{
+ return texture(tex0,coords + vec2(dx, dy));
+}
+
+// returns pixel color
+float IsEdge(in vec2 coords)
+{
+    float dxtex = 1.0 /float(textureSize(tex0,0)) ;
+    float dytex = 1.0 /float(textureSize(tex0,0));
+    float pix[9];
+    int k = -1;
+    float delta;
+
+    // read neighboring pixel intensities
+    for (int i=-1; i&lt;2; i++) {
+     for(int j=-1; j&lt;2; j++) {
+        k++;
+        pix[k] = avg_intensity(get_pixel(coords,float(i)*dxtex,
+                                         float(j)*dytex));
+     }
+    }
+
+    // average color differences around neighboring pixels
+    delta = (abs(pix[1]-pix[7])+
+                    abs(pix[5]-pix[3]) +
+                    abs(pix[0]-pix[8])+
+                    abs(pix[2]-pix[6])
+                     )/4.;
+
+    //return clamp(5.5*delta,0.0,1.0);
+    return clamp(edge_thres2*delta,0.0,1.0);
+}
+
+void main() {
+    vec2 uv = ove_texcoord.xy;
+    vec4 tc = vec4(1.0, 0.0, 0.0, 1.0);
+    vec3 colorOrg = texture(tex0, uv).rgb;
+    vec3 vHSV =  RGBtoHSV(colorOrg.r,colorOrg.g,colorOrg.b);
+
+    // hue limiting
+    if (colors == 0.0) {
+        vHSV.y = 0.0;
+    } else {
+        float hue_divider = (360.0/colors);
+        vHSV.x = round(vHSV.x/hue_divider)*hue_divider;
+
+        float sat_divider = 100.0/sat_levels;
+        vHSV.y = round((vHSV.y*100.0)/sat_divider)*sat_divider/100.0;
+    }
+
+    float bri_divider = 100.0/bri_levels;
+    vHSV.z = round((vHSV.z*100.0)/bri_divider)*bri_divider/100.0;
+
+    float edg = IsEdge(uv);
+    vec3 vRGB = (edg &gt;= (1.0-((edge_thres-1.0)*0.01)))? vec3(0.0,0.0,0.0):HSVtoRGB(vHSV.x,vHSV.y,vHSV.z);
+    tc = vec4(vRGB.x,vRGB.y,vRGB.z, 1);
+    frag_color = tc;
+}</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex0">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="colors">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="sat_levels">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>4</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="bri_levels">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="edge_thres">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>10</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="edge_thres2">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>20</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex0" element="-1">
+                        <output>94275954235200</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94275954547056">
+                <expanded>0</expanded>
+                <x>-1.94083</x>
+                <y>-1.2</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140706685467008</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAACAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>
