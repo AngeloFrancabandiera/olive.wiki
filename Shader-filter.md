@@ -6,6 +6,9 @@ The GLSL shading language is a C-style language for composing and elaborating im
 
 
 > Note: this wiki will be applicable when PR 1839 is merged.
+> When this happens, (or if you want to check out [the relevant clone of the project](https://github.com/AngeloFrancabandiera/olive),
+> you can download a [demo project](./shader/demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
+> This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2
 
 This wiki assumes that you have a basic knowledge of Olive node editing workflow.
 Olive provides a “Shader” node that accepts a GLSL script and, by analyzing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes. We will see the syntax in detail later.
@@ -50,15 +53,13 @@ uniform sampler2D input_img;
 //OVE description: color applied to the gray scale
 uniform vec4 tone;
 
-// internal variable
-uniform int ove_iteration;
+//OVE end
 
 // pixel coordinates in range [0..1]x[0..1]
 in vec2 ove_texcoord;
 // output color
 out vec4 frag_color;
-
-//OVE end
+ 
 
 void main(void) {
 
@@ -216,15 +217,14 @@ uniform float intensity;
 //OVE description: when True, the input is passed to output as is.
 uniform bool disable;
 
-// unused variable
-uniform int ove_iteration;
+//OVE end
+
 
 // pixel coordinates in range [0..1]x[0..1]
 in vec2 ove_texcoord;
 // output color
 out vec4 frag_color;
 
-//OVE end
 
 void main(void) {
 
@@ -258,6 +258,19 @@ As you can see, the GUI is updated as soon as the editor is closed with the cont
 
 ![output_invalidated](./shader/images/outputInvalidated.jpg)
 
+
+### Special variables
+For some shaders, you may need the resolution of your composition in pixels. This value is available by typing:
+
+```
+uniform vec2 resolution_in;
+```
+
+Note however that variable `ove_texcoord` holds the coordinate of each pixel normalized in range 0-1 both horizintally and vertically.
+You will usually need such vale if aspect ration is needed.
+
+Sometimes you may need the current time since the begin of the sequence. In this case, just define an input of type float, (name it 'time' or give it any other name), and connect the `Time` node provided in Olive.
+Often this value is used as a seed for random numbers: this is the case of the 'Noise' filter in the [demo project](./shader/demo.zip).
 
 ## Errors in metadata
 Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable.
@@ -534,4 +547,42 @@ The next step is to indicate when the transition must begin and end. Our node ha
 The last thing to do is select the direction of the slide move. This can be selected by the drop down menu. This can be horizontal or vertical.
 
 
+## Some more sample code
+
+If you download the [demo project](./shader/demo.zip), you can find more filters implemeted as Shader nodes. They are mainly a port of Olive 0.1 video filters to OpenGL 3.2. Here is a list:
+
++ [brigthness/constrast](./shader/brigthness_constrast.xml)
++ [bulge](./shader/bulge.xml)
++ [chromatic aberration](./shader/chromatic_aberration.xml)
++ [color correction](./shader/color_correction.xml)
++ [color filter](./shader/color_filter.xml)
++ [colorize node](./shader/colorize_node.xml)
++ [crop](./shader/crop.xml)
++ [cross stich](./shader/cross_stich.xml)
++ [despill unfa](./shader/despill_unfa.xml)
++ [despill wilshaw](./shader/despill_wilshaw.xml)
++ [dilate erode](./shader/dilate_erode.xml)
++ [directional blur](./shader/directional_blur.xml)
++ [emboss](./shader/emboss.xml)
++ [fish eye](./shader/fish_eye.xml)
++ [flip](./shader/flip.xml)
++ [gaussian blur](./shader/gaussian_blur.xml)
++ [green screen](./shader/green_screen.xml)
++ [hue mask](./shader/hue_mask.xml)
++ [hue/saturation/brightness](./shader/hue_satur_bright.xml)
++ [invert](./shader/invert.xml)
++ [luma key](./shader/luma_key.xml)
++ [noise](./shader/noise.xml)
++ [pixelate](./shader/pixelate.xml)
++ [points](./shader/points.xml)
++ [posterize](./shader/posterize.xml)
++ [radial blur](./shader/radial_blur.xml)
++ [ripple](./shader/ripple.xml)
++ [slide transition](./shader/slide_transition.xml)
++ [sphere](./shader/sphere.xml)
++ [swirl](./shader/swirl.xml)
++ [tile](./shader/tile.xml)
++ [toonify](./shader/toonify.xml)
++ [vignette](./shader/vignette.xml)
++ [wave](./shader/wave.xml)
 
