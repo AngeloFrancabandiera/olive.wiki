@@ -6,7 +6,8 @@ The GLSL shading language is a C-style language for composing and elaborating im
 
 
 > Note: this wiki will be applicable when PR 1839 is merged.
-> When this happens, (or if you want to check out [the relevant clone of the project](https://github.com/AngeloFrancabandiera/olive),
+>
+> When this happens, (or if you want to check out [the relevant clone of the project](https://github.com/AngeloFrancabandiera/olive)),
 > you can download a [demo project](./shader/demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
 > This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2
 
