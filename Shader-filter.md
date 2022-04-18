@@ -8,7 +8,7 @@ The GLSL shading language is a C-style language for composing and elaborating im
 > Note: this wiki will be applicable when PR 1839 is merged.
 >
 > When this happens, (or if you want to clone [the relevant clone of the project](https://github.com/AngeloFrancabandiera/olive)),
-> you can download a [demo project](./shader/demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
+> you can download a [demo project](./shader/filters_demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
 > The result you should obtain is [this](https://www.youtube.com/watch?v=swOK5y5M1f8).
 > This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2
 
@@ -272,7 +272,7 @@ Note however that variable `ove_texcoord` holds the coordinate of each pixel nor
 You will usually need such vale if aspect ration is needed.
 
 Sometimes you may need the current time since the begin of the sequence. In this case, just define an input of type float, (name it 'time' or give it any other name), and connect the `Time` node provided in Olive.
-Often this value is used as a seed for random numbers: this is the case of the 'Noise' filter in the [demo project](./shader/demo.zip).
+Often this value is used as a seed for random numbers: this is the case of the 'Noise' filter in the [demo project](./shader/filters_demo.zip).
 
 ## Errors in metadata
 Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable.
@@ -551,7 +551,7 @@ The last thing to do is select the direction of the slide move. This can be sele
 
 ## Some more sample code
 
-If you download the [demo project](./shader/demo.zip), you can find more filters implemeted as Shader nodes. They are mainly a port of Olive 0.1 video filters to OpenGL 3.2. Here is a list:
+If you download the [demo project](./shader/filters_demo.zip), you can find more filters implemeted as Shader nodes. They are mainly a port of Olive 0.1 video filters to OpenGL 3.2. Here is a list:
 
 + [brigthness/constrast](./shader/brigthness_constrast.xml)
 + [bulge](./shader/bulge.xml)
@@ -587,4 +587,41 @@ If you download the [demo project](./shader/demo.zip), you can find more filters
 + [toonify](./shader/toonify.xml)
 + [vignette](./shader/vignette.xml)
 + [wave](./shader/wave.xml)
+
+
+The [blend mode demo project](./shader/blend_modes_demo.zip) shows how blend modes can be implemented with the Shader filter.
+All blend modes are taken from https://github.com/jamieowen/glsl-blend . You can also download the [node setup](./shader/blend_mode.xml) to include in your projects.
+
+The blending modes that are implemented are:
+
++ ADD
++ AVERAGE
++ COLOR BURN
++ COLOR DODGE
++ DARKEN
++ DIFFERENCE
++ EXCLUSION
++ GLOW
++ HARD LIGHT
++ HARD MIX
++ LIGHTEN
++ LINEAR BURN
++ LINEAR DODGE
++ LINEAR LIGHT
++ MULTIPLY
++ NEGATION
++ NORMAL
++ OVERLAY
++ PHOENIX
++ PIN LIGHT
++ REFLECT
++ SCREEN
++ SOFT LIGHT
++ SUBSTRACT
++ SUBTRACT
++ VIVID LIGHT
+
+Here is a sample of outputs for some blending modes; the full result is shown in [this video](https://www.youtube.com/watch?v=kZ5-8kwuO54).
+
+![blend_modes](./shader/images/blend_modes.jpg)
 

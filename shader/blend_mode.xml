@@ -1,0 +1,727 @@
+<?xml version="1.0"?>
+<olive>
+    <version>220403</version>
+    <project>
+        <uuid>{0ec7f8b1-5e44-46b5-b670-4cc52a4ae387}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>140530122419456</ptr>
+                <label>blend</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>//OVE shader_name: blend
+//OVE shader_description: blend modes from https://github.com/jamieowen/glsl-blend
+
+//OVE name: base
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D base_in;
+
+//OVE name: blend
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D blend_in;
+
+//OVE name: mode
+//OVE type: SELECTION
+//OVE values:  0  &quot;ADD&quot;
+//OVE values:  1  &quot;AVERAGE&quot;
+//OVE values:  2  &quot;COLOR BURN&quot;
+//OVE values:  3  &quot;COLOR DODGE&quot;
+//OVE values:  4  &quot;DARKEN&quot;
+//OVE values:  5  &quot;DIFFERENCE&quot;
+//OVE values:  6  &quot;EXCLUSION&quot;
+//OVE values:  7  &quot;GLOW&quot;
+//OVE values:  8  &quot;HARD LIGHT&quot;
+//OVE values:  9  &quot;HARD MIX&quot;
+//OVE values: 10  &quot;LIGHTEN&quot;
+//OVE values: 11  &quot;LINEAR BURN&quot;
+//OVE values: 12  &quot;LINEAR DODGE&quot;
+//OVE values: 13  &quot;LINEAR LIGHT&quot;
+//OVE values: 14  &quot;MULTIPLY&quot;
+//OVE values: 15  &quot;NEGATION&quot;
+//OVE values: 16  &quot;NORMAL&quot;
+//OVE values: 17  &quot;OVERLAY&quot;
+//OVE values: 18  &quot;PHOENIX&quot;
+//OVE values: 19  &quot;PIN LIGHT&quot;
+//OVE values: 20  &quot;REFLECT&quot;
+//OVE values: 21  &quot;SCREEN&quot;
+//OVE values: 22  &quot;SOFT LIGHT&quot;
+//OVE values: 23  &quot;SUBSTRACT&quot;
+//OVE values: 24  &quot;SUBTRACT&quot;
+//OVE values: 25  &quot;VIVID LIGHT&quot;
+//OVE default: 16
+//OVE description:
+uniform int mode_in;
+
+#define  MODE_ADD             0
+#define  MODE_AVERAGE         1
+#define  MODE_COLOR_BURN      2
+#define  MODE_COLOR_DODGE     3
+#define  MODE_DARKEN          4
+#define  MODE_DIFFERENCE      5
+#define  MODE_EXCLUSION       6
+#define  MODE_GLOW            7
+#define  MODE_HARD_LIGHT      8
+#define  MODE_HARD_MIX        9
+#define  MODE_LIGHTEN         10
+#define  MODE_LINEAR_BURN     11
+#define  MODE_LINEAR_DODGE    12
+#define  MODE_LINEAR_LIGHT    13
+#define  MODE_MULTIPLY        14
+#define  MODE_NEGATION        15
+#define  MODE_NORMAL          16
+#define  MODE_OVERLAY         17
+#define  MODE_PHOENIX         18
+#define  MODE_PIN_LIGHT       19
+#define  MODE_REFLECT         20
+#define  MODE_SCREEN          21
+#define  MODE_SOFT_LIGHT      22
+#define  MODE_SUBSTRACT       23
+#define  MODE_SUBTRACT        24
+#define  MODE_VIVID_LIGHT     25
+
+//OVE name: opacity
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 1
+//OVE default: 0.5
+//OVE description:
+uniform float opacity_in;
+
+//OVE name: switch base/blend
+//OVE type: BOOLEAN
+//OVE flag: NOT_CONNECTABLE
+//OVE default: false
+//OVE description: when True, switch base texture and blend texture
+uniform bool switch_inputs;
+
+//OVE end
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+float blendAdd(float base, float blend) {
+   return min(base+blend,1.0);
+}
+
+vec4 blendAdd(vec4 base, vec4 blend) {
+   return min(base+blend,vec4(1.0));
+}
+
+vec4 blendAdd(vec4 base, vec4 blend, float opacity) {
+   return (blendAdd(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendAverage(vec4 base, vec4 blend) {
+   return (base+blend)/2.0;
+}
+
+vec4 blendAverage(vec4 base, vec4 blend, float opacity) {
+   return (blendAverage(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendColorBurn(float base, float blend) {
+   return (blend==0.0)?blend:max((1.0-((1.0-base)/blend)),0.0);
+}
+
+vec4 blendColorBurn(vec4 base, vec4 blend) {
+   return vec4(blendColorBurn(base.r,blend.r),blendColorBurn(base.g,blend.g),
+               blendColorBurn(base.b,blend.b), blendColorBurn(base.a,blend.a));
+}
+
+vec4 blendColorBurn(vec4 base, vec4 blend, float opacity) {
+   return (blendColorBurn(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendColorDodge(float base, float blend) {
+   return (blend==1.0)?blend:min(base/(1.0-blend),1.0);
+}
+
+vec4 blendColorDodge(vec4 base, vec4 blend) {
+   return vec4(blendColorDodge(base.r,blend.r),blendColorDodge(base.g,blend.g),
+               blendColorDodge(base.b,blend.b), blendColorDodge(base.a,blend.a));
+}
+
+vec4 blendColorDodge(vec4 base, vec4 blend, float opacity) {
+   return (blendColorDodge(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendDarken(float base, float blend) {
+   return min(blend,base);
+}
+
+vec4 blendDarken(vec4 base, vec4 blend) {
+   return vec4(blendDarken(base.r,blend.r),blendDarken(base.g,blend.g),
+               blendDarken(base.b,blend.b), blendDarken(base.a,blend.a));
+}
+
+vec4 blendDarken(vec4 base, vec4 blend, float opacity) {
+   return (blendDarken(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendExclusion(vec4 base, vec4 blend) {
+   return base+blend-2.0*base*blend;
+}
+
+vec4 blendExclusion(vec4 base, vec4 blend, float opacity) {
+   return (blendExclusion(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendDifference(vec4 base, vec4 blend) {
+   return abs(base-blend);
+}
+
+vec4 blendDifference(vec4 base, vec4 blend, float opacity) {
+   return (blendDifference(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendOverlay(float base, float blend) {
+   return base&lt;0.5?(2.0*base*blend):(1.0-2.0*(1.0-base)*(1.0-blend));
+}
+
+vec4 blendOverlay(vec4 base, vec4 blend) {
+   return vec4(blendOverlay(base.r,blend.r),blendOverlay(base.g,blend.g),
+               blendOverlay(base.b,blend.b), blendOverlay(base.a,blend.a));
+}
+
+vec4 blendOverlay(vec4 base, vec4 blend, float opacity) {
+   return (blendOverlay(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendNormal(vec4 base, vec4 blend) {
+   return base*base.a + blend*(1.0 - base.a);
+}
+
+vec4 blendNormal(vec4 base, vec4 blend, float opacity) {
+   return (blendNormal(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendHardLight(vec4 base, vec4 blend) {
+   return blendOverlay(blend,base);
+}
+
+vec4 blendHardLight(vec4 base, vec4 blend, float opacity) {
+   return (blendHardLight(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendReflect(float base, float blend) {
+   return (blend==1.0)?blend:min(base*base/(1.0-blend),1.0);
+}
+
+vec4 blendReflect(vec4 base, vec4 blend) {
+   return vec4(blendReflect(base.r,blend.r),blendReflect(base.g,blend.g),
+               blendReflect(base.b,blend.b), blendReflect(base.a,blend.a));
+}
+
+vec4 blendReflect(vec4 base, vec4 blend, float opacity) {
+   return (blendReflect(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendGlow(vec4 base, vec4 blend) {
+   return blendReflect(blend,base);
+}
+
+vec4 blendGlow(vec4 base, vec4 blend, float opacity) {
+   return (blendGlow(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendLighten(float base, float blend) {
+   return max(blend,base);
+}
+
+vec4 blendLighten(vec4 base, vec4 blend) {
+   return vec4( blendLighten(base.r,blend.r),blendLighten(base.g,blend.g),
+                blendLighten(base.b,blend.b), blendLighten(base.a,blend.a));
+}
+
+vec4 blendLighten(vec4 base, vec4 blend, float opacity) {
+   return (blendLighten(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendVividLight(float base, float blend) {
+   return (blend&lt;0.5)?blendColorBurn(base,(2.0*blend)):blendColorDodge(base,(2.0*(blend-0.5)));
+}
+
+vec4 blendVividLight(vec4 base, vec4 blend) {
+   return vec4( blendVividLight(base.r,blend.r),blendVividLight(base.g,blend.g),
+                blendVividLight(base.b,blend.b), blendVividLight(base.a,blend.a));
+}
+
+vec4 blendVividLight(vec4 base, vec4 blend, float opacity) {
+   return (blendVividLight(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendSubtract(float base, float blend) {
+   return max(base+blend-1.0,0.0);
+}
+
+vec4 blendSubtract(vec4 base, vec4 blend) {
+   return max(base+blend-vec4(1.0),vec4(0.0));
+}
+
+vec4 blendSubtract(vec4 base, vec4 blend, float opacity) {
+   return (blendSubtract(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendLinearBurn(float base, float blend) {
+   // Note : Same implementation as BlendSubtractf
+   return max(base+blend-1.0,0.0);
+}
+
+vec4 blendLinearBurn(vec4 base, vec4 blend) {
+   // Note : Same implementation as BlendSubtract
+   return max(base+blend-vec4(1.0),vec4(0.0));
+}
+
+vec4 blendLinearBurn(vec4 base, vec4 blend, float opacity) {
+   return (blendLinearBurn(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendLinearDodge(float base, float blend) {
+   // Note : Same implementation as BlendAddf
+   return min(base+blend,1.0);
+}
+
+vec4 blendLinearDodge(vec4 base, vec4 blend) {
+   // Note : Same implementation as BlendAdd
+   return min(base+blend,vec4(1.0));
+}
+
+vec4 blendLinearDodge(vec4 base, vec4 blend, float opacity) {
+   return (blendLinearDodge(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendHardMix(float base, float blend) {
+   return (blendVividLight(base,blend)&lt;0.5)?0.0:1.0;
+}
+
+vec4 blendHardMix(vec4 base, vec4 blend) {
+   return vec4(blendHardMix(base.r,blend.r),blendHardMix(base.g,blend.g),
+               blendHardMix(base.b,blend.b), blendHardMix(base.a,blend.a));
+}
+
+vec4 blendHardMix(vec4 base, vec4 blend, float opacity) {
+   return (blendHardMix(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendMultiply(vec4 base, vec4 blend) {
+   return base*blend;
+}
+
+vec4 blendMultiply(vec4 base, vec4 blend, float opacity) {
+   return (blendMultiply(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendPhoenix(vec4 base, vec4 blend) {
+   return min(base,blend)-max(base,blend)+vec4(1.0);
+}
+
+vec4 blendPhoenix(vec4 base, vec4 blend, float opacity) {
+   return (blendPhoenix(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+vec4 blendNegation(vec4 base, vec4 blend) {
+   return vec4(1.0)-abs(vec4(1.0)-base-blend);
+}
+
+vec4 blendNegation(vec4 base, vec4 blend, float opacity) {
+   return (blendNegation(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendScreen(float base, float blend) {
+   return 1.0-((1.0-base)*(1.0-blend));
+}
+
+vec4 blendScreen(vec4 base, vec4 blend) {
+   return vec4(blendScreen(base.r,blend.r),blendScreen(base.g,blend.g),
+               blendScreen(base.b,blend.b), blendScreen(base.a,blend.a));
+}
+
+vec4 blendScreen(vec4 base, vec4 blend, float opacity) {
+   return (blendScreen(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendPinLight(float base, float blend) {
+   return (blend&lt;0.5)?blendDarken(base,(2.0*blend)):blendLighten(base,(2.0*(blend-0.5)));
+}
+
+vec4 blendPinLight(vec4 base, vec4 blend) {
+   return vec4(blendPinLight(base.r,blend.r),blendPinLight(base.g,blend.g),
+               blendPinLight(base.b,blend.b), blendPinLight(base.a,blend.a));
+}
+
+vec4 blendPinLight(vec4 base, vec4 blend, float opacity) {
+   return (blendPinLight(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendLinearLight(float base, float blend) {
+   return blend&lt;0.5?blendLinearBurn(base,(2.0*blend)):blendLinearDodge(base,(2.0*(blend-0.5)));
+}
+
+vec4 blendLinearLight(vec4 base, vec4 blend) {
+   return vec4(blendLinearLight(base.r,blend.r),blendLinearLight(base.g,blend.g),
+               blendLinearLight(base.b,blend.b), blendLinearLight(base.a,blend.a));
+}
+
+vec4 blendLinearLight(vec4 base, vec4 blend, float opacity) {
+   return (blendLinearLight(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendSoftLight(float base, float blend) {
+   return (blend&lt;0.5)?(2.0*base*blend+base*base*(1.0-2.0*blend)):(sqrt(base)*(2.0*blend-1.0)+2.0*base*(1.0-blend));
+}
+
+vec4 blendSoftLight(vec4 base, vec4 blend) {
+   return vec4(blendSoftLight(base.r,blend.r),blendSoftLight(base.g,blend.g),
+               blendSoftLight(base.b,blend.b), blendSoftLight(base.a,blend.a));
+}
+
+vec4 blendSoftLight(vec4 base, vec4 blend, float opacity) {
+   return (blendSoftLight(base, blend) * opacity + base * (1.0 - opacity));
+}
+
+float blendSubstract(float base, float blend) {
+   return max(base+blend-1.0,0.0);
+}
+
+vec4 blendSubstract(vec4 base, vec4 blend) {
+   return max(base+blend-vec4(1.0),vec4(0.0));
+}
+
+vec4 blendSubstract(vec4 base, vec4 blend, float opacity) {
+   return (blendSubstract(base, blend) * opacity + blend * (1.0 - opacity));
+}
+
+
+void main(void) {
+
+   vec4 base_tex;
+   vec4 blend_tex;
+
+   if (switch_inputs) {
+      blend_tex = texture2D(base_in, ove_texcoord);
+      base_tex = texture2D(blend_in, ove_texcoord);
+   }
+   else {
+      base_tex = texture2D(base_in, ove_texcoord);
+      blend_tex = texture2D(blend_in, ove_texcoord);
+   }
+
+   switch(mode_in) {
+      case MODE_ADD:
+         frag_color = blendAdd( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_AVERAGE:
+         frag_color = blendAverage( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_COLOR_BURN:
+         frag_color = blendColorBurn( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_COLOR_DODGE:
+         frag_color = blendColorDodge( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_DARKEN:
+         frag_color = blendDarken( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_DIFFERENCE:
+         frag_color = blendDifference( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_EXCLUSION:
+         frag_color = blendExclusion( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_GLOW:
+         frag_color = blendGlow( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_HARD_LIGHT:
+         frag_color = blendHardLight( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_HARD_MIX:
+         frag_color = blendHardMix( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_LIGHTEN:
+         frag_color = blendLighten( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_LINEAR_BURN:
+         frag_color = blendLinearBurn( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_LINEAR_DODGE:
+         frag_color = blendLinearDodge( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_LINEAR_LIGHT:
+         frag_color = blendLinearLight( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_MULTIPLY:
+         frag_color = blendMultiply( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_NEGATION:
+         frag_color = blendNegation( base_tex, blend_tex, opacity_in);
+      break;
+      default:
+      case MODE_NORMAL:
+         frag_color = blendNormal( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_OVERLAY:
+         frag_color = blendOverlay( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_PHOENIX:
+         frag_color = blendPhoenix( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_PIN_LIGHT:
+         frag_color = blendPinLight( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_REFLECT:
+         frag_color = blendReflect( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_SCREEN:
+         frag_color = blendScreen( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_SOFT_LIGHT:
+         frag_color = blendSoftLight( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_SUBSTRACT:
+         frag_color = blendSubstract( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_SUBTRACT:
+         frag_color = blendSubtract( base_tex, blend_tex, opacity_in);
+      break;
+      case MODE_VIVID_LIGHT:
+         frag_color = blendVividLight( base_tex, blend_tex, opacity_in);
+      break;
+   }
+}
+
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="base_in">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="blend_in">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="mode_in">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>16</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="mode_in" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">16</key>
+                                <key input="mode_in" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">16</key>
+                                <key input="mode_in" time="1001/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">16</key>
+                                <key input="mode_in" time="3003/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="mode_in" time="1001/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                                <key input="mode_in" time="1001/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
+                                <key input="mode_in" time="3003/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
+                                <key input="mode_in" time="7007/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">2</key>
+                                <key input="mode_in" time="2002/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">2</key>
+                                <key input="mode_in" time="9009/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">3</key>
+                                <key input="mode_in" time="1001/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">3</key>
+                                <key input="mode_in" time="11011/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">4</key>
+                                <key input="mode_in" time="3003/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">4</key>
+                                <key input="mode_in" time="13013/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">5</key>
+                                <key input="mode_in" time="7007/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">5</key>
+                                <key input="mode_in" time="3003/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">6</key>
+                                <key input="mode_in" time="4004/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">6</key>
+                                <key input="mode_in" time="17017/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">7</key>
+                                <key input="mode_in" time="9009/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">7</key>
+                                <key input="mode_in" time="19019/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">8</key>
+                                <key input="mode_in" time="1001/25" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">8</key>
+                                <key input="mode_in" time="21021/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">9</key>
+                                <key input="mode_in" time="11011/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">9</key>
+                                <key input="mode_in" time="23023/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">10</key>
+                                <key input="mode_in" time="6006/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">10</key>
+                                <key input="mode_in" time="1001/20" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">11</key>
+                                <key input="mode_in" time="13013/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">11</key>
+                                <key input="mode_in" time="27027/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">12</key>
+                                <key input="mode_in" time="7007/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">12</key>
+                                <key input="mode_in" time="29029/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">13</key>
+                                <key input="mode_in" time="3003/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">13</key>
+                                <key input="mode_in" time="31031/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">14</key>
+                                <key input="mode_in" time="8008/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">14</key>
+                                <key input="mode_in" time="989989/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">15</key>
+                                <key input="mode_in" time="1020019/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">15</key>
+                                <key input="mode_in" time="1050049/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">17</key>
+                                <key input="mode_in" time="1080079/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">17</key>
+                                <key input="mode_in" time="1110109/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">18</key>
+                                <key input="mode_in" time="1140139/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">18</key>
+                                <key input="mode_in" time="1170169/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">19</key>
+                                <key input="mode_in" time="1200199/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">19</key>
+                                <key input="mode_in" time="1230229/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">20</key>
+                                <key input="mode_in" time="1260259/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">20</key>
+                                <key input="mode_in" time="1290289/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">21</key>
+                                <key input="mode_in" time="1320319/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">21</key>
+                                <key input="mode_in" time="1350349/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">22</key>
+                                <key input="mode_in" time="1380379/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">22</key>
+                                <key input="mode_in" time="1410409/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">23</key>
+                                <key input="mode_in" time="1440439/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">23</key>
+                                <key input="mode_in" time="1470469/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">24</key>
+                                <key input="mode_in" time="1500499/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">24</key>
+                                <key input="mode_in" time="1530529/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">25</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="opacity_in">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>0.9</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="switch_inputs">
+                    <primary>
+                        <keyframing>1</keyframing>
+                        <standard>
+                            <track>false</track>
+                        </standard>
+                        <keyframes>
+                            <track>
+                                <key input="switch_inputs" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1001/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="3003/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1001/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1001/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="3003/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="7007/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="2002/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="9009/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1001/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="11011/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="3003/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="13013/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="7007/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="3003/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="4004/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="17017/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="9009/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="19019/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1001/25" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="21021/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="11011/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="23023/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="6006/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1001/20" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="13013/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="27027/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="7007/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="29029/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="3003/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="31031/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="8008/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="989989/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1020019/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1050049/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1080079/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1110109/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1140139/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1170169/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1200199/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1230229/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1260259/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1290289/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1320319/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1350349/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1380379/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1410409/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1440439/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1470469/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1500499/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                                <key input="switch_inputs" time="1530529/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
+                                <key input="switch_inputs" time="1560559/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
+                            </track>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="base_in" element="-1">
+                        <output>140530122421216</output>
+                    </connection>
+                    <connection input="blend_in" element="-1">
+                        <output>140530122285584</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="140530122419456">
+                <expanded>1</expanded>
+                <x>-0.299803</x>
+                <y>-0.773333</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140530122044656</sequence>
+                <state>AAAA/wAAAAEAAAADAAAAjAAAAEYAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACcvwBAAAABfwAAAAAAAADoAAAAM4A////+gAAAAEBAAAAA/sAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAEgBOAG8AZABlAFAAYQBuAGUAbAEAAAAA/////wAAAFAA////+wAAABQAQwB1AHIAdgBlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAABQAUwBjAG8AcABlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAACYAUwBlAHEAdQBlAG4AYwBlAFYAaQBlAHcAZQByAFAAYQBuAGUAbAEAAAOmAAADkgAAATQA////+wAAACIAUABpAHgAZQBsAFMAYQBtAHAAbABlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV8AAAADAAAHOAAAAUb8AQAAAAb8AAAAAAAAAU0AAADtAP////oAAAAAAQAAAAL7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAO0A////+wAAABgAUAByAG8AagBlAGMAdABQAGEAbgBlAGwBAAAAAP////8AAAAAAAAAAPsAAAASAFQAbwBvAGwAUABhAG4AZQBsAQAAAVMAAABOAAAASQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAacAAAWRAAAAmgD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgAAAAL+AAAAhAAAADoA////+wAAABoAVABpAG0AZQBsAGkAbgBlAFAAYQBuAGUAbAEAAAHKAAAFbgAAAAAAAAAAAAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
+        </layout>
+    </project>
+</olive>
