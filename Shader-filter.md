@@ -551,6 +551,8 @@ The last thing to do is select the direction of the slide move. This can be sele
 
 ## Some more sample code
 
+### Video filters
+
 If you download the [demo project](./shader/filters_demo.zip), you can find more filters implemeted as Shader nodes. They are mainly a port of Olive 0.1 video filters to OpenGL 3.2. Here is a list:
 
 + [brigthness/constrast](./shader/brigthness_constrast.xml)
@@ -588,6 +590,7 @@ If you download the [demo project](./shader/filters_demo.zip), you can find more
 + [vignette](./shader/vignette.xml)
 + [wave](./shader/wave.xml)
 
+### Blending modes
 
 The [blend mode demo project](./shader/blend_modes_demo.zip) shows how blend modes can be implemented with the Shader filter.
 All blend modes are taken from https://github.com/jamieowen/glsl-blend . You can also download the [node setup](./shader/blend_mode.xml) to include in your projects.
@@ -624,4 +627,12 @@ The blending modes that are implemented are:
 Here is a sample of outputs for some blending modes; the full result is shown in [this video](https://www.youtube.com/watch?v=kZ5-8kwuO54).
 
 ![blend_modes](./shader/images/blend_modes.jpg)
+
+### Separating channels
+
+So far, a Shader node has only a single output. If we need more output, such as separated red, green and blue channels, we need to send the same input to several nodes; each node produces one output.
+
+In [this example](./shader/channel_blur_demo.zip), we separate the channels, then we blur the red channel only, and finally swap green and blue channels. To recombine the channels after processing, a single node is enough. In the final node, it would be easy to control the gain of each channel, so that we can build a channel mixer.
+
+![channel_blur](./shader/images/channel_blur.jpg)
 
