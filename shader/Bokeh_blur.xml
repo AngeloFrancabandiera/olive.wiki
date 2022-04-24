@@ -1,0 +1,213 @@
+<?xml version="1.0"?>
+<olive>
+    <version>220403</version>
+    <project>
+        <uuid>{ce73282a-50ca-401e-982c-ff68c34547ac}</uuid>
+        <nodes>
+            <node id="org.olivevideoeditor.Olive.shader">
+                <ptr>94634853935376</ptr>
+                <label>Bokeh blur</label>
+                <color>-1</color>
+                <input id="source">
+                    <primary>
+                        <standard>
+                            <track>/***
+
+    Bokeh disc. Fixed for Scaling and Noise, Optimized for MIPMAP
+
+    Port of https://www.shadertoy.com/view/4d2Xzw by David Hoskins.
+    Adaption and Implementation by CGVIRUS for Olive-Editor Community
+
+    License Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License.
+
+***/
+
+//OVE shader_name:  Bokeh blur
+//OVE shader_description: Port of https://www.shadertoy.com/view/4d2Xzw by David Hoskins.
+
+//OVE name: input
+//OVE type: TEXTURE
+//OVE flag: NOT_KEYFRAMABLE
+//OVE description:
+uniform sampler2D tex;
+
+//OVE name: Disc Size
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 64
+//OVE max: 1024
+//OVE default: 256
+//OVE description:
+uniform float Samples;
+
+//OVE name: Blur
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE max: 10
+//OVE default: 0.5
+//OVE description:
+uniform float Amount;
+
+//OVE name: Exposure
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.01
+//OVE max: 10
+//OVE default: 1
+//OVE description:
+uniform float Exposure;
+
+//OVE end
+
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+
+#define USE_MIPMAP
+#define GOLDEN_ANGLE 2.39996323
+
+uniform vec2 resolution_in;
+
+
+mat2 rot = mat2(cos(GOLDEN_ANGLE), sin(GOLDEN_ANGLE), -sin(GOLDEN_ANGLE), cos(GOLDEN_ANGLE));
+
+vec3 Bokeh(sampler2D tex, vec2 uv, float radius, float amount)
+{
+    vec2 rscale = vec2(1.0,1.0);
+    vec3 acc = vec3(0.0);
+    vec3 div = vec3(0.0);
+    vec2 pixel = (1.0 / resolution_in.xy)*rscale;
+    float r = 1.0;
+    vec2 vangle = vec2(0.0,radius);
+    amount += radius*5000.0;
+
+    for (int j = 0; j &lt; int(Samples); j++)
+    {
+        r += 1. / r;
+        vangle = rot * vangle;
+        vec2 tuv = (uv + pixel * (r-1.) * vangle);
+        vec3 col = textureLod(tex, tuv, radius*.8).xyz;
+        col *= Exposure;
+        vec3 bokeh = pow(col, vec3(9.0)) * amount+.4;
+        acc += col * bokeh;
+        div += bokeh;
+    }
+    return acc / div;
+}
+
+void main(void)
+{
+    vec2 uv = ove_texcoord;
+    float a = 40.0;
+
+    frag_color = vec4(Bokeh(tex, uv, Amount, a),texture2D( tex, uv ).a);
+}
+</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="issues">
+                    <primary>
+                        <standard>
+                            <track>None</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="tex">
+                    <primary>
+                        <standard>
+                            <track></track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="Samples">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>512</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="Amount">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <input id="Exposure">
+                    <primary>
+                        <keyframing>0</keyframing>
+                        <standard>
+                            <track>1.5</track>
+                        </standard>
+                        <keyframes>
+                            <track/>
+                        </keyframes>
+                    </primary>
+                    <subelements count="0"/>
+                </input>
+                <links/>
+                <connections>
+                    <connection input="tex" element="-1">
+                        <output>94634837510688</output>
+                    </connection>
+                </connections>
+                <hints>
+                    <hint input="issues" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                    <hint input="source" element="-1">
+                        <types/>
+                        <index>-1</index>
+                        <tag></tag>
+                    </hint>
+                </hints>
+                <custom/>
+            </node>
+        </nodes>
+        <positions/>
+        <properties>
+            <node ptr="94634853935376">
+                <expanded>0</expanded>
+                <x>-2.15385</x>
+                <y>-0.106667</y>
+            </node>
+        </properties>
+        <layout>
+            <folders/>
+            <timeline>
+                <sequence>140619041289584</sequence>
+                <state>AAAA/wAAAAEAAAADAAAApQAAAEYAAAAAAf////8BAAAAAgA=</state>
+            </timeline>
+            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACY/wBAAAABfwAAAAAAAADmQAAAM4A////+gAAAAEBAAAAA/sAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAEgBOAG8AZABlAFAAYQBuAGUAbAEAAAAA/////wAAAFAA////+wAAABQAQwB1AHIAdgBlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAABQAUwBjAG8AcABlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAACYAUwBlAHEAdQBlAG4AYwBlAFYAaQBlAHcAZQByAFAAYQBuAGUAbAEAAAOfAAADmQAAATQA////+wAAACIAUABpAHgAZQBsAFMAYQBtAHAAbABlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV8AAAADAAAHOAAAAVX8AQAAAAX7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAAAAABVAAAAO0A////+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABWgAAAEkAAABJAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAABqQAABU8AAACaAP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
+        </layout>
+    </project>
+</olive>
