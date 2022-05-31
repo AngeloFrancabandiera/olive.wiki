@@ -590,6 +590,13 @@ If you download the [demo project](./shader/filters_demo.zip), you can find more
 + [vignette](./shader/vignette.xml)
 + [wave](./shader/wave.xml)
 
+Some other shaders, not present in demo project but present in Olive 0.1 as "community maintained", are:
+
++ [bokeh blur](./shader/Bokeh_blur.xml)
++ [barrel distortion](./shader/barrel_distortion.xml)
++ [find edges](./shader/find_edges.xml)
++ [radial wipe](./shader/radial_wipe.xml)
+
 ### Blending modes
 
 The [blend mode demo project](./shader/blend_modes_demo.zip) shows how blend modes can be implemented with the Shader filter.
