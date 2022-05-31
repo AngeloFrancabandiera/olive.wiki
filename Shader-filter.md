@@ -643,3 +643,10 @@ In [this example](./shader/channel_blur_demo.zip), we separate the channels, the
 
 ![channel_blur](./shader/images/channel_blur.jpg)
 
+## Video Transitions
+
+The GLSL language can also be used to create transitions between two clips. You can use the "Shader" filter to create a transition in two ways: two nodes that act each one in one clip, (at the end of the first and at the begin of the second), or one node that takes two clips as input.
+
+The following project: [transition demo](./shader/transitions/transitions_demo.zip) is an example of 14 transitions inspired by [www.shadertoy.com](https://www.shadertoy.com) and [gl-transitions](https://github.com/gl-transitions/gl-transitions). The project also contains source footage and the credits for each transition.
+
+You can see the result in [this video on YouTube](https://youtu.be/1rIC9HVWSco).
