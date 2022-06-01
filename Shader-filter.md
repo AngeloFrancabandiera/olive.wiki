@@ -13,7 +13,7 @@ The GLSL shading language is a C-style language for composing and elaborating im
 > This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2
 
 This wiki assumes that you have a basic knowledge of Olive node editing workflow.
-Olive provides a “Shader” node that accepts a GLSL script and, by analyzing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes. We will see the syntax in detail later.
+Olive provides a “Shader” node that accepts a GLSL script and, by analysing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes. We will see the syntax in detail later.
 
 
 ## A first example
@@ -61,7 +61,7 @@ uniform vec4 tone;
 in vec2 ove_texcoord;
 // output color
 out vec4 frag_color;
- 
+
 
 void main(void) {
 
@@ -97,7 +97,7 @@ We have created a filter that colorizes a video. It can be used to make a Black 
 
 ![keyframe_color](./shader/images/keyframeColor.jpg)
 
-## Analyzing the script
+## Analysing the script
 
 Let’s take a step back and try to understand what we have done.
 The purpose of the whole script is to give a value to the `frag_color` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
@@ -179,7 +179,7 @@ When you want to add a new input, you may use a code snippet provided by the edi
 
 ![code_snippet](./shader/images/codeSnippet.jpg)
 
-## A more advanced example
+## A slightly more advanced example
 Let’s add two new inputs to our shader. They will not really make our filter more useful, but they will show two kinds of input. We will add a floating value in range 0 to 3 to increase or decrease the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is.
 Click on the beam icon again and replace the code with the following:
 
@@ -239,9 +239,7 @@ void main(void) {
       // all components. This produces a gray scale.
       // Then multiply the gray scale for a given color
 
-      vec4 colorized = vec4( composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
-                             composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
-                             composite.r*0.333 + composite.g*0.333 + composite.b*0.333,
+      vec4 colorized = vec4( vec3( composite.r*0.333 + composite.g*0.333 + composite.b*0.333),
                              1.0) * tone;
 
       colorized *= intensity;
@@ -268,8 +266,8 @@ For some shaders, you may need the resolution of your composition in pixels. Thi
 uniform vec2 resolution_in;
 ```
 
-Note however that variable `ove_texcoord` holds the coordinate of each pixel normalized in range 0-1 both horizintally and vertically.
-You will usually need such vale if aspect ration is needed.
+Note, however, that variable `ove_texcoord` holds the coordinate of each pixel normalized in range 0-1 both horizontally and vertically.
+You will usually need such vale if aspect ratio is needed.
 
 Sometimes you may need the current time since the begin of the sequence. In this case, just define an input of type float, (name it 'time' or give it any other name), and connect the `Time` node provided in Olive.
 Often this value is used as a seed for random numbers: this is the case of the 'Noise' filter in the [demo project](./shader/filters_demo.zip).
