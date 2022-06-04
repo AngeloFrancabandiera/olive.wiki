@@ -11,7 +11,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: blend
+                            <track>#version 150
+//OVE shader_name: blend
 //OVE shader_description: blend modes from https://github.com/jamieowen/glsl-blend
 
 //OVE name: base

@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: Brightness/Contrast
+                            <track>#version 150
+//OVE shader_name: Brightness/Contrast
 //OVE shader_description: https://www.shadertoy.com/view/XdcXzn
 
 //OVE name: input

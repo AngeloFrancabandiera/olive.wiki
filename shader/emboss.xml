@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: emboss
+                            <track>#version 150
+//OVE shader_name: emboss
 //OVE shader_description: ported from Olive 0.1 filters.
 
 /* Original source code: https://www.youtube.com/watch?v=I23zT7iu_Y4

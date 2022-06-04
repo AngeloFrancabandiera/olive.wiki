@@ -11,7 +11,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>/***
+                            <track>#version 150
+/***
 
     Bokeh disc. Fixed for Scaling and Noise, Optimized for MIPMAP
 

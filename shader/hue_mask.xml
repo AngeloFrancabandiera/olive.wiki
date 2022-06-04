@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: Hue filter
+                            <track>#version 150
+//OVE shader_name: Hue filter
 //OVE shader_description: Transform an image into a gray scale, except for one color tone.
 //OVE shader_description: Credits to Iñigo Quiles and https://thebookofshaders.com/06/
 //OVE shader_version: 0.1

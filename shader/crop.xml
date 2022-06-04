@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: crop
+                            <track>#version 150
+//OVE shader_name: crop
 //OVE shader_description: port from Olive 0.1 filters
 
 

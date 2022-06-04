@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: dilate/erode
+                            <track>#version 150
+//OVE shader_name: dilate/erode
 //OVE shader_description: written by Thomas Wilshaw.
 
 //OVE name: input

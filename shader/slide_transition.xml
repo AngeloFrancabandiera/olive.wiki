@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: slide
+                            <track>#version 150
+//OVE shader_name: slide
 //OVE shader_description: slide transition
 //OVE shader_version: 0.1
 

@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: points
+                            <track>#version 150
+//OVE shader_name: points
 
 //OVE name: RED
 //OVE type: POINT

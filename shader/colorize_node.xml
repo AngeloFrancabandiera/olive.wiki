@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: colorize
+                            <track>#version 150
+//OVE shader_name: colorize
 //OVE shader_description: This script takes an image as input and desaturates it
 //OVE shader_description: into a gray-scale image. Then a color is applied to the
 //OVE shader_description: gray scale.
@@ -42,7 +43,7 @@ uniform float intensity;
 
 //OVE name: bypass effect
 //OVE type: BOOLEAN
-//OVE flag: NOT_CONNECTABLE, NOT_KEYFRAMABLE
+//OVE flag: NOT_CONNECTABLE
 //OVE default: false
 //OVE description: when True, the input is passed to output as is.
 uniform bool disable;

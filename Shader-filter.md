@@ -1,6 +1,6 @@
 # Shader node in Olive 0.2
 
-In this wiki you will learn how to create a shader inside Olive video editor and how to integrate it with the node system. Shaders are based on GLSL language and allow to create video effects that are not built-in in Olive.
+In this wiki you will learn how to create a shader inside Olive video editor and how to integrate it with the node system. Shaders are based on GLSL language and allow to create video effects or transitions that are not built-in in Olive.
 
 The GLSL shading language is a C-style language for composing and elaborating images and videos. If you are new to GLSL language, please visit: https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language and https://en.wikipedia.org/wiki/OpenGL_Shading_Language.
 
@@ -10,10 +10,11 @@ The GLSL shading language is a C-style language for composing and elaborating im
 > When this happens, (or if you want to clone [the relevant clone of the project](https://github.com/AngeloFrancabandiera/olive)),
 > you can download a [demo project](./shader/filters_demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
 > The result you should obtain is [this](https://www.youtube.com/watch?v=swOK5y5M1f8).
-> This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2
+> This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2.
+> You can also download [this project](./shader/transitions/transitions_demo.zip) that is focused on transition, whose result is [this video](https://www.youtube.com/watch?v=1rIC9HVWSco)
 
 This wiki assumes that you have a basic knowledge of Olive node editing workflow.
-Olive provides a “Shader” node that accepts a GLSL script and, by analysing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes. We will see the syntax in detail later.
+Olive provides a “Shader” node that accepts a GLSL script and, by analysing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes or can be assigned a value through the UI. We will see the syntax in detail later.
 
 
 ## A first example
@@ -29,15 +30,19 @@ Inside the node editor, right click and select, from context menu: Filter > Shad
 
 ![menu filter shader](./shader/images/menuFilterShader.jpg)
 
-A new node will show with no connectable inputs.
-If you watch the node parameters pane, you will see two non-connectable inpus. The are named `Shader code` and `Issues`: both are text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon). Both can not be edited from text area shown in `Video Nodes` pane.
+A new node will show with two connectable inputs: the `enable` input is common to all nodes, while `input` can be connected to an image or vide clip, or to the output of another node. Let's connect the output of transform node to the `input` of the shader node, and the output of the shader node to the `output` node. We will see the image as is.
 
 ![before editing](./shader/images/beforeEditing.jpg)
+
+If you watch the node parameters pane, you will see two non-connectable inpus. The are named `Shader code` and `Issues`: both are text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon). Both can not be edited from text area shown in `Video Nodes` pane.
+
 
 Next, click the 'edit' button of `Shader code`; a code editor will show.
 Now, just trust me and paste the following code. We will dig it later.
 
 ```C
+#version 150
+
 //OVE shader_name: colorize
 //OVE shader_description: This script takes an image as input and desaturates it
 //OVE shader_description: into a gray-scale image.
@@ -81,7 +86,7 @@ void main(void) {
 ```
 
 Click “OK” button, so the code editor hides.
-When the editor is closed, the code is parsed. The node has now the label “colorize” and in `Issues` we read "None". This means that Olive can expose some inputs declared in the script, but this does not imply that the shader can be compiled.
+When the editor is closed, the code is parsed. The node has now the label “colorize” and in `Issues` we read "None". This means two things: the metadata for the inputs are valid and the shader can be compiled.
 We have two new inputs:
 
 ![colorize two inputs](./shader/images/colorizeTwoInputs.jpg)
@@ -89,7 +94,7 @@ We have two new inputs:
 - `input image` is a texture, i.e. you can connect the output of another node or an image or a video;
 - `final tone` is a color that can be set by the color picker dialog;
 
-Let's connect the input to the output of a video node and keep the default `final tone`. The result is:
+Let's keep the default `final tone`. The result is:
 
 ![output_1](./shader/images/output_1.jpg)
 
@@ -101,6 +106,8 @@ We have created a filter that colorizes a video. It can be used to make a Black 
 
 Let’s take a step back and try to understand what we have done.
 The purpose of the whole script is to give a value to the `frag_color` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
+
+The first line of the script is `#version 150`. This is the version of the GLSL language used to compile the script. If this line is missing, one version will be added silently. This has the effect that, in case of problems with code or metadata, the resulting messages will refer to a wrong line.
 
 If we look at the source code in editor, we can see that commented lines can have two different colors. Regular comments are in light green; Olive special comments are in bluish green. Olive comments all start with `//OVE` , but it is not enough to start with `//OVE` to be highlighted as Olive comments.
 
@@ -130,7 +137,7 @@ The first three keywords refer to the whole shader:
 
 The other keywords are used to set the attributes of a *uniform*, i.e. a variable that will be exported as an input in the GUI. If you want to know what exactly an *uniform* is, please see: https://www.khronos.org/opengl/wiki/Uniform_(GLSL) .
 
-Each tag defines an attribute of the *uniform* that is defined below; when the declaration of a *uniform* is found, these attributes are applied to it and, after that, they are reset.
+Each tag defines an attribute of the *uniform* that is defined below; when the declaration of a *uniform* is found, these attributes are applied to it and, after that, they are cleared.
 + **name** is the “human name” of the input, i.e. the name that the GUI will show in node parameter view. Currently, it is not possible to translate this name in a local language.
 + **type** defines the type of input. It’s value must be one of the following:
   - TEXTURE: an image, a video or the output of another node
@@ -141,7 +148,7 @@ Each tag defines an attribute of the *uniform* that is defined below; when the d
   - SELECTION: an `int` uniform that becomes a combo in GUI. You can specify the entries as a list of strings
   - POINT: a pair of numbers that represent the coordinates of a pixel normalized by the resolution. In GUI, this becomes a pair of spin boxes.
 
-Attribute **type** should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information to be converted in a value.
+Attribute **type** should be declared before the ones that are described below because some other attributes, such as minimum, maximum and default, require this information in order to be converted into a value.
 
 + **flag** specifies some features of the input. Values can be:
   - ARRAY means that the input is actually a set of inputs
@@ -149,7 +156,7 @@ Attribute **type** should be declared before the ones that are described below b
   - NOT_KEYFRAMABLE means that the value of this input can’t change over time
   - HIDDEN means that the input is not shown either in node editor or in parameter view pane
 
-If more flags are present, they must be in the same line separated by a space or comma.
+If several flags are present, they must be in the same line separated by a space or comma.
 
 + **values** is used to specify the entries of a selection combo box. These are enclosed in double quotes and can be separated by spaces or comma
 + **description** is a brief description of the input. Olive does not use this attribute
@@ -180,10 +187,12 @@ When you want to add a new input, you may use a code snippet provided by the edi
 ![code_snippet](./shader/images/codeSnippet.jpg)
 
 ## A slightly more advanced example
-Let’s add two new inputs to our shader. They will not really make our filter more useful, but they will show two kinds of input. We will add a floating value in range 0 to 3 to increase or decrease the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is.
+Let’s add two new inputs to our shader. They will not really make our filter more useful, but they will show two kinds of input. We will add a floating value in range 0 to 3 to increase or decrease the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is. This is similar to the built-in `enable` input, but we will add it anyway to show this kind of input.
 Click on the beam icon again and replace the code with the following:
 
 ```C
+#version 150
+
 //OVE shader_name: colorize
 //OVE shader_description: This script takes an image as input and desaturates it
 //OVE shader_description: into a gray-scale image. Then a color is applied to the
@@ -214,7 +223,7 @@ uniform float intensity;
 
 //OVE name: bypass effect
 //OVE type: BOOLEAN
-//OVE flag: NOT_CONNECTABLE, NOT_KEYFRAMABLE
+//OVE flag: NOT_CONNECTABLE
 //OVE default: false
 //OVE description: when True, the input is passed to output as is.
 uniform bool disable;
@@ -273,30 +282,20 @@ Sometimes you may need the current time since the begin of the sequence. In this
 Often this value is used as a seed for random numbers: this is the case of the 'Noise' filter in the [demo project](./shader/filters_demo.zip).
 
 ## Errors in metadata
-Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable.
+Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable. Not happy with that, suppose we also forget the semicolon after the decalration of `intensity`.
 
 ![typo](./shader/images/typo.jpg)
 
-When you close the editor, the input `Issues` shows 4 messages. Clicking the beam button you can visualize them better:
+When you close the editor, the input `Issues` shows several messages. Clicking the beam button you can visualize them better:
 
 ![error_message_box](./shader/images/errorMessageBox.jpg)
 
-As you can see, you are warned that the type of input is invalid and, as a consequence, “min”, “max” and “default” attributes loose sense. For each error, the line number is shown.
+As you can see, metadata issues are separated from shader compilation issues. In metadata section, you are warned that the type of input is invalid and, as a consequence, “min”, “max” and “default” attributes loose sense. For each error, the line number is shown. 
 
-Nevertheless, Olive will use other inputs and the GUI is updated: there is one input missing.
+If we only has metadata errors, (but not shader errors), Olive would still produce the output and export the inputs that are legal.
 
-You can fix the error to have your input back. Note that the error messages refer to the metadata in the OVE comments, they do NOT refer to the shader code. If you see a black output and suspect it is due to an error in the shader code, you should launch Olive from the command line and reopen the project: there you will see any error in the shader code.
-Note that line numbers shown in error log differ by 4 from your source code. This is due to the fact that Olive prepends an header to your shader code that is:
-
-```C
-#version 150
-
-precision highp float;
-
-```
-(note the blank lines).
-
-This has 2 implications: the first is the shift in line numbers in output messages; the second is that you can not specify your own `#version` directive, because it will not be the first statement in the script, as it should be. Also, you should only use features available in version 1.50 of GLSL (OpenGL 3.2).
+Then come the errors related to shader code. In this case, it makes the difference to start the script with `#version 150`. In fact, if the script does not start with `#version`, tag `#version 150` is silently added and the error messages have a line number that is wrong by one. This is why it is adviced to start with such tag. You can use any version from 100 on, but notice that most Olive filters assume you have GLSL at least version 1.50 (OpenGL 3.2).
+WARNING: the tag `#version` *must* be the begin of the script, without comments and blanks before.
 
 ## Share your filter
 
@@ -313,7 +312,7 @@ Just for reference, this is the result (in linked file):
 
 [node_copy_text](./shader/colorize_node.xml)
 
-The same text can be pasted in the node editor in another project to create a clone of the original node. This XML text holds the shader code as one of its XML tags. You can save this in a file, or send it by email or post it on a forum. You may also upload it in the official Olive filters database, where users can search (by name or by description) if someone has implemented a filter that they need, but unfortunately such database does not exist.
+The same node can be pasted in the node editor in another project to create a clone of the original node. This XML text holds the shader code as one of its XML tags. You can save this in a file, or send it by email or post it on a forum. You may also upload it in the official Olive filters database, where users can search (by name or by description) if someone has implemented a filter that they need, but unfortunately such database does not exist.
 
 ## Using an external editor
 You may have noticed that the built-in shader editor is not a full fledged code editor. It has syntax highlight, find/replace utility, code snippets but nothing more. Hopefully the capabilities of the internal editor will grow over time, but until that day you may find useful to use a different editor for editing your shaders.

@@ -11,7 +11,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: barrel distortion
+                            <track>#version 150
+//OVE shader_name: barrel distortion
 //OVE shader_description:  taken from https://www.shadertoy.com/view/wtBXRz
 
 //OVE name: input

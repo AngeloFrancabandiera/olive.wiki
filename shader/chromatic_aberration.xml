@@ -12,7 +12,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: chromatic aberration
+                            <track>#version 150
+//OVE shader_name: chromatic aberration
 //OVE shader_description: ported from Olive 0.1 filters
 
 //OVE name: my input

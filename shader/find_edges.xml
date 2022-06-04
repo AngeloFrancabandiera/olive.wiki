@@ -11,7 +11,8 @@
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>//OVE shader_name: find edge
+                            <track>#version 150
+//OVE shader_name: find edge
 //OVE shader_description: Port of https://www.shadertoy.com/view/lslGRr
 //OVE shader_description: Adapted by CGVIRUS for the Olive-Editor Community
 
