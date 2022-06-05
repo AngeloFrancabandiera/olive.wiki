@@ -155,6 +155,7 @@ Attribute **type** should be declared before the ones that are described below b
   - NOT_CONNECTABLE means that the input can be set in the parameter view pane, but it is not an input of the node in the node editor. Using this flag makes your node more usable and keeps the node editor interface neat.
   - NOT_KEYFRAMABLE means that the value of this input can’t change over time
   - HIDDEN means that the input is not shown either in node editor or in parameter view pane
+  - MAIN_INPUT is applicable for one input of type TEXTURE only. When the 'Enabled' checkbox is cleared, this input is passed to output as is.
 
 If several flags are present, they must be in the same line separated by a space or comma.
 
@@ -187,7 +188,7 @@ When you want to add a new input, you may use a code snippet provided by the edi
 ![code_snippet](./shader/images/codeSnippet.jpg)
 
 ## A slightly more advanced example
-Let’s add two new inputs to our shader. They will not really make our filter more useful, but they will show two kinds of input. We will add a floating value in range 0 to 3 to increase or decrease the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is. This is similar to the built-in `enable` input, but we will add it anyway to show this kind of input.
+Let’s add two new inputs to our shader. They will not really make our filter more useful, but they will show two kinds of input. We will add a floating value in range 0 to 3 to increase or decrease the luma of the final image and a boolean flag to bypass the effect: when checked, the input is passed to the output as is. This is similar to the built-in `Enabled` input, but we will add it anyway to show this kind of input. (We'll see later how to integrate the built-in `Enabled` input).
 Click on the beam icon again and replace the code with the following:
 
 ```C
@@ -326,6 +327,10 @@ With this settings, when you click the beam button for a shader code, a temporar
 The temporary file is deleted as soon as Olive quits or when the node is deleted. If your external editor detects that the file does not exist anymore, don't try to save it again with the same name: the link with Olive is broken. Instead, return to Olive and click the edit button again.
 
 If your editor does not have a specific highlight for GLSL language, the one for C/C++ will be decent.
+
+## Integrating the 'Enabled' input
+
+Every Olive node comes with an `Enabled` boolean input that, when unchecked, passes the input directly to the output. However a Shader node may have several texture inputs and it may not be obvious which one is to be passed to output when node is disabled. This is where the flag `MAIN_INPUT` become useful. If this flag is applied to an input of type TEXTURE, such input is passed to output when `Enabled` input is unchecked. If this flag is applied to several inputs, the result is undefined (usually the last input declared as `MAIN_INPUT` is passed to output). Applying this flag to an input that is not a texture is reported as an error.
 
 ## Example of SELECTION input
 Consider the code in this link, that implements a shader that dilates or erodes a mask as proposed by Thomas Wilshaw:

@@ -6,7 +6,7 @@
         <uuid>{6779d30c-3961-4b51-abab-907ded5f2146}</uuid>
         <nodes>
             <node root="1" id="org.olivevideoeditor.Olive.folder">
-                <ptr>140710711929088</ptr>
+                <ptr>139856617416960</ptr>
                 <label>Root</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -172,55 +172,55 @@
                 <links/>
                 <connections>
                     <connection input="child_in" element="0">
-                        <output>140710712004928</output>
+                        <output>139856617492800</output>
                     </connection>
                     <connection input="child_in" element="1">
-                        <output>140710712380448</output>
+                        <output>139856617866768</output>
                     </connection>
                     <connection input="child_in" element="2">
-                        <output>140710712436656</output>
+                        <output>139856617923088</output>
                     </connection>
                     <connection input="child_in" element="3">
-                        <output>140710712474512</output>
+                        <output>139856617960816</output>
                     </connection>
                     <connection input="child_in" element="4">
-                        <output>140710712549648</output>
+                        <output>139856618035872</output>
                     </connection>
                     <connection input="child_in" element="5">
-                        <output>140710712526288</output>
+                        <output>139856618027696</output>
                     </connection>
                     <connection input="child_in" element="6">
-                        <output>140710712534240</output>
+                        <output>139856618030192</output>
                     </connection>
                     <connection input="child_in" element="7">
-                        <output>140710712546192</output>
+                        <output>139856618020592</output>
                     </connection>
                     <connection input="child_in" element="8">
-                        <output>140710712557920</output>
+                        <output>139856618042080</output>
                     </connection>
                     <connection input="child_in" element="9">
-                        <output>140710712566288</output>
+                        <output>139856618049728</output>
                     </connection>
                     <connection input="child_in" element="10">
-                        <output>140710712742896</output>
+                        <output>139856618227488</output>
                     </connection>
                     <connection input="child_in" element="11">
-                        <output>140710712797216</output>
+                        <output>139856618281936</output>
                     </connection>
                     <connection input="child_in" element="12">
-                        <output>140710712866560</output>
+                        <output>139856618351328</output>
                     </connection>
                     <connection input="child_in" element="13">
-                        <output>140710712959776</output>
+                        <output>139856618444368</output>
                     </connection>
                     <connection input="child_in" element="14">
-                        <output>140710712997040</output>
+                        <output>139856618478880</output>
                     </connection>
                     <connection input="child_in" element="15">
-                        <output>140710713100016</output>
+                        <output>139856618583840</output>
                     </connection>
                     <connection input="child_in" element="16">
-                        <output>140710713133360</output>
+                        <output>139856618616656</output>
                     </connection>
                 </connections>
                 <hints>
@@ -308,7 +308,7 @@
                 <custom/>
             </node>
             <node cm="1" id="org.olivevideoeditor.Olive.colormanager">
-                <ptr>140710711933280</ptr>
+                <ptr>139856617421152</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -362,7 +362,7 @@
                 <custom/>
             </node>
             <node settings="1" id="org.olivevideoeditor.Olive.projectsettings">
-                <ptr>140710711941280</ptr>
+                <ptr>139856617429152</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -405,7 +405,7 @@
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.sequence">
-                <ptr>140710712004928</ptr>
+                <ptr>139856617492800</ptr>
                 <label>Sequence 1</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -602,13 +602,13 @@
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712130448</output>
+                        <output>139856617617536</output>
                     </connection>
                     <connection input="track_in_0" element="0">
-                        <output>140710712016816</output>
+                        <output>139856617504688</output>
                     </connection>
                     <connection input="track_in_0" element="1">
-                        <output>140710712169312</output>
+                        <output>139856617656000</output>
                     </connection>
                 </connections>
                 <hints/>
@@ -620,7 +620,7 @@
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.track">
-                <ptr>140710712016816</ptr>
+                <ptr>139856617504688</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -789,52 +789,52 @@
                 <links/>
                 <connections>
                     <connection input="block_in" element="0">
-                        <output>140710712419904</output>
+                        <output>139856617906224</output>
                     </connection>
                     <connection input="block_in" element="1">
-                        <output>140710712503952</output>
+                        <output>139856617990304</output>
                     </connection>
                     <connection input="block_in" element="2">
-                        <output>140710712185664</output>
+                        <output>139856617672352</output>
                     </connection>
                     <connection input="block_in" element="3">
-                        <output>140710712214848</output>
+                        <output>139856617701040</output>
                     </connection>
                     <connection input="block_in" element="4">
-                        <output>140710712296384</output>
+                        <output>139856617782848</output>
                     </connection>
                     <connection input="block_in" element="5">
-                        <output>140710712258832</output>
+                        <output>139856617745392</output>
                     </connection>
                     <connection input="block_in" element="6">
-                        <output>140710712371744</output>
+                        <output>139856617858064</output>
                     </connection>
                     <connection input="block_in" element="7">
-                        <output>140710712570640</output>
+                        <output>139856618067040</output>
                     </connection>
                     <connection input="block_in" element="8">
-                        <output>140710712696688</output>
+                        <output>139856618181280</output>
                     </connection>
                     <connection input="block_in" element="9">
-                        <output>140710712834256</output>
+                        <output>139856618318976</output>
                     </connection>
                     <connection input="block_in" element="10">
-                        <output>140710712902768</output>
+                        <output>139856618387168</output>
                     </connection>
                     <connection input="block_in" element="11">
-                        <output>140710712876592</output>
+                        <output>139856617535232</output>
                     </connection>
                     <connection input="block_in" element="12">
-                        <output>140710712969600</output>
+                        <output>139856618483856</output>
                     </connection>
                     <connection input="block_in" element="13">
-                        <output>140710713010512</output>
+                        <output>139856618494000</output>
                     </connection>
                     <connection input="block_in" element="14">
-                        <output>140710713137856</output>
+                        <output>139856618621664</output>
                     </connection>
                     <connection input="block_in" element="15">
-                        <output>140710713175488</output>
+                        <output>139856618658528</output>
                     </connection>
                 </connections>
                 <hints>
@@ -904,7 +904,7 @@
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712043504</ptr>
+                <ptr>139856617531376</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -1033,7 +1033,7 @@
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712069360</ptr>
+                <ptr>139856617557232</ptr>
                 <label>landscape.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -1116,7 +1116,7 @@
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712100656</output>
+                        <output>139856617588528</output>
                     </connection>
                 </connections>
                 <hints>
@@ -1159,7 +1159,7 @@
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712079216</ptr>
+                <ptr>139856617567088</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -1277,7 +1277,7 @@
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712512032</output>
+                        <output>139856617998256</output>
                     </connection>
                 </connections>
                 <hints>
@@ -1332,7 +1332,7 @@
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712100656</ptr>
+                <ptr>139856617588528</ptr>
                 <label>page peel transition</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -1515,7 +1515,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="iChannel0" element="-1">
-                        <output>140710712079216</output>
+                        <output>139856617567088</output>
                     </connection>
                 </connections>
                 <hints>
@@ -1538,7 +1538,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.track">
-                <ptr>140710712169312</ptr>
+                <ptr>139856617656000</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -1611,16 +1611,16 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="block_in" element="0">
-                        <output>140710712180816</output>
+                        <output>139856617667504</output>
                     </connection>
                     <connection input="block_in" element="1">
-                        <output>140710712069360</output>
+                        <output>139856617557232</output>
                     </connection>
                     <connection input="block_in" element="2">
-                        <output>140710712862320</output>
+                        <output>139856618347216</output>
                     </connection>
                     <connection input="block_in" element="3">
-                        <output>140710712780512</output>
+                        <output>139856618264976</output>
                     </connection>
                 </connections>
                 <hints>
@@ -1665,7 +1665,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.merge">
-                <ptr>140710712130448</ptr>
+                <ptr>139856617617536</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -1705,17 +1705,17 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="base_in" element="-1">
-                        <output>140710712016816</output>
+                        <output>139856617504688</output>
                     </connection>
                     <connection input="blend_in" element="-1">
-                        <output>140710712169312</output>
+                        <output>139856617656000</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.gap">
-                <ptr>140710712180816</ptr>
+                <ptr>139856617667504</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -1746,7 +1746,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712185664</ptr>
+                <ptr>139856617672352</ptr>
                 <label>road_city.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -1829,14 +1829,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712243888</output>
+                        <output>139856617730192</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712194656</ptr>
+                <ptr>139856617598144</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -1954,7 +1954,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712566288</output>
+                        <output>139856618049728</output>
                     </connection>
                 </connections>
                 <hints>
@@ -1969,7 +1969,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712214848</ptr>
+                <ptr>139856617701040</ptr>
                 <label>NewYork.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -2052,14 +2052,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712271376</output>
+                        <output>139856617757968</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712223904</ptr>
+                <ptr>139856617710096</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -2177,7 +2177,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712557920</output>
+                        <output>139856618042080</output>
                     </connection>
                 </connections>
                 <hints>
@@ -2192,7 +2192,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712243888</ptr>
+                <ptr>139856617730192</ptr>
                 <label>box transition</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -2374,10 +2374,10 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712194656</output>
+                        <output>139856617598144</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712223904</output>
+                        <output>139856617710096</output>
                     </connection>
                 </connections>
                 <hints>
@@ -2400,7 +2400,7 @@ void main( void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712271376</ptr>
+                <ptr>139856617757968</ptr>
                 <label>box transition</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -2581,10 +2581,10 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712223904</output>
+                        <output>139856617710096</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712304528</output>
+                        <output>139856617790864</output>
                     </connection>
                 </connections>
                 <hints>
@@ -2607,7 +2607,7 @@ void main( void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712296384</ptr>
+                <ptr>139856617782848</ptr>
                 <label>LosAngeles.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -2690,14 +2690,14 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712324592</output>
+                        <output>139856617810672</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712304528</ptr>
+                <ptr>139856617790864</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -2815,7 +2815,7 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712546192</output>
+                        <output>139856618020592</output>
                     </connection>
                 </connections>
                 <hints>
@@ -2830,7 +2830,7 @@ void main( void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712324592</ptr>
+                <ptr>139856617810672</ptr>
                 <label>page roll</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -3090,10 +3090,10 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712304528</output>
+                        <output>139856617790864</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712605920</output>
+                        <output>139856618089312</output>
                     </connection>
                 </connections>
                 <hints>
@@ -3116,7 +3116,7 @@ void main( void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712258832</ptr>
+                <ptr>139856617745392</ptr>
                 <label>LA_skate.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -3199,14 +3199,14 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712626080</output>
+                        <output>139856618109696</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712371744</ptr>
+                <ptr>139856617858064</ptr>
                 <label>slam_dunk.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -3289,14 +3289,14 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712674496</output>
+                        <output>139856618158816</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712380448</ptr>
+                <ptr>139856617866768</ptr>
                 <label>1_lake.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -3435,7 +3435,7 @@ void main( void)
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712419904</ptr>
+                <ptr>139856617906224</ptr>
                 <label>1_lake.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -3518,14 +3518,14 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712415440</output>
+                        <output>139856617901632</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712396144</ptr>
+                <ptr>139856617882464</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -3643,7 +3643,7 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712380448</output>
+                        <output>139856617866768</output>
                     </connection>
                 </connections>
                 <hints>
@@ -3658,7 +3658,7 @@ void main( void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712415440</ptr>
+                <ptr>139856617901632</ptr>
                 <label>vortex in</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -3774,7 +3774,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="texture_in" element="-1">
-                        <output>140710712396144</output>
+                        <output>139856617882464</output>
                     </connection>
                 </connections>
                 <hints>
@@ -3797,7 +3797,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712436656</ptr>
+                <ptr>139856617923088</ptr>
                 <label>6_LA_skate.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -3936,7 +3936,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712474512</ptr>
+                <ptr>139856617960816</ptr>
                 <label>2_landscape.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -4075,7 +4075,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712464352</ptr>
+                <ptr>139856617950656</ptr>
                 <label>2_landscape.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -4214,7 +4214,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712469344</ptr>
+                <ptr>139856617955648</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -4332,7 +4332,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712464352</output>
+                        <output>139856617950656</output>
                     </connection>
                 </connections>
                 <hints>
@@ -4347,7 +4347,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712486960</ptr>
+                <ptr>139856617973264</ptr>
                 <label>vortex out</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -4365,8 +4365,7 @@ void main(void) {
                 <input id="source">
                     <primary>
                         <standard>
-                            <track>
-#version 150
+                            <track>#version 150
 
 //OVE shader_name: vortex out
 //OVE shader_description: apply a rotation proportional to the distance
@@ -4374,14 +4373,14 @@ void main(void) {
 
 //OVE name: input
 //OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
+//OVE flag: NOT_KEYFRAMABLE MAIN_INPUT
 //OVE description:
 uniform sampler2D texture_in;
 
 
 //OVE name: rotation
 //OVE type: FLOAT
-//OVE flag: NOT_CONNECTABLE
+//OVE flag: NOT_CONNECTABLE 
 //OVE default: 0.0
 //OVE description: multiplication factor for all 
 uniform float rot_in;
@@ -4427,9 +4426,7 @@ void main(void) {
                 <input id="issues">
                     <primary>
                         <standard>
-                            <track>Compilation errors:
-0(3) : error C0204: version directive must be first statement and may not be repeated
-</track>
+                            <track>None</track>
                         </standard>
                         <keyframes>
                             <track/>
@@ -4466,7 +4463,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="texture_in" element="-1">
-                        <output>140710712469344</output>
+                        <output>139856617955648</output>
                     </connection>
                 </connections>
                 <hints>
@@ -4489,7 +4486,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712503952</ptr>
+                <ptr>139856617990304</ptr>
                 <label>landscape.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -4572,14 +4569,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712486960</output>
+                        <output>139856617973264</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712512032</ptr>
+                <ptr>139856617998256</ptr>
                 <label>2_landscape.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -4718,7 +4715,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712549648</ptr>
+                <ptr>139856618035872</ptr>
                 <label>9_Mitch.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -4857,7 +4854,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712526288</ptr>
+                <ptr>139856618027696</ptr>
                 <label>8_Venice_Beach.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -4996,7 +4993,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712534240</ptr>
+                <ptr>139856618030192</ptr>
                 <label>7_slam_dunk.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -5135,7 +5132,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712546192</ptr>
+                <ptr>139856618020592</ptr>
                 <label>5_LosAngeles.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -5274,7 +5271,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712557920</ptr>
+                <ptr>139856618042080</ptr>
                 <label>4_NewYork.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -5413,7 +5410,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712566288</ptr>
+                <ptr>139856618049728</ptr>
                 <label>3_road_city.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -5552,7 +5549,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712570640</ptr>
+                <ptr>139856618067040</ptr>
                 <label>8_Venice_Beach.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -5635,14 +5632,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712725552</output>
+                        <output>139856618209760</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712577280</ptr>
+                <ptr>139856618060416</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -5760,7 +5757,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712526288</output>
+                        <output>139856618027696</output>
                     </connection>
                 </connections>
                 <hints>
@@ -5775,7 +5772,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712605920</ptr>
+                <ptr>139856618089312</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -5893,14 +5890,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712436656</output>
+                        <output>139856617923088</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712626080</ptr>
+                <ptr>139856618109696</ptr>
                 <label>page roll</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -6158,10 +6155,10 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712655264</output>
+                        <output>139856618139840</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712605920</output>
+                        <output>139856618089312</output>
                     </connection>
                 </connections>
                 <hints>
@@ -6184,7 +6181,7 @@ void main( void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712655264</ptr>
+                <ptr>139856618139840</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -6302,14 +6299,14 @@ void main( void)
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712534240</output>
+                        <output>139856618030192</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712674496</ptr>
+                <ptr>139856618158816</ptr>
                 <label>color thershold BLUE</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -6334,7 +6331,7 @@ void main( void)
 
 //OVE name: from
 //OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
+//OVE flag: NOT_KEYFRAMABLE, MAIN_INPUT
 //OVE description:
 uniform sampler2D From_in;
 
@@ -6457,10 +6454,10 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712655264</output>
+                        <output>139856618139840</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712577280</output>
+                        <output>139856618060416</output>
                     </connection>
                 </connections>
                 <hints>
@@ -6483,7 +6480,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.gap">
-                <ptr>140710712692448</ptr>
+                <ptr>139856618177168</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -6514,7 +6511,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712696688</ptr>
+                <ptr>139856618181280</ptr>
                 <label>9_Mitch.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -6597,14 +6594,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712776656</output>
+                        <output>139856618260864</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712705360</ptr>
+                <ptr>139856618189824</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -6722,7 +6719,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712549648</output>
+                        <output>139856618035872</output>
                     </connection>
                 </connections>
                 <hints>
@@ -6737,7 +6734,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712725552</ptr>
+                <ptr>139856618209760</ptr>
                 <label>color thershold RED</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -6886,10 +6883,10 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712577280</output>
+                        <output>139856618060416</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712705360</output>
+                        <output>139856618189824</output>
                     </connection>
                 </connections>
                 <hints>
@@ -6912,7 +6909,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712742896</ptr>
+                <ptr>139856618227488</ptr>
                 <label>10_KnightRider.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -7051,7 +7048,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712780512</ptr>
+                <ptr>139856618264976</ptr>
                 <label>10_KnightRider.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -7134,14 +7131,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712843696</output>
+                        <output>139856618327904</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712757056</ptr>
+                <ptr>139856618241520</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -7259,7 +7256,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712742896</output>
+                        <output>139856618227488</output>
                     </connection>
                 </connections>
                 <hints>
@@ -7274,7 +7271,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712776656</ptr>
+                <ptr>139856618260864</ptr>
                 <label>noise</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -7446,13 +7443,13 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712705360</output>
+                        <output>139856618189824</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712757056</output>
+                        <output>139856618241520</output>
                     </connection>
                     <connection input="time_in" element="-1">
-                        <output>140710712839824</output>
+                        <output>139856618324032</output>
                     </connection>
                 </connections>
                 <hints>
@@ -7475,7 +7472,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712797216</ptr>
+                <ptr>139856618281936</ptr>
                 <label>11_WackyRaces.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -7614,7 +7611,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712834256</ptr>
+                <ptr>139856618318976</ptr>
                 <label>11_WackyRaces.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -7697,14 +7694,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712813584</output>
+                        <output>139856618298304</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712813584</ptr>
+                <ptr>139856618298304</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -7822,7 +7819,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712797216</output>
+                        <output>139856618281936</output>
                     </connection>
                 </connections>
                 <hints>
@@ -7837,7 +7834,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.gap">
-                <ptr>140710712833248</ptr>
+                <ptr>139856618317456</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -7868,7 +7865,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.time">
-                <ptr>140710712839824</ptr>
+                <ptr>139856618324032</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -7889,7 +7886,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712843696</ptr>
+                <ptr>139856618327904</ptr>
                 <label>radial wipe</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -8085,7 +8082,7 @@ void main(void)
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712757056</output>
+                        <output>139856618241520</output>
                     </connection>
                 </connections>
                 <hints>
@@ -8108,7 +8105,7 @@ void main(void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.gap">
-                <ptr>140710712862320</ptr>
+                <ptr>139856618347216</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -8139,7 +8136,7 @@ void main(void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712866560</ptr>
+                <ptr>139856618351328</ptr>
                 <label>12_TomNJerry.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -8278,7 +8275,7 @@ void main(void)
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712876592</ptr>
+                <ptr>139856617535232</ptr>
                 <label>12_TomNJerry.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -8361,14 +8358,14 @@ void main(void)
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710713036608</output>
+                        <output>139856618520192</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712883168</ptr>
+                <ptr>139856618367952</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -8486,7 +8483,7 @@ void main(void)
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712866560</output>
+                        <output>139856618351328</output>
                     </connection>
                 </connections>
                 <hints>
@@ -8501,7 +8498,7 @@ void main(void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712902768</ptr>
+                <ptr>139856618387168</ptr>
                 <label>11_WackyRaces.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -8584,7 +8581,7 @@ void main(void)
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710712935520</output>
+                        <output>139856618419888</output>
                     </connection>
                 </connections>
                 <hints>
@@ -8627,7 +8624,7 @@ void main(void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712914256</ptr>
+                <ptr>139856618398624</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -8745,7 +8742,7 @@ void main(void)
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712797216</output>
+                        <output>139856618281936</output>
                     </connection>
                 </connections>
                 <hints>
@@ -8800,7 +8797,7 @@ void main(void)
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710712935520</ptr>
+                <ptr>139856618419888</ptr>
                 <label>3D swipe transition</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -9034,10 +9031,10 @@ void main( void)  {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712914256</output>
+                        <output>139856618398624</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712883168</output>
+                        <output>139856618367952</output>
                     </connection>
                 </connections>
                 <hints>
@@ -9060,7 +9057,7 @@ void main( void)  {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712959776</ptr>
+                <ptr>139856618444368</ptr>
                 <label>13_Cheetah.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -9199,7 +9196,7 @@ void main( void)  {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710712969600</ptr>
+                <ptr>139856618483856</ptr>
                 <label>13_Cheetah.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -9282,14 +9279,14 @@ void main( void)  {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710713061456</output>
+                        <output>139856618545296</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710712977744</ptr>
+                <ptr>139856618460096</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -9407,7 +9404,7 @@ void main( void)  {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712959776</output>
+                        <output>139856618444368</output>
                     </connection>
                 </connections>
                 <hints>
@@ -9422,7 +9419,7 @@ void main( void)  {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710712997040</ptr>
+                <ptr>139856618478880</ptr>
                 <label>14_LeopardAndImpala.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -9561,7 +9558,7 @@ void main( void)  {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710713010512</ptr>
+                <ptr>139856618494000</ptr>
                 <label>14_LeopardAndImpala.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -9644,14 +9641,14 @@ void main( void)  {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710713078848</output>
+                        <output>139856618562672</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710713017008</ptr>
+                <ptr>139856618500480</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -9769,7 +9766,7 @@ void main( void)  {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710712997040</output>
+                        <output>139856618478880</output>
                     </connection>
                 </connections>
                 <hints>
@@ -9784,7 +9781,7 @@ void main( void)  {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710713036608</ptr>
+                <ptr>139856618520192</ptr>
                 <label>doorway</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -10006,10 +10003,10 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712883168</output>
+                        <output>139856618367952</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710712977744</output>
+                        <output>139856618460096</output>
                     </connection>
                 </connections>
                 <hints>
@@ -10032,7 +10029,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710713061456</ptr>
+                <ptr>139856618545296</ptr>
                 <label>water drop</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -10201,10 +10198,10 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710712977744</output>
+                        <output>139856618460096</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710713017008</output>
+                        <output>139856618500480</output>
                     </connection>
                 </connections>
                 <hints>
@@ -10227,7 +10224,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710713078848</ptr>
+                <ptr>139856618562672</ptr>
                 <label>cross zoom</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -10446,10 +10443,10 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710713017008</output>
+                        <output>139856618500480</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710713114096</output>
+                        <output>139856618597904</output>
                     </connection>
                 </connections>
                 <hints>
@@ -10472,7 +10469,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710713100016</ptr>
+                <ptr>139856618583840</ptr>
                 <label>15_Peace.jpeg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -10611,7 +10608,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710713137856</ptr>
+                <ptr>139856618621664</ptr>
                 <label>15_Peace.jpeg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -10694,14 +10691,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710713179280</output>
+                        <output>139856618663472</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710713114096</ptr>
+                <ptr>139856618597904</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -10819,7 +10816,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710713100016</output>
+                        <output>139856618583840</output>
                     </connection>
                 </connections>
                 <hints>
@@ -10834,7 +10831,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.footage">
-                <ptr>140710713133360</ptr>
+                <ptr>139856618616656</ptr>
                 <label>16_Thanks.jpg</label>
                 <color>-1</color>
                 <input id="file_in">
@@ -10973,7 +10970,7 @@ void main(void) {
                 </custom>
             </node>
             <node id="org.olivevideoeditor.Olive.clip">
-                <ptr>140710713175488</ptr>
+                <ptr>139856618658528</ptr>
                 <label>16_Thanks.jpg</label>
                 <color>-1</color>
                 <input id="buffer_in">
@@ -11056,14 +11053,14 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="buffer_in" element="-1">
-                        <output>140710713151728</output>
+                        <output>139856618635536</output>
                     </connection>
                 </connections>
                 <hints/>
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.transform">
-                <ptr>140710713151728</ptr>
+                <ptr>139856618635536</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="tex_in">
@@ -11181,7 +11178,7 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="tex_in" element="-1">
-                        <output>140710713133360</output>
+                        <output>139856618616656</output>
                     </connection>
                 </connections>
                 <hints>
@@ -11196,7 +11193,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.gap">
-                <ptr>140710713171120</ptr>
+                <ptr>139856618656864</ptr>
                 <label></label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -11227,7 +11224,7 @@ void main(void) {
                 <custom/>
             </node>
             <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140710713179280</ptr>
+                <ptr>139856618663472</ptr>
                 <label>cube transition</label>
                 <color>-1</color>
                 <input id="enabled_in">
@@ -11487,10 +11484,10 @@ void main(void) {
                 <links/>
                 <connections>
                     <connection input="From_in" element="-1">
-                        <output>140710713114096</output>
+                        <output>139856618597904</output>
                     </connection>
                     <connection input="To_in" element="-1">
-                        <output>140710713151728</output>
+                        <output>139856618635536</output>
                     </connection>
                 </connections>
                 <hints>
@@ -11514,474 +11511,474 @@ void main(void) {
             </node>
         </nodes>
         <positions>
-            <context ptr="140710712004928">
-                <node ptr="140710712130448">
-                    <x>-2</x>
-                    <y>-0.5</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712016816">
+            <context ptr="139856617492800">
+                <node ptr="139856617504688">
                     <x>-1</x>
                     <y>-0.5</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712004928">
-                    <x>0</x>
-                    <y>0</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712169312">
+                <node ptr="139856617656000">
                     <x>-1</x>
                     <y>0.5</y>
                     <expanded>0</expanded>
                 </node>
-            </context>
-            <context ptr="140710712069360">
-                <node ptr="140710712079216">
-                    <x>-3.18146</x>
-                    <y>-0.0533333</y>
+                <node ptr="139856617617536">
+                    <x>-2</x>
+                    <y>-0.5</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712069360">
-                    <x>-1.55424</x>
-                    <y>-0.186667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712100656">
-                    <x>-2.41815</x>
-                    <y>-0.8</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712512032">
-                    <x>-4.04339</x>
-                    <y>0.0533333</y>
-                    <expanded>0</expanded>
-                </node>
-            </context>
-            <context ptr="140710712185664">
-                <node ptr="140710712185664">
-                    <x>-1.06509</x>
-                    <y>0.72</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712194656">
-                    <x>-3</x>
-                    <y>0</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712223904">
-                    <x>-3</x>
-                    <y>1.57333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712243888">
-                    <x>-1.89349</x>
-                    <y>0.213333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712566288">
-                    <x>-4.00789</x>
-                    <y>0.32</y>
-                    <expanded>0</expanded>
-                </node>
-            </context>
-            <context ptr="140710712214848">
-                <node ptr="140710712214848">
+                <node ptr="139856617492800">
                     <x>0</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712557920">
-                    <x>-3.95661</x>
-                    <y>0.106667</y>
+            </context>
+            <context ptr="139856617557232">
+                <node ptr="139856617557232">
+                    <x>-1.55424</x>
+                    <y>-0.186667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712223904">
+                <node ptr="139856617588528">
+                    <x>-2.41815</x>
+                    <y>-0.8</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617998256">
+                    <x>-4.04339</x>
+                    <y>0.0533333</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617567088">
+                    <x>-3.18146</x>
+                    <y>-0.0533333</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856617672352">
+                <node ptr="139856618049728">
+                    <x>-4.00789</x>
+                    <y>0.32</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617672352">
+                    <x>-1.06509</x>
+                    <y>0.72</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617730192">
+                    <x>-1.89349</x>
+                    <y>0.213333</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617598144">
                     <x>-3</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712271376">
+                <node ptr="139856617710096">
+                    <x>-3</x>
+                    <y>1.57333</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856617701040">
+                <node ptr="139856617757968">
                     <x>-1.81065</x>
                     <y>-0.506667</y>
                     <expanded>1</expanded>
                 </node>
-                <node ptr="140710712304528">
+                <node ptr="139856617790864">
                     <x>-3</x>
                     <y>1.62667</y>
                     <expanded>0</expanded>
                 </node>
-            </context>
-            <context ptr="140710712296384">
-                <node ptr="140710712605920">
-                    <x>-2.89152</x>
-                    <y>-0.853333</y>
+                <node ptr="139856618042080">
+                    <x>-3.95661</x>
+                    <y>0.106667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712296384">
-                    <x>-0.623274</x>
-                    <y>-2.10667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712304528">
-                    <x>-2.96055</x>
-                    <y>-2.16</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712324592">
-                    <x>-1.70809</x>
-                    <y>-2.71999</y>
-                    <expanded>1</expanded>
-                </node>
-                <node ptr="140710712546192">
-                    <x>-3.90927</x>
-                    <y>-2.16</y>
-                    <expanded>0</expanded>
-                </node>
-            </context>
-            <context ptr="140710712258832">
-                <node ptr="140710712436656">
-                    <x>-4.39053</x>
-                    <y>-1.84</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712258832">
-                    <x>-1.33728</x>
-                    <y>-0.93333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712605920">
-                    <x>-3.38067</x>
-                    <y>-1.6</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712626080">
-                    <x>-2.21697</x>
-                    <y>-1.65333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712655264">
-                    <x>-3.40434</x>
-                    <y>0.72</y>
-                    <expanded>0</expanded>
-                </node>
-            </context>
-            <context ptr="140710712371744">
-                <node ptr="140710712655264">
-                    <x>-3.11243</x>
-                    <y>-3.22667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712577280">
-                    <x>-3.1144</x>
-                    <y>-1.92</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712674496">
-                    <x>-2.01972</x>
-                    <y>-3.28</y>
-                    <expanded>1</expanded>
-                </node>
-                <node ptr="140710712371744">
-                    <x>-1.29389</x>
-                    <y>-1.65333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712534240">
-                    <x>-4.09862</x>
-                    <y>-2.64</y>
-                    <expanded>0</expanded>
-                </node>
-            </context>
-            <context ptr="140710712419904">
-                <node ptr="140710712380448">
-                    <x>-4</x>
-                    <y>0</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712415440">
-                    <x>-2.08679</x>
-                    <y>-1.17333</y>
-                    <expanded>1</expanded>
-                </node>
-                <node ptr="140710712396144">
+                <node ptr="139856617710096">
                     <x>-3</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712419904">
+                <node ptr="139856617701040">
+                    <x>0</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856617782848">
+                <node ptr="139856617790864">
+                    <x>-2.96055</x>
+                    <y>-2.16</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617810672">
+                    <x>-1.70809</x>
+                    <y>-2.71999</y>
+                    <expanded>1</expanded>
+                </node>
+                <node ptr="139856617782848">
+                    <x>-0.623274</x>
+                    <y>-2.10667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618020592">
+                    <x>-3.90927</x>
+                    <y>-2.16</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618089312">
+                    <x>-2.89152</x>
+                    <y>-0.853333</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856617745392">
+                <node ptr="139856617745392">
+                    <x>-1.33728</x>
+                    <y>-0.93333</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618109696">
+                    <x>-2.21697</x>
+                    <y>-1.65333</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618139840">
+                    <x>-3.40434</x>
+                    <y>0.72</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617923088">
+                    <x>-4.39053</x>
+                    <y>-1.84</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618089312">
+                    <x>-3.38067</x>
+                    <y>-1.6</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856617858064">
+                <node ptr="139856618030192">
+                    <x>-4.09862</x>
+                    <y>-2.64</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617858064">
+                    <x>-1.29389</x>
+                    <y>-1.65333</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618158816">
+                    <x>-2.01972</x>
+                    <y>-3.28</y>
+                    <expanded>1</expanded>
+                </node>
+                <node ptr="139856618139840">
+                    <x>-3.11243</x>
+                    <y>-3.22667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618060416">
+                    <x>-3.1144</x>
+                    <y>-1.92</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856617906224">
+                <node ptr="139856617866768">
+                    <x>-4</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617901632">
+                    <x>-2.08679</x>
+                    <y>-1.17333</y>
+                    <expanded>1</expanded>
+                </node>
+                <node ptr="139856617882464">
+                    <x>-3</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617906224">
                     <x>-1.21105</x>
                     <y>-0.213333</y>
                     <expanded>0</expanded>
                 </node>
             </context>
-            <context ptr="140710712503952">
-                <node ptr="140710712469344">
+            <context ptr="139856617990304">
+                <node ptr="139856617955648">
                     <x>-3.18146</x>
                     <y>-0.0533333</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712486960">
-                    <x>-2.43787</x>
-                    <y>-0.826667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712503952">
-                    <x>-1.7002</x>
-                    <y>0.16</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712464352">
+                <node ptr="139856617950656">
                     <x>-4.16174</x>
                     <y>-0.0533333</y>
                     <expanded>0</expanded>
                 </node>
+                <node ptr="139856617973264">
+                    <x>-2.43787</x>
+                    <y>-0.826667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856617990304">
+                    <x>-1.7002</x>
+                    <y>0.16</y>
+                    <expanded>0</expanded>
+                </node>
             </context>
-            <context ptr="140710712570640">
-                <node ptr="140710712725552">
-                    <x>-1.75937</x>
-                    <y>-2.05333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712577280">
-                    <x>-3.01972</x>
-                    <y>-1.28</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712526288">
-                    <x>-3.99211</x>
-                    <y>-1.46667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712570640">
+            <context ptr="139856618067040">
+                <node ptr="139856618067040">
                     <x>-0.848126</x>
                     <y>-2.18667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712705360">
+                <node ptr="139856618027696">
+                    <x>-3.99211</x>
+                    <y>-1.46667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618060416">
+                    <x>-3.01972</x>
+                    <y>-1.28</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618209760">
+                    <x>-1.75937</x>
+                    <y>-2.05333</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618189824">
                     <x>-3.06706</x>
                     <y>0.560003</y>
                     <expanded>0</expanded>
                 </node>
             </context>
-            <context ptr="140710712696688">
-                <node ptr="140710712696688">
+            <context ptr="139856618181280">
+                <node ptr="139856618181280">
                     <x>-1.45957</x>
                     <y>-1.01333</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712549648">
+                <node ptr="139856618035872">
                     <x>-4.02761</x>
                     <y>-1.33333</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712776656">
+                <node ptr="139856618260864">
                     <x>-1.92505</x>
                     <y>-1.38667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712757056">
-                    <x>-3.22485</x>
-                    <y>-0.426667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712839824">
+                <node ptr="139856618324032">
                     <x>-3.16371</x>
                     <y>1.33333</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712705360">
+                <node ptr="139856618189824">
                     <x>-3.19329</x>
                     <y>-1.68</y>
                     <expanded>0</expanded>
                 </node>
+                <node ptr="139856618241520">
+                    <x>-3.22485</x>
+                    <y>-0.426667</y>
+                    <expanded>0</expanded>
+                </node>
             </context>
-            <context ptr="140710712780512">
-                <node ptr="140710712757056">
-                    <x>-3</x>
-                    <y>0</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712780512">
-                    <x>-0.891519</x>
-                    <y>0.666667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712742896">
+            <context ptr="139856618264976">
+                <node ptr="139856618227488">
                     <x>-4</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712843696">
+                <node ptr="139856618327904">
                     <x>-1.83037</x>
                     <y>-0.453334</y>
                     <expanded>0</expanded>
                 </node>
+                <node ptr="139856618264976">
+                    <x>-0.891519</x>
+                    <y>0.666667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618241520">
+                    <x>-3</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
             </context>
-            <context ptr="140710712834256">
-                <node ptr="140710712797216">
+            <context ptr="139856618318976">
+                <node ptr="139856618281936">
                     <x>-4</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712834256">
-                    <x>-1.53846</x>
-                    <y>-0.133334</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712813584">
+                <node ptr="139856618298304">
                     <x>-3.1499</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
+                <node ptr="139856618318976">
+                    <x>-1.53846</x>
+                    <y>-0.133334</y>
+                    <expanded>0</expanded>
+                </node>
             </context>
-            <context ptr="140710712876592">
-                <node ptr="140710712977744">
+            <context ptr="139856617535232">
+                <node ptr="139856618460096">
                     <x>-3.02367</x>
                     <y>-1.12</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712866560">
+                <node ptr="139856618351328">
                     <x>-3.86982</x>
                     <y>-2.61333</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710713036608">
-                    <x>-2.02761</x>
-                    <y>-1.92</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712876592">
+                <node ptr="139856617535232">
                     <x>-1.17949</x>
                     <y>-1.86667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712883168">
+                <node ptr="139856618367952">
                     <x>-2.96844</x>
                     <y>-2.61333</y>
                     <expanded>0</expanded>
                 </node>
+                <node ptr="139856618520192">
+                    <x>-2.02761</x>
+                    <y>-1.92</y>
+                    <expanded>0</expanded>
+                </node>
             </context>
-            <context ptr="140710712902768">
-                <node ptr="140710712797216">
+            <context ptr="139856618387168">
+                <node ptr="139856618281936">
                     <x>-4.00789</x>
                     <y>-1.14667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712902768">
-                    <x>-1.28994</x>
-                    <y>-0.186667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712914256">
+                <node ptr="139856618398624">
                     <x>-3.13018</x>
                     <y>-1.04</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712935520">
-                    <x>-1.87377</x>
-                    <y>-1.09333</y>
+                <node ptr="139856618387168">
+                    <x>-1.28994</x>
+                    <y>-0.186667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712883168">
+                <node ptr="139856618367952">
                     <x>-3.17357</x>
                     <y>0.293333</y>
                     <expanded>0</expanded>
                 </node>
+                <node ptr="139856618419888">
+                    <x>-1.87377</x>
+                    <y>-1.09333</y>
+                    <expanded>0</expanded>
+                </node>
             </context>
-            <context ptr="140710712969600">
-                <node ptr="140710712977744">
+            <context ptr="139856618483856">
+                <node ptr="139856618460096">
                     <x>-3.35897</x>
                     <y>-2.88</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710713017008">
-                    <x>-3.40237</x>
-                    <y>-4.10667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710713061456">
-                    <x>-2.2643</x>
-                    <y>-3.52</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710712969600">
+                <node ptr="139856618483856">
                     <x>-1.40039</x>
                     <y>-3.76</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712959776">
+                <node ptr="139856618500480">
+                    <x>-3.40237</x>
+                    <y>-4.10667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618545296">
+                    <x>-2.2643</x>
+                    <y>-3.52</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618444368">
                     <x>-4.24852</x>
                     <y>-3.28</y>
                     <expanded>0</expanded>
                 </node>
             </context>
-            <context ptr="140710713010512">
-                <node ptr="140710713017008">
-                    <x>-2.99606</x>
-                    <y>-2.53333</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710713078848">
-                    <x>-1.80276</x>
-                    <y>-2.64</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710713010512">
-                    <x>-0.863905</x>
-                    <y>-2.58667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710713114096">
+            <context ptr="139856618494000">
+                <node ptr="139856618597904">
                     <x>-3.06706</x>
                     <y>-1.14667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710712997040">
+                <node ptr="139856618478880">
                     <x>-3.82643</x>
                     <y>-2.61333</y>
                     <expanded>0</expanded>
                 </node>
-            </context>
-            <context ptr="140710713137856">
-                <node ptr="140710713100016">
-                    <x>-3.6568</x>
-                    <y>-1.12</y>
+                <node ptr="139856618500480">
+                    <x>-2.99606</x>
+                    <y>-2.53333</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710713151728">
+                <node ptr="139856618494000">
+                    <x>-0.863905</x>
+                    <y>-2.58667</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618562672">
+                    <x>-1.80276</x>
+                    <y>-2.64</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856618621664">
+                <node ptr="139856618635536">
                     <x>-3.643</x>
                     <y>3.84</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710713179280">
-                    <x>-1.70414</x>
-                    <y>-1.92</y>
-                    <expanded>1</expanded>
-                </node>
-                <node ptr="140710713114096">
-                    <x>-2.74753</x>
-                    <y>-1.30667</y>
-                    <expanded>0</expanded>
-                </node>
-                <node ptr="140710713137856">
+                <node ptr="139856618621664">
                     <x>-0.86785</x>
                     <y>-0.826667</y>
                     <expanded>0</expanded>
                 </node>
-            </context>
-            <context ptr="140710713175488">
-                <node ptr="140710713151728">
-                    <x>-3</x>
-                    <y>0</y>
+                <node ptr="139856618597904">
+                    <x>-2.74753</x>
+                    <y>-1.30667</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710713133360">
+                <node ptr="139856618663472">
+                    <x>-1.70414</x>
+                    <y>-1.92</y>
+                    <expanded>1</expanded>
+                </node>
+                <node ptr="139856618583840">
+                    <x>-3.6568</x>
+                    <y>-1.12</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <context ptr="139856618658528">
+                <node ptr="139856618616656">
                     <x>-4</x>
                     <y>0</y>
                     <expanded>0</expanded>
                 </node>
-                <node ptr="140710713175488">
+                <node ptr="139856618635536">
+                    <x>-3</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139856618658528">
                     <x>0</x>
                     <y>0</y>
                     <expanded>0</expanded>
@@ -11992,7 +11989,7 @@ void main(void) {
         <layout>
             <folders/>
             <timeline>
-                <sequence>140710712004928</sequence>
+                <sequence>139856617492800</sequence>
                 <state>AAAA/wAAAAEAAAADAAAAjAAAAEYAAAAAAf////8BAAAAAgA=</state>
             </timeline>
             <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc2AAACfPwBAAAABfwAAAAAAAADgAAAAM4A////+gAAAAEBAAAAA/sAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAEgBOAG8AZABlAFAAYQBuAGUAbAEAAAAA/////wAAAFAA////+wAAABQAQwB1AHIAdgBlAFAAYQBuAGUAbAIAAAJnAAABXwAAAmcAAAFf+wAAABQAUwBjAG8AcABlAFAAYQBuAGUAbAIAAAJnAAABXwAAAmcAAAFf+wAAACYAUwBlAHEAdQBlAG4AYwBlAFYAaQBlAHcAZQByAFAAYQBuAGUAbAEAAAOGAAADsAAAATQA////+wAAACIAUABpAHgAZQBsAFMAYQBtAHAAbABlAHIAUABhAG4AZQBsAgAAAmcAAAFfAAACZwAAAV8AAAADAAAHNgAAATz8AQAAAAX7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAAAAABSwAAAO0A////+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABUQAAAGEAAABJAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAABuAAABSoAAADTAP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACZwAAAV8AAAJnAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABugAAABOAAAAOgD///8AAAc2AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
