@@ -11,7 +11,7 @@ The GLSL shading language is a C-style language for composing and elaborating im
 > you can download a [demo project](./shader/filters_demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
 > The result you should obtain is [this](https://www.youtube.com/watch?v=swOK5y5M1f8).
 > This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2.
-> You can also download [this project](./shader/transitions/transitions_demo.zip) that is focused on transition, whose result is [this video](https://www.youtube.com/watch?v=1rIC9HVWSco)
+> You can also download [this project](./shader/transitions_demo.zip) that is focused on transition, whose result is [this video](https://www.youtube.com/watch?v=1rIC9HVWSco)
 
 This wiki assumes that you have a basic knowledge of Olive node editing workflow.
 Olive provides a “Shader” node that accepts a GLSL script and, by analysing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes or can be assigned a value through the UI. We will see the syntax in detail later.
@@ -311,7 +311,7 @@ One possible way would be to save the shader code as a text file, but the users 
 
 Just for reference, this is the result (in linked file):
 
-[node_copy_text](./shader/colorize_node.xml)
+[node_copy_text](./shader/filters/colorize_node.xml)
 
 The same node can be pasted in the node editor in another project to create a clone of the original node. This XML text holds the shader code as one of its XML tags. You can save this in a file, or send it by email or post it on a forum. You may also upload it in the official Olive filters database, where users can search (by name or by description) if someone has implemented a filter that they need, but unfortunately such database does not exist.
 
@@ -335,7 +335,7 @@ Every Olive node comes with an `Enabled` boolean input that, when unchecked, pas
 ## Example of SELECTION input
 Consider the code in this link, that implements a shader that dilates or erodes a mask as proposed by Thomas Wilshaw:
 
-[dilate_erode.xml](./shader/dilate_erode.xml)
+[dilate_erode.xml](./shader/filters/dilate_erode.xml)
 
 This shader is (or will soon be) built-in in Olive, but suppose you want to make it your own, (for example to make some tweaks). One of the input is a "method", that is a value that can be selected from a set of finite values.
 Here's the snippet of the code:
@@ -361,7 +361,7 @@ When you define the default value, use an integer in range 0 to number of items 
 ## Example of POINT input
 In this example we will define three points in the screen, named RED, GREEN and BLUE. The following node:
 
-[points.xml](./shader/points.xml)
+[points.xml](./shader/filters/points.xml)
 
 uses the `distance` function to evaluate the distance of each point in the screen from each of the three main point. The value of output red, green and blue values for each point is related to the distance from the main points. You can also animate the position of the poins by the spin boxes in the parameter editor (not very convenient), or by directly dragging with the mouse in the output preview window. The points can also go off-screen.
 The coordinates of the points are normalized by the resolution, this means that (0,0) is the top-left of the frame and (1,1) is the bottom-right.
@@ -512,7 +512,7 @@ uniform sampler2D iChannel0;
 
 You can download the final node here:
 
-[brigthness_constrast.xml](./shader/brigthness_constrast.xml)
+[brigthness_constrast.xml](./shader/filters/brigthness_constrast.xml)
 
 Here is an example of output (the image on the right):
 
@@ -523,7 +523,7 @@ Here is an example of output (the image on the right):
 
 In this example we will show how to pass from an RGB color space to an HSV color space. The shader in this node:
 
-[hue_mask.xml](./shader/hue_mask.xml)
+[hue_mask.xml](./shader/filters/hue_mask.xml)
 
 has a color input that indicates a hue to be preserved, while all other values of hue are converted to gray scale. This works mainly with a high saturated color. Then you can select the tolerance in terms of hue, saturation and value.
 
@@ -541,7 +541,7 @@ First, let's position the two clips in the sequence. We will apply our shader to
 
 ![slide_1](./shader/images/slide_1.jpg)
 
-Now copy the node in this [xml file](./shader/slide_transition.xml) into the node editr and connect the outgoing frame into "outoging" input, and the incoming frame into "incoming" input. (You need to select both clip in the timeline to show all required nodes in node editor).
+Now copy the node in this [xml file](./shader/filters/slide_transition.xml) into the node editr and connect the outgoing frame into "outoging" input, and the incoming frame into "incoming" input. (You need to select both clip in the timeline to show all required nodes in node editor).
 
 The next step is to indicate when the transition must begin and end. Our node has a non connectable input named "duration". This is a float value that must be manually set to 0.0 at the begin of the transition and 1.0 at the end.
 
@@ -557,52 +557,52 @@ The last thing to do is select the direction of the slide move. This can be sele
 
 If you download the [demo project](./shader/filters_demo.zip), you can find more filters implemeted as Shader nodes. They are mainly a port of Olive 0.1 video filters to OpenGL 3.2. Here is a list:
 
-+ [brigthness/constrast](./shader/brigthness_constrast.xml)
-+ [bulge](./shader/bulge.xml)
-+ [chromatic aberration](./shader/chromatic_aberration.xml)
-+ [color correction](./shader/color_correction.xml)
-+ [color filter](./shader/color_filter.xml)
-+ [colorize node](./shader/colorize_node.xml)
-+ [crop](./shader/crop.xml)
-+ [cross stich](./shader/cross_stich.xml)
-+ [despill unfa](./shader/despill_unfa.xml)
-+ [despill wilshaw](./shader/despill_wilshaw.xml)
-+ [dilate erode](./shader/dilate_erode.xml)
-+ [directional blur](./shader/directional_blur.xml)
-+ [emboss](./shader/emboss.xml)
-+ [fish eye](./shader/fish_eye.xml)
-+ [flip](./shader/flip.xml)
-+ [gaussian blur](./shader/gaussian_blur.xml)
-+ [green screen](./shader/green_screen.xml)
-+ [hue mask](./shader/hue_mask.xml)
-+ [hue/saturation/brightness](./shader/hue_satur_bright.xml)
-+ [invert](./shader/invert.xml)
-+ [luma key](./shader/luma_key.xml)
-+ [noise](./shader/noise.xml)
-+ [pixelate](./shader/pixelate.xml)
-+ [points](./shader/points.xml)
-+ [posterize](./shader/posterize.xml)
-+ [radial blur](./shader/radial_blur.xml)
-+ [ripple](./shader/ripple.xml)
-+ [slide transition](./shader/slide_transition.xml)
-+ [sphere](./shader/sphere.xml)
-+ [swirl](./shader/swirl.xml)
-+ [tile](./shader/tile.xml)
-+ [toonify](./shader/toonify.xml)
-+ [vignette](./shader/vignette.xml)
-+ [wave](./shader/wave.xml)
++ [brigthness/constrast](./shader/filters/brigthness_constrast.xml)
++ [bulge](./shader/filters/bulge.xml)
++ [chromatic aberration](./shader/filters/chromatic_aberration.xml)
++ [color correction](./shader/filters/color_correction.xml)
++ [color filter](./shader/filters/color_filter.xml)
++ [colorize node](./shader/filters/colorize_node.xml)
++ [crop](./shader/filters/crop.xml)
++ [cross stich](./shader/filters/cross_stich.xml)
++ [despill unfa](./shader/filters/despill_unfa.xml)
++ [despill wilshaw](./shader/filters/despill_wilshaw.xml)
++ [dilate erode](./shader/filters/dilate_erode.xml)
++ [directional blur](./shader/filters/directional_blur.xml)
++ [emboss](./shader/filters/emboss.xml)
++ [fish eye](./shader/filters/fish_eye.xml)
++ [flip](./shader/filters/flip.xml)
++ [gaussian blur](./shader/filters/gaussian_blur.xml)
++ [green screen](./shader/filters/green_screen.xml)
++ [hue mask](./shader/filters/hue_mask.xml)
++ [hue/saturation/brightness](./shader/filters/hue_satur_bright.xml)
++ [invert](./shader/filters/invert.xml)
++ [luma key](./shader/filters/luma_key.xml)
++ [noise](./shader/filters/noise.xml)
++ [pixelate](./shader/filters/pixelate.xml)
++ [points](./shader/filters/points.xml)
++ [posterize](./shader/filters/posterize.xml)
++ [radial blur](./shader/filters/radial_blur.xml)
++ [ripple](./shader/filters/ripple.xml)
++ [slide transition](./shader/filters/slide_transition.xml)
++ [sphere](./shader/filters/sphere.xml)
++ [swirl](./shader/filters/swirl.xml)
++ [tile](./shader/filters/tile.xml)
++ [toonify](./shader/filters/toonify.xml)
++ [vignette](./shader/filters/vignette.xml)
++ [wave](./shader/filters/wave.xml)
 
 Some other shaders, not present in demo project but present in Olive 0.1 as "community maintained", are:
 
-+ [bokeh blur](./shader/Bokeh_blur.xml)
-+ [barrel distortion](./shader/barrel_distortion.xml)
-+ [find edges](./shader/find_edges.xml)
-+ [radial wipe](./shader/radial_wipe.xml)
++ [bokeh blur](./shader/filters/Bokeh_blur.xml)
++ [barrel distortion](./shader/filters/barrel_distortion.xml)
++ [find edges](./shader/filters/find_edges.xml)
++ [radial wipe](./shader/filters/radial_wipe.xml)
 
 ### Blending modes
 
 The [blend mode demo project](./shader/blend_modes_demo.zip) shows how blend modes can be implemented with the Shader filter.
-All blend modes are taken from https://github.com/jamieowen/glsl-blend . You can also download the [node setup](./shader/blend_mode.xml) to include in your projects.
+All blend modes are taken from https://github.com/jamieowen/glsl-blend . You can also download the [node setup](./shader/filters/blend_mode.xml) to include in your projects.
 
 The blending modes that are implemented are:
 
@@ -649,6 +649,6 @@ In [this example](./shader/channel_blur_demo.zip), we separate the channels, the
 
 The GLSL language can also be used to create transitions between two clips. You can use the "Shader" filter to create a transition in two ways: two nodes that act each one in one clip, (at the end of the first and at the begin of the second), or one node that takes two clips as input.
 
-The following project: [transition demo](./shader/transitions/transitions_demo.zip) is an example of 14 transitions inspired by [www.shadertoy.com](https://www.shadertoy.com) and [gl-transitions](https://github.com/gl-transitions/gl-transitions). The project also contains source footage and the credits for each transition.
+The following project: [transition demo](./shader/transitions_demo.zip) is an example of 14 transitions inspired by [www.shadertoy.com](https://www.shadertoy.com) and [gl-transitions](https://github.com/gl-transitions/gl-transitions). The project also contains source footage and the credits for each transition.
 
 You can see the result in [this video on YouTube](https://youtu.be/1rIC9HVWSco).
