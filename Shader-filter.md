@@ -317,6 +317,7 @@ Let's go to menu `Tools > preferences` and open the `Text Editor` tab. On top of
 When you select external editor, you have to fill two lines. The first is the executable of the external editor. On unix-like system, just type the command of the editor without arguments, (ex. `subl` for Sublime or `code` for VS-code). On Windows you must write the full path of the executable, unless it's located in a folder listed in PATH environment variable. If the path contains white spaces, please enclose it in double quotes.
 The second line is the list of arguments that the editor requires to open a specific file. You must replace the path of the file to be edited by `%FILE` and the line number (if applicable) with `%LINE`.
 With this settings, when you click the beam button for a shader code, a temporary file is created and the external editor is launched with this file. Whenever this file is saved, Olive updates the inputs of the node according to the shader code.
+
 The temporary file is deleted as soon as Olive quits or when the node is deleted. If your external editor detects that the file does not exist anymore, don't try to save it again with the same name: the link with Olive is broken. Instead, return to Olive and click the edit button again.
 
 If your editor does not have a specific highlight for GLSL language, the one for C/C++ will be decent.
