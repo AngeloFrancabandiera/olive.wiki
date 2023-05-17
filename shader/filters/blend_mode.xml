@@ -1,25 +1,25 @@
 <?xml version="1.0"?>
-<olive>
-    <version>220403</version>
-    <project>
-        <uuid>{0ec7f8b1-5e44-46b5-b670-4cc52a4ae387}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140530122419456</ptr>
-                <label>blend</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="2327113097040">
+            <label>blend</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: blend
 //OVE shader_description: blend modes from https://github.com/jamieowen/glsl-blend
 
-//OVE name: base
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D base_in;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: blend
 //OVE type: TEXTURE
@@ -409,12 +409,12 @@ void main(void) {
    vec4 blend_tex;
 
    if (switch_inputs) {
-      blend_tex = texture2D(base_in, ove_texcoord);
-      base_tex = texture2D(blend_in, ove_texcoord);
+      blend_tex = texture(tex_in, ove_texcoord);
+      base_tex = texture(blend_in, ove_texcoord);
    }
    else {
-      base_tex = texture2D(base_in, ove_texcoord);
-      blend_tex = texture2D(blend_in, ove_texcoord);
+      base_tex = texture(tex_in, ove_texcoord);
+      blend_tex = texture(blend_in, ove_texcoord);
    }
 
    switch(mode_in) {
@@ -499,230 +499,99 @@ void main(void) {
       break;
    }
 }
-
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="base_in">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="blend_in">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="mode_in">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>16</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="mode_in" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">16</key>
-                                <key input="mode_in" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">16</key>
-                                <key input="mode_in" time="1001/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">16</key>
-                                <key input="mode_in" time="3003/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
-                                <key input="mode_in" time="1001/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
-                                <key input="mode_in" time="1001/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
-                                <key input="mode_in" time="3003/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
-                                <key input="mode_in" time="7007/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">2</key>
-                                <key input="mode_in" time="2002/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">2</key>
-                                <key input="mode_in" time="9009/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">3</key>
-                                <key input="mode_in" time="1001/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">3</key>
-                                <key input="mode_in" time="11011/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">4</key>
-                                <key input="mode_in" time="3003/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">4</key>
-                                <key input="mode_in" time="13013/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">5</key>
-                                <key input="mode_in" time="7007/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">5</key>
-                                <key input="mode_in" time="3003/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">6</key>
-                                <key input="mode_in" time="4004/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">6</key>
-                                <key input="mode_in" time="17017/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">7</key>
-                                <key input="mode_in" time="9009/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">7</key>
-                                <key input="mode_in" time="19019/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">8</key>
-                                <key input="mode_in" time="1001/25" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">8</key>
-                                <key input="mode_in" time="21021/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">9</key>
-                                <key input="mode_in" time="11011/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">9</key>
-                                <key input="mode_in" time="23023/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">10</key>
-                                <key input="mode_in" time="6006/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">10</key>
-                                <key input="mode_in" time="1001/20" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">11</key>
-                                <key input="mode_in" time="13013/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">11</key>
-                                <key input="mode_in" time="27027/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">12</key>
-                                <key input="mode_in" time="7007/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">12</key>
-                                <key input="mode_in" time="29029/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">13</key>
-                                <key input="mode_in" time="3003/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">13</key>
-                                <key input="mode_in" time="31031/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">14</key>
-                                <key input="mode_in" time="8008/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">14</key>
-                                <key input="mode_in" time="989989/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">15</key>
-                                <key input="mode_in" time="1020019/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">15</key>
-                                <key input="mode_in" time="1050049/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">17</key>
-                                <key input="mode_in" time="1080079/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">17</key>
-                                <key input="mode_in" time="1110109/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">18</key>
-                                <key input="mode_in" time="1140139/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">18</key>
-                                <key input="mode_in" time="1170169/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">19</key>
-                                <key input="mode_in" time="1200199/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">19</key>
-                                <key input="mode_in" time="1230229/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">20</key>
-                                <key input="mode_in" time="1260259/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">20</key>
-                                <key input="mode_in" time="1290289/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">21</key>
-                                <key input="mode_in" time="1320319/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">21</key>
-                                <key input="mode_in" time="1350349/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">22</key>
-                                <key input="mode_in" time="1380379/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">22</key>
-                                <key input="mode_in" time="1410409/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">23</key>
-                                <key input="mode_in" time="1440439/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">23</key>
-                                <key input="mode_in" time="1470469/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">24</key>
-                                <key input="mode_in" time="1500499/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">24</key>
-                                <key input="mode_in" time="1530529/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">25</key>
-                            </track>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="opacity_in">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.9</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="switch_inputs">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="switch_inputs" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1001/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="3003/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1001/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1001/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="3003/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="7007/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="2002/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="9009/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1001/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="11011/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="3003/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="13013/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="7007/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="3003/100" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="4004/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="17017/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="9009/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="19019/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1001/25" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="21021/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="11011/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="23023/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="6006/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1001/20" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="13013/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="27027/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="7007/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="29029/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="3003/50" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="31031/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="8008/125" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="989989/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1020019/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1050049/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1080079/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1110109/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1140139/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1170169/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1200199/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1230229/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1260259/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1290289/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1320319/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1350349/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1380379/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1410409/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1440439/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1470469/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1500499/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                                <key input="switch_inputs" time="1530529/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">false</key>
-                                <key input="switch_inputs" time="1560559/15000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">true</key>
-                            </track>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="base_in" element="-1">
-                        <output>140530122421216</output>
-                    </connection>
-                    <connection input="blend_in" element="-1">
-                        <output>140530122285584</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="blend_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="mode_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>15</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="opacity_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.5</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="switch_inputs">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="blend_in" element="-1">
+                    <output>2326210541504</output>
+                </connection>
+                <connection input="tex_in" element="-1">
+                    <output>2326475351376</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{767f2268-9dd2-4c99-b516-a5f917be9581}</audio>
+                <video>{12e4cc62-2c73-4852-9863-00485d69dc09}</video>
+                <thumb>{b9c00b11-5204-4b01-a3b0-a8c9485c920f}</thumb>
+                <waveform>{5e480496-d274-4d27-92c2-0007007afff9}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="140530122419456">
+            <node ptr="2327113097040">
                 <expanded>1</expanded>
-                <x>-0.299803</x>
-                <y>-0.773333</y>
+                <x>-1.70238</x>
+                <y>-0.105263</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140530122044656</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAjAAAAEYAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACcvwBAAAABfwAAAAAAAADoAAAAM4A////+gAAAAEBAAAAA/sAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAEgBOAG8AZABlAFAAYQBuAGUAbAEAAAAA/////wAAAFAA////+wAAABQAQwB1AHIAdgBlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAABQAUwBjAG8AcABlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAACYAUwBlAHEAdQBlAG4AYwBlAFYAaQBlAHcAZQByAFAAYQBuAGUAbAEAAAOmAAADkgAAATQA////+wAAACIAUABpAHgAZQBsAFMAYQBtAHAAbABlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV8AAAADAAAHOAAAAUb8AQAAAAb8AAAAAAAAAU0AAADtAP////oAAAAAAQAAAAL7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAO0A////+wAAABgAUAByAG8AagBlAGMAdABQAGEAbgBlAGwBAAAAAP////8AAAAAAAAAAPsAAAASAFQAbwBvAGwAUABhAG4AZQBsAQAAAVMAAABOAAAASQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAacAAAWRAAAAmgD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgAAAAL+AAAAhAAAADoA////+wAAABoAVABpAG0AZQBsAGkAbgBlAFAAYQBuAGUAbAEAAAHKAAAFbgAAAAAAAAAAAAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

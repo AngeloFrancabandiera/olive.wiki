@@ -1,29 +1,28 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{3bb2824d-10ae-4bbb-bcb5-6f86dc89bef5}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140457778725904</ptr>
-                <uuid>{270cfe1f-d769-480a-8a3a-85323e7fab60}</uuid>
-                <label>colorize</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="93846260206976">
+            <label>colorize</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: colorize
 //OVE shader_description: This script takes an image as input and desaturates it
 //OVE shader_description: into a gray-scale image. Then a color is applied to the
 //OVE shader_description: gray scale.
 //OVE shader_version: 1.0
 
-//OVE name: input image
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description: input image to be processed
-uniform sampler2D input;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: final tone
 //OVE type: COLOR
@@ -59,7 +58,7 @@ out vec4 frag_color;
 void main(void) {
 
     vec2 pixel_coord = ove_texcoord;
-    vec4 composite = texture2D( input, pixel_coord);
+    vec4 composite = texture( tex_in, pixel_coord);
 
     if (disable == false)
     {
@@ -80,112 +79,95 @@ void main(void) {
     }
 }
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="input">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tone">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>0.5</track>
-                            <track>0.4000000059604645</track>
-                            <track>0.10000000149011612</track>
-                            <track>1</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.5</key>
-                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.18376106023788452</key>
-                            </track>
-                            <track>
-                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.4000000059604645</key>
-                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.5000001192092896</key>
-                            </track>
-                            <track>
-                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.10000000149011612</key>
-                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0.053220901638269424</key>
-                            </track>
-                            <track>
-                                <key input="tone" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
-                                <key input="tone" time="1001/500" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
-                            </track>
-                        </keyframes>
-                        <csinput></csinput>
-                        <csdisplay></csdisplay>
-                        <csview></csview>
-                        <cslook></cslook>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="intensity">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>1</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="disable">
-                    <primary>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="input" element="-1">
-                        <output>140457778743504</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tone">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.5</track>
+                        <track>0.4000000059604645</track>
+                        <track>0.10000000149011612</track>
+                        <track>1</track>
+                    </standard>
+                    <csinput></csinput>
+                    <csdisplay></csdisplay>
+                    <csview></csview>
+                    <cslook></cslook>
+                </primary>
+            </input>
+            <input id="intensity">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="disable">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>93846259304128</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{2db10460-1729-4f76-b585-19bc35efe13b}</audio>
+                <video>{56209a5c-f1b1-40c8-b3b8-8a90747a0936}</video>
+                <thumb>{df7415c1-39ac-4353-a00e-bc03a309c8da}</thumb>
+                <waveform>{0509e6a5-5e1a-4cdc-bda1-958f81787433}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="140457778725904">
+            <node ptr="93846260206976">
                 <expanded>0</expanded>
-                <x>-2.30769</x>
-                <y>0</y>
+                <x>-1.90818</x>
+                <y>-0.106667</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140457778689312</sequence>
-                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAAB3PwBAAAABfwAAAAAAAAD/QAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAABAMAAAM1AAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAAB3PwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAHXAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAHdAAAAYgAAADoA/////AAAAkUAAASfAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAABfQAAAVsAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABuoAAABOAAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

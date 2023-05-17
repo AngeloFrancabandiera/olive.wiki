@@ -1,26 +1,25 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94275960067040</ptr>
-                <uuid>{14b1a8d2-c777-4ad4-8275-335845ee0e59}</uuid>
-                <label>tile</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="2213811539312">
+            <label>tile</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: tile
 //OVE shader_description: ported from Olive 0.1 filters
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description: scene buffer
-uniform sampler2D tex0;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: scale
 //OVE type: FLOAT
@@ -79,128 +78,100 @@ void main(void) {
       modcoord.y = 1.0 - modcoord.y;
    }
 
-   frag_color = vec4(texture2D(tex0, modcoord));
+   frag_color = vec4(texture(tex_in, modcoord));
 }
-
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex0">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="scale">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>100</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="scale" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">100</key>
-                                <key input="scale" time="1886/325" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">25</key>
-                            </track>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="center">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.5</track>
-                            <track>0.5</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="mirrorx">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="mirrory">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>true</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex0" element="-1">
-                        <output>94275959663168</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="scale">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>40</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="center">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.5</track>
+                        <track>0.5</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="mirrorx">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="mirrory">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>2212953481904</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{0f059131-1c45-4d0e-8c3f-0ce74b13babc}</audio>
+                <video>{f0908f65-ef52-4c4b-85ba-f7719d8c8ecf}</video>
+                <thumb>{114bacfc-96b2-4738-8074-4390bbdc9b71}</thumb>
+                <waveform>{9b0707c3-5c71-4cab-aa76-ee5e663a000f}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94275960067040">
+            <node ptr="2213811539312">
                 <expanded>0</expanded>
-                <x>-2.09073</x>
-                <y>-1.52</y>
+                <x>-1.77976</x>
+                <y>0.0350877</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140706685467008</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

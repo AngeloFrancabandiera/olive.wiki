@@ -1,18 +1,20 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94854301541504</ptr>
-                <uuid>{ef8a5439-3058-4d7b-80ac-1138f81fa4dd}</uuid>
-                <label>unfa - despill</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="139955067779184">
+            <label>unfa - despill</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: unfa - despill
 //OVE shader_description: ported from Olive 0.1 filters. Written by Unfa
 
@@ -21,11 +23,8 @@
     Written by unfa for Olive Video Editor.
 ***/
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D tex;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: color
 //OVE type: SELECTION
@@ -79,7 +78,7 @@ void main(void)
     float factor  = factorIn  * 0.01; // convert factor from 0..100 scale to 0..1 scale
     float balance = balanceIn * 0.01; // convert balance from -100..100 scale to -1..1 scale
 
-    vec4 col = texture2D(tex, ove_texcoord);
+    vec4 col = texture(tex_in, ove_texcoord);
 
     // separate channels
 
@@ -116,109 +115,89 @@ void main(void)
     // return the result
     frag_color = vec4(r, g, b, a);
 }
-
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="channel">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>1</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="factorIn">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>90</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="balanceIn">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex" element="-1">
-                        <output>140070963674784</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="channel">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="factorIn">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>100</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="balanceIn">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>139955067787472</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{2db10460-1729-4f76-b585-19bc35efe13b}</audio>
+                <video>{56209a5c-f1b1-40c8-b3b8-8a90747a0936}</video>
+                <thumb>{df7415c1-39ac-4353-a00e-bc03a309c8da}</thumb>
+                <waveform>{0509e6a5-5e1a-4cdc-bda1-958f81787433}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94854301541504">
+            <node ptr="139955067779184">
                 <expanded>0</expanded>
-                <x>-1.13215</x>
-                <y>0.693333</y>
+                <x>-1.90818</x>
+                <y>-0.106667</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140070963198032</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAF1AAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAF7AAAASQAAAEkA/////AAAAcoAAAUuAAAAtAD////6AAAAAAIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

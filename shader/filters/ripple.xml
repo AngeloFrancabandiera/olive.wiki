@@ -1,27 +1,25 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94629580927216</ptr>
-                <uuid>{4e0bd7b4-3b46-4271-a892-04af5dcca445}</uuid>
-                <label>ripple</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="1897880458608">
+            <label>ripple</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: ripple
 //OVE shader_description: ported from Olive 0.1 filters
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D tex0;
-
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: speed
 //OVE type: FLOAT
@@ -70,7 +68,6 @@ uniform bool stretch;
 
 //OVE name: time
 //OVE type: FLOAT
-//OVE flag: NOT_CONNECTABLE
 //OVE min: 0
 //OVE default: 0
 //OVE description: time in seconds. To be manually animated
@@ -102,163 +99,127 @@ void main(void) {
    float len = length(p);
    vec2 uv = ove_texcoord +
              (p/len)*cos((frequency*0.01)*(len*12.0-real_time*(speed*0.05)))*(intensity*0.0005);
-   frag_color = texture2D(tex0,uv);
+   frag_color = texture(tex_in,uv);
 }
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex0">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="speed">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>50</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="intensity">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>70</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="frequency">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>100</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="center">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.2119156707178715</track>
-                            <track>0.5664705244737566</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="reverse">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="stretch">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>true</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="time">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>10</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="time" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
-                                <key input="time" time="1001/200" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">10</key>
-                            </track>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex0" element="-1">
-                        <output>94629580817088</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="speed">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>100</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="intensity">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>100</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="frequency">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>100</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="center">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.5</track>
+                        <track>0.5</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="reverse">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="stretch">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="time">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>1897888366672</output>
+                </connection>
+                <connection input="time" element="-1">
+                    <output>1898346077712</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{0f059131-1c45-4d0e-8c3f-0ce74b13babc}</audio>
+                <video>{f0908f65-ef52-4c4b-85ba-f7719d8c8ecf}</video>
+                <thumb>{114bacfc-96b2-4738-8074-4390bbdc9b71}</thumb>
+                <waveform>{9b0707c3-5c71-4cab-aa76-ee5e663a000f}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94629580927216">
-                <expanded>0</expanded>
-                <x>-2.08284</x>
-                <y>-0.906667</y>
+            <node ptr="1897880458608">
+                <expanded>1</expanded>
+                <x>-1.77976</x>
+                <y>0.0350877</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140570521581952</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAECAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

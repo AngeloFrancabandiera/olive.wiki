@@ -1,27 +1,26 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94275961069888</ptr>
-                <uuid>{4db48e0f-9b34-4628-b510-4e7d2a60cac0}</uuid>
-                <label>vignette</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="2213811539600">
+            <label>vignette</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: vignette
 //OVE shader_description: ported from Olive 0.1 filters
 
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description: scene buffer
-uniform sampler2D sceneTex;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: size
 //OVE type: FLOAT
@@ -78,7 +77,7 @@ void main(void) {
    if (lensRadiusX == 0.0) {
       discard;
    }
-   vec4 c = texture2D(sceneTex, ove_texcoord);
+   vec4 c = texture(tex_in, ove_texcoord);
    vec2 vignetteCoord = ove_texcoord;
    if (circular) {
       float ar = (resolution_in.x/resolution_in.y);
@@ -96,133 +95,105 @@ void main(void) {
    frag_color = c;
 }
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="sceneTex">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="lensRadiusX">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>65</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="lensRadiusY">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>65</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="center">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.5</track>
-                            <track>0.5</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="circular">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="invert">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="sceneTex" element="-1">
-                        <output>94275937165600</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="lensRadiusX">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>60</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="lensRadiusY">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>38</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="center">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.5</track>
+                        <track>0.5</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="circular">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="invert">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>2212953482368</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{0f059131-1c45-4d0e-8c3f-0ce74b13babc}</audio>
+                <video>{f0908f65-ef52-4c4b-85ba-f7719d8c8ecf}</video>
+                <thumb>{114bacfc-96b2-4738-8074-4390bbdc9b71}</thumb>
+                <waveform>{9b0707c3-5c71-4cab-aa76-ee5e663a000f}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94275961069888">
+            <node ptr="2213811539600">
                 <expanded>0</expanded>
-                <x>-2.04734</x>
-                <y>-1.41333</y>
+                <x>-1.77976</x>
+                <y>0.0350877</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140706685467008</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfwAAAAAAAABdQAAAO0A////+gAAAAABAAAAAvsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAD/////AAAA7QD////7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAA/////wAAAAAAAAAA+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABewAAAEkAAABJAP////wAAAHKAAAFLgAAAJoA////+gAAAAACAAAAAvsAAAASAE4AbwBkAGUAUABhAG4AZQBsAQAAAAD/////AAAAgQD////7AAAAGgBUAGkAbQBlAGwAaQBuAGUAUABhAG4AZQBsAQAAAf4AAAHcAAABPAD////7AAAAIABUAGEAcwBrAE0AYQBuAGEAZwBlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAGABBAHUAZABpAG8ATQBvAG4AaQB0AG8AcgEAAAb+AAAAOgAAADoA////AAAHOAAAAAAAAAAEAAAABAAAAAgAAAAI/AAAAAA=</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

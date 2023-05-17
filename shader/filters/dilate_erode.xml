@@ -1,25 +1,24 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{381ba625-d820-4b24-b17e-4caef24663e2}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140683667220640</ptr>
-                <uuid>{d6ef7835-7ec6-43c1-aede-ef4b039624c3}</uuid>
-                <label>dilate/erode</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="139955067865072">
+            <label>dilate/erode</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: dilate/erode
 //OVE shader_description: written by Thomas Wilshaw.
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description: input image
+//OVE main_input_name: Input
 uniform sampler2D tex_in;
 
 //OVE name: method
@@ -65,7 +64,7 @@ void main(void) {
     int size = int(abs(float(pixels_in)));
 
     if (pixels_in == 0) {
-        frag_color = texture2D(tex_in, ove_texcoord);
+        frag_color = texture(tex_in, ove_texcoord);
         return;
     }
 
@@ -88,7 +87,7 @@ void main(void) {
             offset.y = float(j) / resolution_in.y;
 
             if (method_in == 0) { // Box
-                sample = texture2D(tex_in, pixel_coord+offset);
+                sample = texture(tex_in, pixel_coord+offset);
                 if (pixels_in &gt; 0) {
                     composite = max(sample, composite);
                 } else if (pixels_in &lt; 0) {
@@ -98,7 +97,7 @@ void main(void) {
                 float len = length(offset);
                 float scaled_size = float(size) / length(resolution_in);
                 if (len &lt;= scaled_size){
-                    sample = texture2D(tex_in, pixel_coord+offset);
+                    sample = texture(tex_in, pixel_coord+offset);
                     if (pixels_in &gt; 0) {
                         composite = max(sample, composite);
                     } else if (pixels_in &lt; 0) {
@@ -108,7 +107,7 @@ void main(void) {
             } else if (method_in == 2) { // Gaussian
                 float weight = gaussian2(float(i), float(j), sigma) / max_weight;
 
-                sample = texture2D(tex_in, pixel_coord+offset);
+                sample = texture(tex_in, pixel_coord+offset);
                 if (pixels_in &gt; 0) {
                     // weight^2 seems to give a better result
                     composite = max(sample*weight*weight, composite);
@@ -124,95 +123,81 @@ void main(void) {
         frag_color = vec4(composite);
     }
 }
+
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex_in">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="method_in">
-                    <primary>
-                        <standard>
-                            <track>1</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="pixels_in">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>10</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex_in" element="-1">
-                        <output>140683667214368</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="method_in">
+                <primary>
+                    <standard>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="pixels_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>8</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>139955067874640</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{2db10460-1729-4f76-b585-19bc35efe13b}</audio>
+                <video>{56209a5c-f1b1-40c8-b3b8-8a90747a0936}</video>
+                <thumb>{df7415c1-39ac-4353-a00e-bc03a309c8da}</thumb>
+                <waveform>{0509e6a5-5e1a-4cdc-bda1-958f81787433}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="140683667220640">
+            <node ptr="139955067865072">
                 <expanded>0</expanded>
-                <x>-1.94477</x>
-                <y>0.4</y>
+                <x>-1.90818</x>
+                <y>-0.106667</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140683667177904</sequence>
-                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACCvwBAAAABfwAAAAAAAADmQAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA58AAAOZAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABrvwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFMAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFSAAAAYQAAADoA/////AAAAbkAAAUrAAAAmgD////6AAAAAAIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABuoAAABOAAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

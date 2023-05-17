@@ -1,27 +1,26 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94545537933264</ptr>
-                <uuid>{922d5920-1c02-4c62-9696-027b363caf7e}</uuid>
-                <label>directional blur</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="139955067908000">
+            <label>directional blur</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: directional blur
 //OVE shader_description: ported from Olive 0.1 filters.
 
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D image;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: angle
 //OVE type: FLOAT
@@ -61,105 +60,88 @@ void main(void) {
       for (float i=-ceillen+0.5;i&lt;=ceillen;i+=2.0) {
          float y = sin_angle * i;
          float x = cos_angle * i;
-         color += texture2D(image, vec2(ove_texcoord.x+x, ove_texcoord.y+y))*(divider);
+         color += texture(tex_in, vec2(ove_texcoord.x+x, ove_texcoord.y+y))*(divider);
       }
       frag_color = color;
    } else {
-      frag_color = texture2D(image, ove_texcoord.xy);
+      frag_color = texture(tex_in, ove_texcoord.xy);
    }
-}</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="image">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="angle">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>0</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="angle" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
-                                <key input="angle" time="96443/24000" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">180</key>
-                            </track>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="length">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>20</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="image" element="-1">
-                        <output>140067138955888</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+}
+</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="angle">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>45</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="length">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>15</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>139955067917568</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{2db10460-1729-4f76-b585-19bc35efe13b}</audio>
+                <video>{56209a5c-f1b1-40c8-b3b8-8a90747a0936}</video>
+                <thumb>{df7415c1-39ac-4353-a00e-bc03a309c8da}</thumb>
+                <waveform>{0509e6a5-5e1a-4cdc-bda1-958f81787433}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94545537933264">
+            <node ptr="139955067908000">
                 <expanded>0</expanded>
-                <x>-1.86982</x>
-                <y>-0.853333</y>
+                <x>-1.90818</x>
+                <y>-0.106667</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140067137992784</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAF1AAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAF7AAAASQAAAEkA/////AAAAcoAAAUuAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

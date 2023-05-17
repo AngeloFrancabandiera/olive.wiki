@@ -1,18 +1,20 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94398245889648</ptr>
-                <uuid>{e4c870fa-73f2-4ec4-a0e1-40132e77c72c}</uuid>
-                <label>emboss</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="1897634062688">
+            <label>emboss</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: emboss
 //OVE shader_description: ported from Olive 0.1 filters.
 
@@ -20,18 +22,15 @@
 Adapted */
 
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D tex;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: Contrast
 //OVE type: FLOAT
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0
-//OVE max: 100
-//OVE default: 50
+//OVE max: 200
+//OVE default: 60
 //OVE description:
 uniform float contrast100;
 
@@ -40,7 +39,7 @@ uniform float contrast100;
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0
 //OVE max: 100
-//OVE default: 1
+//OVE default: 6
 //OVE description:
 uniform float level;
 
@@ -77,15 +76,15 @@ void main() {
 
    vec3 color = vec3(.5); // initialize color with half value on all channels
     if (invert) {
-        color += texture2D(tex, ove_texcoord - onePixel).rgb * contrast;
-       color -= texture2D(tex, ove_texcoord + onePixel).rgb * contrast;
+        color += texture(tex_in, ove_texcoord - onePixel).rgb * contrast;
+       color -= texture(tex_in, ove_texcoord + onePixel).rgb * contrast;
     } else {
-       color -= texture2D(tex, ove_texcoord - onePixel).rgb * contrast;
-       color += texture2D(tex, ove_texcoord + onePixel).rgb * contrast;
+       color -= texture(tex_in, ove_texcoord - onePixel).rgb * contrast;
+       color += texture(tex_in, ove_texcoord + onePixel).rgb * contrast;
    }
 
    // original color
-   vec4 color0 = texture2D(tex,ove_texcoord);
+   vec4 color0 = texture(tex_in,ove_texcoord);
 
    // grayscale
    float gray = (color.r + color.g + color.b) / (hslmode ? 3.0 : 1.5);
@@ -96,119 +95,96 @@ void main() {
    frag_color = vec4(color * color0.a, color0.a);
 }
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="contrast100">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>90</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="level">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>10</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="invert">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>false</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="hslmode">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>true</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex" element="-1">
-                        <output>94398225978624</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="contrast100">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>150</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="level">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>8</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="invert">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="hslmode">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>1897882676480</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{0f059131-1c45-4d0e-8c3f-0ce74b13babc}</audio>
+                <video>{f0908f65-ef52-4c4b-85ba-f7719d8c8ecf}</video>
+                <thumb>{114bacfc-96b2-4738-8074-4390bbdc9b71}</thumb>
+                <waveform>{9b0707c3-5c71-4cab-aa76-ee5e663a000f}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94398245889648">
-                <expanded>0</expanded>
-                <x>-2.6075</x>
-                <y>-1.22667</y>
+            <node ptr="1897634062688">
+                <expanded>1</expanded>
+                <x>-1.77976</x>
+                <y>0.0350877</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>139931041216592</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAF1AAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAF7AAAASQAAAEkA/////AAAAcoAAAUuAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

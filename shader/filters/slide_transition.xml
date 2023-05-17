@@ -1,23 +1,25 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{1cb648ca-6e10-4032-9a0c-20bdd9e5f8dc}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140695411214496</ptr>
-                <uuid>{f07d5088-c842-4ac3-be3b-3e183e62946d}</uuid>
-                <label>slide transition</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="2213811525488">
+            <label>slide</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: slide
 //OVE shader_description: slide transition
 //OVE shader_version: 0.1
 
-//OVE name: duration
+//OVE name: progress
 //OVE type: FLOAT
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0.0
@@ -25,7 +27,10 @@
 //OVE default: 0.5
 //OVE description: this value must be manually set to 0.0 in the first
 //OVE description: frame of the transition, and to 1.0 in the last frame
-uniform float frame;
+uniform float progress;
+
+//OVE main_input_name: dummy
+uniform sampler2D dummy;
 
 //OVE name: incoming
 //OVE type: TEXTURE
@@ -67,138 +72,134 @@ void main()
 
    if (direction == LEFT_TO_RIGHT)
    {
-      color1_in = texture2D( tex_enter, ove_texcoord - vec2(frame-1.0, 0.0));
-      color2_in = texture2D( tex_exit, ove_texcoord - vec2(frame, 0.0));
-      mask = vec4( vec3(step(frame, ove_texcoord.x)), 1.0);
+      color1_in = texture( tex_enter, ove_texcoord - vec2(progress-1.0, 0.0));
+      color2_in = texture( tex_exit, ove_texcoord - vec2(progress, 0.0));
+      mask = vec4( vec3(step(progress, ove_texcoord.x)), 1.0);
       frag_color = color1_in*(1.0 - mask) + color2_in*mask;
    }
    else if (direction == RIGHT_TO_LEFT)
    {
-      color1_in = texture2D( tex_enter, ove_texcoord - vec2(1.0 - frame, 0.0));
-      color2_in = texture2D( tex_exit, ove_texcoord - vec2(-frame, 0.0));
-      mask = vec4( vec3(step(1.0 - frame, ove_texcoord.x)), 1.0);
+      color1_in = texture( tex_enter, ove_texcoord - vec2(1.0 - progress, 0.0));
+      color2_in = texture( tex_exit, ove_texcoord - vec2(-progress, 0.0));
+      mask = vec4( vec3(step(1.0 - progress, ove_texcoord.x)), 1.0);
       frag_color = color2_in*(1.0 - mask) + color1_in*mask;
    }
    else if (direction == TOP_TO_BOTTOM)
    {
-      color1_in = texture2D( tex_enter, ove_texcoord - vec2(0.0, frame-1.0));
-      color2_in = texture2D( tex_exit, ove_texcoord - vec2( 0.0, frame));
-      mask = vec4( vec3(step(frame, ove_texcoord.y)), 1.0);
+      color1_in = texture( tex_enter, ove_texcoord - vec2(0.0, progress-1.0));
+      color2_in = texture( tex_exit, ove_texcoord - vec2( 0.0, progress));
+      mask = vec4( vec3(step(progress, ove_texcoord.y)), 1.0);
       frag_color = color1_in*(1.0 - mask) + color2_in*mask;
    }
    else if (direction == BOTTOM_TO_TOP)
    {
-      color1_in = texture2D( tex_enter, ove_texcoord - vec2(0.0, 1.0 - frame));
-      color2_in = texture2D( tex_exit, ove_texcoord - vec2(0.0, -frame));
-      mask = vec4( vec3(step(1.0 - frame, ove_texcoord.y)), 1.0);
+      color1_in = texture( tex_enter, ove_texcoord - vec2(0.0, 1.0 - progress));
+      color2_in = texture( tex_exit, ove_texcoord - vec2(0.0, -progress));
+      mask = vec4( vec3(step(1.0 - progress, ove_texcoord.y)), 1.0);
       frag_color = color2_in*(1.0 - mask) + color1_in*mask;
    }
 
 }
-
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="frame">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>20</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex_enter">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex_exit">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="direction">
-                    <primary>
-                        <standard>
-                            <track>3</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex_enter" element="-1">
-                        <output>140695411244064</output>
-                    </connection>
-                    <connection input="tex_exit" element="-1">
-                        <output>140695411273664</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="progress">
+                <primary>
+                    <keyframing>1</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                    <keyframes>
+                        <track>
+                            <key input="progress" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
+                            <key input="progress" time="1001/250" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">1</key>
+                        </track>
+                    </keyframes>
+                </primary>
+            </input>
+            <input id="tex_enter">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_exit">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="direction">
+                <primary>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_enter" element="-1">
+                    <output>2212953483296</output>
+                </connection>
+                <connection input="tex_exit" element="-1">
+                    <output>2212953488400</output>
+                </connection>
+                <connection input="tex_in" element="-1">
+                    <output>2212953483296</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{53621c99-6b7e-4d74-8d29-335f059c4b46}</audio>
+                <video>{ad0d8348-cf57-4515-94dc-7211ffa92400}</video>
+                <thumb>{25a20059-01f1-46a3-a73e-6eaf5946be6a}</thumb>
+                <waveform>{deb8a111-2163-4d29-83c1-fcab5b0cf031}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="140695411214496">
-                <expanded>0</expanded>
-                <x>-1.86983</x>
-                <y>-0.32</y>
+            <node ptr="2213811525488">
+                <expanded>1</expanded>
+                <x>-1.54167</x>
+                <y>2.31579</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140695411176992</sequence>
-                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACCPwBAAAABfwAAAAAAAADmQAAAM4A////+gAAAAIBAAAAA/sAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAEgBOAG8AZABlAFAAYQBuAGUAbAEAAAAA/////wAAAFAA////+wAAABQAQwB1AHIAdgBlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAABQAUwBjAG8AcABlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAACYAUwBlAHEAdQBlAG4AYwBlAFYAaQBlAHcAZQByAFAAYQBuAGUAbAEAAAOfAAADmQAAATQA////+wAAACIAUABpAHgAZQBsAFMAYQBtAHAAbABlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV8AAAADAAAHOAAAAbD8AQAAAAX7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAAAAABVAAAAO0A////+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABWgAAAEkAAAA6AP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAABqQAABU8AAACaAP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

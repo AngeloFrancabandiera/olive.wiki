@@ -1,26 +1,25 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{7f1d7bab-550c-4fdf-95bc-bd9fa49aff1c}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>94090643791280</ptr>
-                <uuid>{cb1714a1-6f05-45d5-8485-ad76a2145fbe}</uuid>
-                <label>Brightness/Contrast</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="2155554635776">
+            <label>Brightness/Contrast</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: Brightness/Contrast
 //OVE shader_description: https://www.shadertoy.com/view/XdcXzn
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D iChannel0;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: brightness
 //OVE type: FLOAT
@@ -98,117 +97,98 @@ in vec2 ove_texcoord;
 // output color
 out vec4 frag_color;
 
-
-//void mainImage( out vec4 fragColor, in vec2 fragCoord )
 void main(void)
 {
-    vec4 composite = texture2D( iChannel0, ove_texcoord);
+    vec4 composite = texture( tex_in, ove_texcoord);
 
    frag_color = brightnessMatrix( brightness ) *
             contrastMatrix( contrast ) *
             saturationMatrix( saturation ) *
             composite;
 }
-
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="iChannel0">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="brightness">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.3</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="contrast">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>1.5</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="saturation">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>1.5</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="iChannel0" element="-1">
-                        <output>94090601717600</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="brightness">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.15000000596046448</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="contrast">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1.6</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="saturation">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1.5</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>2155974627968</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{21585b71-4d1e-482d-ab44-d7edf01bff23}</audio>
+                <video>{ba955deb-df7b-4bd6-8f26-fe52884fadb1}</video>
+                <thumb>{305a7666-14b0-4958-a9ed-346afc43acef}</thumb>
+                <waveform>{43fe307e-2b20-433f-9852-3e43f51d1ca2}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="94090643791280">
+            <node ptr="2155554635776">
                 <expanded>0</expanded>
-                <x>-1.86193</x>
-                <y>-1.25333</y>
+                <x>-1.58333</x>
+                <y>0.0350877</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline/>
-            <state></state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

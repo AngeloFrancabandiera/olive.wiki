@@ -1,25 +1,25 @@
 <?xml version="1.0"?>
-<olive>
-    <version>220403</version>
-    <project>
-        <uuid>{ce73282a-50ca-401e-982c-ff68c34547ac}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>139857489978784</ptr>
-                <label>barrel distortion</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="1466552983648">
+            <label>barrel distortion</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: barrel distortion
 //OVE shader_description:  taken from https://www.shadertoy.com/view/wtBXRz
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D tex;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: Barrel Distortion
 //OVE type: FLOAT
@@ -88,7 +88,7 @@ void main( void)
     float scale = abs(k1) &lt; 1. ? 1.-abs(k1) : 1./ (k1+1.);
 
     uv = uv * scale - (scale * .5) + .5;  // scale from center
-    vec3 c = texture(tex, uv).rgb;
+    vec3 c = texture(tex_in, uv).rgb;
 
     // darken outside uv range
     vec2 uv2 = abs(uv * 2. - 1.);
@@ -103,98 +103,82 @@ void main( void)
     c *= mult;
 
    frag_color = vec4(c, 1.);
-}</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="k1">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.3</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="k2">
-                    <primary>
-                        <keyframing>1</keyframing>
-                        <standard>
-                            <track>3</track>
-                        </standard>
-                        <keyframes>
-                            <track>
-                                <key input="k2" time="0/1" type="0" inhandlex="0" inhandley="0" outhandlex="0" outhandley="0">0</key>
-                            </track>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex" element="-1">
-                        <output>139857489954704</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+}
+</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="k1">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>20</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="k2">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>1464664044320</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{a3b370c6-f628-49a3-8a68-919fc0eba457}</audio>
+                <video>{bd6e51b8-af83-499d-bb0e-7afefff69dab}</video>
+                <thumb>{9d8c7f85-605f-4412-b88f-ddfadd340635}</thumb>
+                <waveform>{0b3d8efc-a4c8-437f-8210-8de942d7234c}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="139857489978784">
-                <expanded>0</expanded>
-                <x>-2.24852</x>
-                <y>-0.293333</y>
+            <node ptr="1466552983648">
+                <expanded>1</expanded>
+                <x>-1.77381</x>
+                <y>0</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>139857489900576</sequence>
-                <state>AAAA/wAAAAEAAAADAAAA8AAAAPAAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACY/wBAAAABfwAAAAAAAADmQAAAM4A////+gAAAAEBAAAAA/sAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAEgBOAG8AZABlAFAAYQBuAGUAbAEAAAAA/////wAAAFAA////+wAAABQAQwB1AHIAdgBlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAABQAUwBjAG8AcABlAFAAYQBuAGUAbAIAAAJoAAABXwAAAmgAAAFf+wAAACYAUwBlAHEAdQBlAG4AYwBlAFYAaQBlAHcAZQByAFAAYQBuAGUAbAEAAAOfAAADmQAAATQA////+wAAACIAUABpAHgAZQBsAFMAYQBtAHAAbABlAHIAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV8AAAADAAAHOAAAAVX8AQAAAAX7AAAAGABQAHIAbwBqAGUAYwB0AFAAYQBuAGUAbAEAAAAAAAABVAAAAO0A////+wAAABIAVABvAG8AbABQAGEAbgBlAGwBAAABWgAAAEkAAABJAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAABqQAABU8AAACaAP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>

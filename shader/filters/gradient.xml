@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="2154063476624">
+            <label>gradient</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
+//OVE shader_name: gradient
+//OVE shader_description: two color gradient
+
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
+
+//OVE name: point A
+//OVE type: POINT
+//OVE shape: SQUARE
+//OVE default: (0.2, 0.7)
+//OVE description: start point
+uniform vec2 point_A;
+
+//OVE name: point B
+//OVE type: POINT
+//OVE shape: SQUARE
+//OVE default: (0.7, 0.2)
+//OVE description: end point
+uniform vec2 point_B;
+
+//OVE name: color A
+//OVE type: COLOR
+//OVE default: RGBA(1, 0, 0,  1)
+//OVE description: start color
+uniform vec4 color_A;
+
+//OVE name: color B
+//OVE type: COLOR
+//OVE default: RGBA(0, 1, 0,  1)
+//OVE description: end color
+uniform vec4 color_B;
+
+//OVE end
+
+
+// pixel coordinates in range [0..1]x[0..1]
+in vec2 ove_texcoord;
+// output color
+out vec4 frag_color;
+
+void main(void) {
+    vec2 gDrirection = point_B - point_A;
+    float lenSq = dot(gDrirection, gDrirection);
+
+    vec2 relCoords = ove_texcoord - point_A;
+    float t = dot (relCoords, gDrirection) /  lenSq;
+    frag_color = mix(color_A, color_B, t);
+}
+</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="point_A">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.5692708333333333</track>
+                        <track>0.4759259259259259</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="point_B">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.47291666666666665</track>
+                        <track>0.8833333333333333</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="color_A">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1</track>
+                        <track>0</track>
+                        <track>0</track>
+                        <track>1</track>
+                    </standard>
+                    <csinput></csinput>
+                    <csdisplay></csdisplay>
+                    <csview></csview>
+                    <cslook></cslook>
+                </primary>
+            </input>
+            <input id="color_B">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                        <track>1</track>
+                        <track>0</track>
+                        <track>1</track>
+                    </standard>
+                    <csinput></csinput>
+                    <csdisplay></csdisplay>
+                    <csview></csview>
+                    <cslook></cslook>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>2154067094128</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{47d3a9ac-fbb7-47ff-9706-ab3b3ba951fe}</audio>
+                <video>{173a3f62-6a85-409b-a1db-1ef8bd8298a6}</video>
+                <thumb>{fdfdf907-2a21-45ee-90b1-bffb2047cb04}</thumb>
+                <waveform>{e41f050d-4687-4870-b95e-52e823cf9a16}</waveform>
+            </caches>
+            <custom/>
+        </node>
+        <properties>
+            <node ptr="2154063476624">
+                <expanded>1</expanded>
+                <x>-1.94643</x>
+                <y>0.0350877</y>
+            </node>
+        </properties>
+    </nodes>
+</olive>
+
+            <node ptr="2154063476624">
+                <expanded>1</expanded>
+                <x>-1.94643</x>
+                <y>0.0350877</y>
+            </node>
+        </properties>
+    </nodes>
+</olive>

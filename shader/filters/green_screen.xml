@@ -1,25 +1,24 @@
 <?xml version="1.0"?>
-<olive>
-    <version>211228</version>
-    <project>
-        <uuid>{e8350fcc-55a7-4c82-994e-ca4b58ec62f7}</uuid>
-        <nodes>
-            <node id="org.olivevideoeditor.Olive.shader">
-                <ptr>140318729599568</ptr>
-                <uuid>{bde31f68-e6ab-42c9-a77a-88d42c467223}</uuid>
-                <label>green screen</label>
-                <color>-1</color>
-                <input id="source">
-                    <primary>
-                        <standard>
-                            <track>#version 150
+<olive version="230220">
+    <nodes version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.shader" ptr="1897880579440">
+            <label>green screen</label>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
 //OVE shader_name: green screen
 
-//OVE name: input
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description:
-uniform sampler2D tex;
+//OVE main_input_name: Input
+uniform sampler2D tex_in;
 
 //OVE name: my color
 //OVE type: COLOR
@@ -63,7 +62,7 @@ out vec4 frag_color;
 float rgb2y (vec3 c) {
    /*a utility function to convert colors in RGB into YCbCr*/
 
-// This isn’t colour managed and is a huge mess, but in the
+// This isnât colour managed and is a huge mess, but in the
 // short term, using correct weights will give significantly
 // more ideal results. The correct weights for REC.709 are
 // 0.2126 R, 0.7152 G, and 0.722 B. Easy change.
@@ -94,7 +93,7 @@ void main(void) {
    float cb_key = rgb2cb(key_color);
    float cr_key = rgb2cr(key_color);
 
-   vec4 texture_color = texture2D(tex, ove_texcoord);
+   vec4 texture_color = texture(tex_in, ove_texcoord);
 
    float cb = rgb2cb(texture_color.rgb);
    float cr = rgb2cr(texture_color.rgb);
@@ -117,156 +116,104 @@ void main(void) {
 
    frag_color = texture_color;
 }
-
 </track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="issues">
-                    <primary>
-                        <standard>
-                            <track>None</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tex">
-                    <primary>
-                        <standard>
-                            <track></track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="key_color">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0.41943359375</track>
-                            <track>0.8232421875</track>
-                            <track>0.058807373046875</track>
-                            <track>1</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                            <track/>
-                            <track/>
-                            <track/>
-                        </keyframes>
-                        <csinput></csinput>
-                        <csdisplay></csdisplay>
-                        <csview></csview>
-                        <cslook></cslook>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tola">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>20</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="tolb">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>25</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <input id="mode">
-                    <primary>
-                        <keyframing>0</keyframing>
-                        <standard>
-                            <track>0</track>
-                        </standard>
-                        <keyframes>
-                            <track/>
-                        </keyframes>
-                    </primary>
-                    <subelements count="0"/>
-                </input>
-                <links/>
-                <connections>
-                    <connection input="tex" element="-1">
-                        <output>140318729699648</output>
-                    </connection>
-                </connections>
-                <hints>
-                    <hint input="issues" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="key_color" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="mode" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="source" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="tex" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="tola" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                    <hint input="tolb" element="-1">
-                        <types/>
-                        <index>-1</index>
-                        <tag></tag>
-                    </hint>
-                </hints>
-                <custom/>
-            </node>
-        </nodes>
-        <positions/>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="key_color">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.1948242485523224</track>
+                        <track>0.8120117783546448</track>
+                        <track>0.02392578311264515</track>
+                        <track>1</track>
+                    </standard>
+                    <csinput>Rec.709 OETF</csinput>
+                    <csdisplay>sRGB</csdisplay>
+                    <csview>sRGB OETF</csview>
+                    <cslook></cslook>
+                </primary>
+            </input>
+            <input id="tola">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>20</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="tolb">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>20</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="mode">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>1897880669248</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="issues" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="source" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{93adb7a1-dc09-4438-bc04-db90d4aa1e0d}</audio>
+                <video>{7e6f87f4-f5dc-402d-91d6-8dce73ff72bc}</video>
+                <thumb>{e715a4cc-92bf-4800-8914-0402157630d7}</thumb>
+                <waveform>{afce5c41-fc75-4937-9cf4-2a1605237d99}</waveform>
+            </caches>
+            <custom/>
+        </node>
         <properties>
-            <node ptr="140318729599568">
+            <node ptr="1897880579440">
                 <expanded>0</expanded>
-                <x>-1.98028</x>
-                <y>-0.8</y>
+                <x>-1.84524</x>
+                <y>-1.05263</y>
             </node>
         </properties>
-        <layout>
-            <folders/>
-            <timeline>
-                <sequence>140318729123920</sequence>
-                <state>AAAA/wAAAAEAAAADAAAAuQAAAGQAAAAAAf////8BAAAAAgA=</state>
-            </timeline>
-            <state>AAAA/wAAAAD9AAAAAgAAAAIAAAc4AAACX/wBAAAABfwAAAAAAAADyAAAAM4A////+gAAAAEBAAAAAvsAAAAkAEYAbwBvAHQAYQBnAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAAAD/////AAAAzgD////7AAAAFABQAGEAcgBhAG0AUABhAG4AZQBsAQAAAAD/////AAAAqAD////7AAAAFABDAHUAcgB2AGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAFABTAGMAbwBwAGUAUABhAG4AZQBsAgAAAmgAAAFfAAACaAAAAV/7AAAAJgBTAGUAcQB1AGUAbgBjAGUAVgBpAGUAdwBlAHIAUABhAG4AZQBsAQAAA84AAANqAAABNAD////7AAAAIgBQAGkAeABlAGwAUwBhAG0AcABsAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABXwAAAAMAAAc4AAABWfwBAAAABfsAAAAYAFAAcgBvAGoAZQBjAHQAUABhAG4AZQBsAQAAAAAAAAFUAAAA7QD////7AAAAEgBUAG8AbwBsAFAAYQBuAGUAbAEAAAFaAAAASQAAAEkA/////AAAAakAAAVPAAAAmgD////6AAAAAQIAAAAC+wAAABIATgBvAGQAZQBQAGEAbgBlAGwBAAAAAP////8AAACBAP////sAAAAaAFQAaQBtAGUAbABpAG4AZQBQAGEAbgBlAGwBAAAB/gAAAdwAAAE8AP////sAAAAgAFQAYQBzAGsATQBhAG4AYQBnAGUAcgBQAGEAbgBlAGwCAAACaAAAAV8AAAJoAAABX/sAAAAYAEEAdQBkAGkAbwBNAG8AbgBpAHQAbwByAQAABv4AAAA6AAAAOgD///8AAAc4AAAAAAAAAAQAAAAEAAAACAAAAAj8AAAAAA==</state>
-        </layout>
-    </project>
+    </nodes>
 </olive>
