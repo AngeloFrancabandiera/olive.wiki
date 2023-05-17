@@ -7,7 +7,7 @@ The GLSL shading language is a C-style language for composing and elaborating im
 
 > Note: this wiki will be applicable when PR 1839 is merged.
 >
-> When this happens, (or if you want to clone [the relevant clone of the project](https://github.com/AngeloFrancabandiera/olive)),
+> When this happens, (or if you want to clone [the relevant branch of the project](https://github.com/AngeloFrancabandiera/olive)),
 > you can download a [demo project](./shader/filters_demo.zip) with the .ove file and the relevant footage to try out what this wiki explains.
 > The result you should obtain is [this](https://www.youtube.com/watch?v=swOK5y5M1f8).
 > This demo implements most of the filters present in Olive 0.1, ported to OpenGL 3.2.
@@ -30,7 +30,8 @@ Inside the node editor, right click and select, from context menu: Filter > Shad
 
 ![menu filter shader](./shader/images/menuFilterShader.jpg)
 
-A new node will show with two connectable inputs: the `enable` input is common to all nodes, while `input` can be connected to an image or vide clip, or to the output of another node. Let's connect the output of transform node to the `input` of the shader node, and the output of the shader node to the `output` node. We will see the image as is.
+A new node will show with two connectable inputs: the `enable` input is common to all nodes, while `input` can be connected to an image or vide clip, or to the output of another node. This two inputs are always present and do not depend on GLSL code that will be written by the user.
+Let's connect the output of transform node to the `input` of the shader node, and the output of the shader node to the `output` node. We will see the image as is.
 
 ![before editing](./shader/images/beforeEditing.jpg)
 
@@ -41,18 +42,13 @@ Next, click the 'edit' button of `Shader code`; a code editor will show.
 Now, just trust me and paste the following code. We will dig it later.
 
 ```C
-#version 150
-
 //OVE shader_name: colorize
 //OVE shader_description: This script takes an image as input and desaturates it
 //OVE shader_description: into a gray-scale image.
 //OVE shader_version: 1.0
 
-//OVE name: input image
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description: input image to be processed
-uniform sampler2D input_img;
+//OVE main_input_name: My Input
+uniform sampler2D tex_in;
 
 //OVE name: final tone
 //OVE type: COLOR
@@ -71,7 +67,7 @@ out vec4 frag_color;
 void main(void) {
 
    vec2 pixel_coord = ove_texcoord;
-   vec4 composite = texture2D( input_img, pixel_coord);
+   vec4 composite = texture2D( tex_in, pixel_coord);
 
    // make an average of red, green and blue and apply this mean value to
    // all components. This produces a gray scale.
@@ -87,12 +83,10 @@ void main(void) {
 
 Click “OK” button, so the code editor hides.
 When the editor is closed, the code is parsed. The node has now the label “colorize” and in `Issues` we read "None". This means two things: the metadata for the inputs are valid and the shader can be compiled.
-We have two new inputs:
+We have a new input, `final tone`, that is a color that can be set by the color picker dialog.
 
 ![colorize two inputs](./shader/images/colorizeTwoInputs.jpg)
 
-- `input image` is a texture, i.e. you can connect the output of another node or an image or a video;
-- `final tone` is a color that can be set by the color picker dialog;
 
 Let's keep the default `final tone`. The result is:
 
@@ -107,8 +101,6 @@ We have created a filter that colorizes a video. It can be used to make a Black 
 Let’s take a step back and try to understand what we have done.
 The purpose of the whole script is to give a value to the `frag_color` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
 
-The first line of the script is `#version 150`. This is the version of the GLSL language used to compile the script. If this line is missing, one version will be added silently. This has the effect that, in case of problems with code or metadata, the resulting messages will refer to a wrong line.
-
 If we look at the source code in editor, we can see that commented lines can have two different colors. Regular comments are in light green; Olive special comments are in bluish green. Olive comments all start with `//OVE` , but it is not enough to start with `//OVE` to be highlighted as Olive comments.
 
 ![editor](./shader/images/editor.jpg)
@@ -118,6 +110,7 @@ Olive comments are the ones where OVE tag is followed by one of the following ke
 - **shader_name:**
 - **shader_description:**
 - **shader_version:**
+- **main_input_name:**
 - **name:**
 - **type:**
 - **flag:**
@@ -134,6 +127,11 @@ The first three keywords refer to the whole shader:
 + **shader_name** is the name of the filter that the shader implements; this will become the label of the node in the project.
 + **shader_description** is a description of what the filter does. Currently, this is not used by the application but may be useful if the code is shared.
 + **shader_version** can be used if the shader code evolves, but currently is not used by the application.
+
+**main_input_name:** refers to the uniform `tex_in` that must always be present. This is a texture input that, for an implementative reason, must always be connected, otherwise Olive will not compute the node shader code.
+The default human name in UI for this uniform is `Input`, but you can use this OVE comment to give it a different name. If this comment appares more than once, only the last occurrence will be used.
+
+WARNING: even if you write a shader that does not require a texture, remember to connect this input to something, (for example a dummy "Solid" node).
 
 The other keywords are used to set the attributes of a *uniform*, i.e. a variable that will be exported as an input in the GUI. If you want to know what exactly an *uniform* is, please see: https://www.khronos.org/opengl/wiki/Uniform_(GLSL) .
 
@@ -155,7 +153,6 @@ Attribute **type** should be declared before the ones that are described below b
   - NOT_CONNECTABLE means that the input can be set in the parameter view pane, but it is not an input of the node in the node editor. Using this flag makes your node more usable and keeps the node editor interface neat.
   - NOT_KEYFRAMABLE means that the value of this input can’t change over time
   - HIDDEN means that the input is not shown either in node editor or in parameter view pane
-  - MAIN_INPUT is applicable for one input of type TEXTURE only. When the 'Enabled' checkbox is cleared, this input is passed to output as is.
 
 If several flags are present, they must be in the same line separated by a space or comma.
 
@@ -192,19 +189,14 @@ Let’s add two new inputs to our shader. They will not really make our filter m
 Click on the beam icon again and replace the code with the following:
 
 ```C
-#version 150
-
 //OVE shader_name: colorize
 //OVE shader_description: This script takes an image as input and desaturates it
 //OVE shader_description: into a gray-scale image. Then a color is applied to the
 //OVE shader_description: gray scale.
 //OVE shader_version: 1.1
 
-//OVE name: input image
-//OVE type: TEXTURE
-//OVE flag: NOT_KEYFRAMABLE
-//OVE description: input image to be processed
-uniform sampler2D input_img;
+//OVE main_input_name: My Input
+uniform sampler2D tex_in;
 
 //OVE name: final tone
 //OVE type: COLOR
@@ -241,7 +233,7 @@ out vec4 frag_color;
 void main(void) {
 
    vec2 pixel_coord = ove_texcoord;
-   vec4 composite = texture2D( input_img, pixel_coord);
+   vec4 composite = texture2D( tex_in, pixel_coord);
 
    if (disable == false)
    {
@@ -270,6 +262,7 @@ As you can see, the GUI is updated as soon as the editor is closed with the cont
 
 
 ### Special variables
+
 For some shaders, you may need the resolution of your composition in pixels. This value is available by typing:
 
 ```
@@ -291,7 +284,7 @@ When you close the editor, the input `Issues` shows several messages. Clicking t
 
 ![error_message_box](./shader/images/errorMessageBox.jpg)
 
-As you can see, metadata issues are separated from shader compilation issues. In metadata section, you are warned that the type of input is invalid and, as a consequence, “min”, “max” and “default” attributes loose sense. For each error, the line number is shown. 
+As you can see, metadata issues are separated from shader compilation issues. In metadata section, you are warned that the type of input is invalid and, as a consequence, “min”, “max” and “default” attributes loose sense. For each error, the line number is shown.
 
 If we only has metadata errors, (but not shader errors), Olive would still produce the output and export the inputs that are legal.
 
@@ -324,13 +317,11 @@ Let's go to menu `Tools > preferences` and open the `Text Editor` tab. On top of
 When you select external editor, you have to fill two lines. The first is the executable of the external editor. On unix-like system, just type the command of the editor without arguments, (ex. `subl` for Sublime or `code` for VS-code). On Windows you must write the full path of the executable, unless it's located in a folder listed in PATH environment variable. If the path contains white spaces, please enclose it in double quotes.
 The second line is the list of arguments that the editor requires to open a specific file. You must replace the path of the file to be edited by `%FILE` and the line number (if applicable) with `%LINE`.
 With this settings, when you click the beam button for a shader code, a temporary file is created and the external editor is launched with this file. Whenever this file is saved, Olive updates the inputs of the node according to the shader code.
+
 The temporary file is deleted as soon as Olive quits or when the node is deleted. If your external editor detects that the file does not exist anymore, don't try to save it again with the same name: the link with Olive is broken. Instead, return to Olive and click the edit button again.
 
 If your editor does not have a specific highlight for GLSL language, the one for C/C++ will be decent.
 
-## Integrating the 'Enabled' input
-
-Every Olive node comes with an `Enabled` boolean input that, when unchecked, passes the input directly to the output. However a Shader node may have several texture inputs and it may not be obvious which one is to be passed to output when node is disabled. This is where the flag `MAIN_INPUT` become useful. If this flag is applied to an input of type TEXTURE, such input is passed to output when `Enabled` input is unchecked. If this flag is applied to several inputs, the result is undefined (usually the last input declared as `MAIN_INPUT` is passed to output). Applying this flag to an input that is not a texture is reported as an error.
 
 ## Example of SELECTION input
 Consider the code in this link, that implements a shader that dilates or erodes a mask as proposed by Thomas Wilshaw:
