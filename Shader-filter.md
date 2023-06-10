@@ -14,7 +14,8 @@ The GLSL shading language is a C-style language for composing and elaborating im
 > You can also download [this project](./shader/transitions_demo.zip) that is focused on transition, whose result is [this video](https://www.youtube.com/watch?v=1rIC9HVWSco)
 
 This wiki assumes that you have a basic knowledge of Olive node editing workflow.
-Olive provides a “Shader” node that accepts a GLSL script and, by analysing special comments in the script, can expose some variables as inputs of the node, so that they can be connected to the output of other nodes or can be assigned a value through the UI. We will see the syntax in detail later.
+
+Olive provides two nodes that allows you to implement a GLSL script. The first can be found under "Filter" nodes and is thought to be applied to an input texture to create a custom effect. The second can be found under the "Transition" button of the toolbox and is used as a transition (drag and drop across two adjacent strips). This will allow you to create custom transitions.
 
 
 ## A first example
@@ -35,7 +36,7 @@ Let's connect the output of transform node to the `input` of the shader node, an
 
 ![before editing](./shader/images/beforeEditing.jpg)
 
-If you watch the node parameters pane, you will see two non-connectable inpus. The are named `Shader code` and `Issues`: both are text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon). Both can not be edited from text area shown in `Video Nodes` pane.
+If you watch the node parameters pane, you will see two non-connectable inputs. The are named `Shader code` and `Issues`: both are text field that can be edited by clicking the 'edit' button on the right, (the one with a beam icon). Both can not be edited from text area shown in `Video Nodes` pane.
 
 
 Next, click the 'edit' button of `Shader code`; a code editor will show.
@@ -96,7 +97,7 @@ We have created a filter that colorizes a video. It can be used to make a Black 
 
 ![keyframe_color](./shader/images/keyframeColor.jpg)
 
-## Analysing the script
+## Analyzing the script
 
 Let’s take a step back and try to understand what we have done.
 The purpose of the whole script is to give a value to the `frag_color` variable: this will become the output of the node. The script operates on red, green and blue,(r,g,b), components of the input image and assigns a mean value to each of them; this de-saturates the input image. After that, the result is multiplied by the color selected by the user in the node parameter pane.
@@ -128,10 +129,12 @@ The first three keywords refer to the whole shader:
 + **shader_description** is a description of what the filter does. Currently, this is not used by the application but may be useful if the code is shared.
 + **shader_version** can be used if the shader code evolves, but currently is not used by the application.
 
-**main_input_name:** refers to the uniform `tex_in` that must always be present. This is a texture input that, for an implementative reason, must always be connected, otherwise Olive will not compute the node shader code.
-The default human name in UI for this uniform is `Input`, but you can use this OVE comment to give it a different name. If this comment appares more than once, only the last occurrence will be used.
+**main_input_name:** refers to the uniform `tex_in` that must always be present. This is a texture input that, for an implementation reason, must always be connected, otherwise Olive will not compute the node shader code.
+The default human name in UI for this uniform is `Input`, but you can use this OVE comment to give it a different name. If this comment appears more than once, only the last occurrence will be used.
 
 WARNING: even if you write a shader that does not require a texture, remember to connect this input to something, (for example a dummy "Solid" node).
+
+WARNING: if you use many shaders in your project, remember to give them different "shader_name"s if they have different code. Otherwise Olive may use the last shader that has been compiled for all shader nodes with the same name.
 
 The other keywords are used to set the attributes of a *uniform*, i.e. a variable that will be exported as an input in the GUI. If you want to know what exactly an *uniform* is, please see: https://www.khronos.org/opengl/wiki/Uniform_(GLSL) .
 
@@ -276,7 +279,7 @@ Sometimes you may need the current time since the begin of the sequence. In this
 Often this value is used as a seed for random numbers: this is the case of the 'Noise' filter in the [demo project](./shader/filters_demo.zip).
 
 ## Errors in metadata
-Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable. Not happy with that, suppose we also forget the semicolon after the decalration of `intensity`.
+Suppose you mistype the type FLOAT with “FLOA”. This is an invalid type, so the code parser cannot detect if minimum, maximum and default attributes are applicable. Not happy with that, suppose we also forget the semicolon after the declaration of `intensity`.
 
 ![typo](./shader/images/typo.jpg)
 
@@ -525,21 +528,177 @@ This is an example of output:
 ![hue_mask_screenshot](./shader/images/hue_mask_screenshot.jpg)
 
 
-## Slide transition example
+## Transition
+Here we come to the second way to use GLSL transitions. If we have two strips and we apply a GLSL transition:
 
-In this example we will try to build a slide transition, that is a transition where the outgoing clip and the incoming one move together in horizontal or vertical direction.
-First, let's position the two clips in the sequence. We will apply our shader to the last part of the first clip; the second clip is needed just to be connected to the "slide" node in the node-context of the first clip. After making the clips, position the playhead at the frame where you want the transition to start.
+   ![base_glsl_transition](./shader/images/menu_transition.png)
 
-![slide_1](./shader/images/slide_1.jpg)
+we find a zone between the strips with a blue color. If we click on that zone, in the "Parameter Editor" panel, we find the usual "Shader code" text box that opens a GLSL editor.
 
-Now copy the node in this [xml file](./shader/filters/slide_transition.xml) into the node editr and connect the outgoing frame into "outoging" input, and the incoming frame into "incoming" input. (You need to select both clip in the timeline to show all required nodes in node editor).
+   ![glsl_transition_param](./shader/images/transition_param_edit.png)
 
-The next step is to indicate when the transition must begin and end. Our node has a non connectable input named "duration". This is a float value that must be manually set to 0.0 at the begin of the transition and 1.0 at the end.
+The default transition looks like this:
 
-![slide_2](./shader/images/slide_2.jpg)
-![slide_3](./shader/images/slide_3.jpg)
 
-The last thing to do is select the direction of the slide move. This can be selected by the drop down menu. This can be horizontal or vertical.
+```C
+#version 150
+//OVE shader_name: transition
+//OVE shader_description:
+//OVE end
+uniform sampler2D out_block_in;
+uniform sampler2D in_block_in;
+uniform bool out_block_in_enabled;
+uniform bool in_block_in_enabled;
+uniform int curve_in;
+
+uniform float ove_tprog_all;
+
+in vec2 ove_texcoord;
+out vec4 frag_color;
+
+void main(void) {
+    frag_color = texture(in_block_in, ove_texcoord*step( 1.0 - ove_tprog_all, ove_texcoord.xy)) +
+                 texture(out_block_in, ove_texcoord*step( ove_tprog_all, ove_texcoord.xy));
+}
+
+```
+
+We still have to remember to use different "shader_name" for instances with different code.
+
+There are no default user inputs, but you can add as many as you want with the same syntax of the filter node. The clips between which the transition occurs are `in_block_in` and `out_block_in`. There is also a `uniform curve_in` input that is not used by default: this defines the transition curve and it is driven by the combo box `Curve` that can be linear, exponential or logarithmic. We will see how to use this input in the examples below.
+The last uniform that we find is `uniform float ove_tprog_all`. This ranges from 1 to 0 throughout the transition: it is 1 in the first frame and 0 in the last.
+The point of the shader is again to give a value to `frag_color`, based on the two clips and the progress of the transition.
+
+Let us analize a simple transitions that uses the curves provided by the parameter panel. The transition is ported from [gl-transitions.com](https://gl-transitions.com)
+
+```C
+#version 150
+//OVE shader_name: Cross Warp
+//OVE shader_description:
+// Author: Eke Péter <peterekepeter@gmail.com>
+// License: MIT
+
+//OVE end
+
+#define LINEAR_CURVE 0
+#define EXPONENTIAL_CURVE 1
+#define LOGARITHMIC_CURVE 2
+
+uniform sampler2D out_block_in;
+uniform sampler2D in_block_in;
+uniform bool out_block_in_enabled;
+uniform bool in_block_in_enabled;
+uniform int curve_in;
+
+/* animated from 0 to 1 */
+uniform float ove_tprog_all;
+
+in vec2 ove_texcoord;
+out vec4 frag_color;
+
+vec4 getFromColor( vec2 p)
+{
+  return texture( in_block_in, p);
+}
+
+vec4 getToColor( vec2 p)
+{
+  return texture( out_block_in, p);
+}
+
+float TransformCurve(float linear) {
+  if (curve_in == EXPONENTIAL_CURVE) {
+    return linear * linear;
+  } else if (curve_in == LOGARITHMIC_CURVE) {
+    return sqrt(linear);
+  } else {
+    return linear;
+  }
+}
+
+
+vec4 transition(vec2 p, float progress) {
+  float x = progress;
+  x=smoothstep(.0,1.0,(x*2.0+p.x-1.0));
+  return mix(getFromColor((p-.5)*(1.-x)+.5), getToColor((p-.5)*x+.5), x);
+}
+
+
+void main(void) {
+    frag_color = transition( ove_texcoord.xy, TransformCurve(1.0 - ove_tprog_all));
+}
+
+```
+
+The uniform `curve_in` is used in function `TransformCurve` in order to modify the progress passed to `transition` function, that is the core of the algorithm.
+The definitions LINEAR_CURVE, EXPONENTIAL_CURVE and LOGARITHMIC_CURVE are fixed; they are related to the inputs in the combo box of the UI.
+
+### Transition gallery
+The following transitions can generate a result similar to [this video](https://....). This is a collection of transitions ported from [GLSL Transitions site](https://github.com/gl-transitions/gl-transitions).
+The credits for each transition are inside the project. If you download the XML in the following links,  you must paste in on the time-line (not on the node editor). The XML holds the information of the original clips connected to the transition, so you will have to replace with your own. Otherwise you can create the transition and paste the GLSL code only.
+
+Angular : [node](./shader/transition_nodes/Angular.xml)  -  [code](./shader/transition_nodes/Angular.frag)
+
+Book Flip : [node](./shader/transition_nodes/Bookflip.xml)  -  [code](./shader/transition_nodes/Bookflip.frag)
+
+Burn : [node](./shader/transition_nodes/Burn.xml)  -  [code](./shader/transition_nodes/Burn.frag)
+
+Butterfly Wave Scrawler : [node](./shader/transition_nodes/ButterflyWaveScrawler.xml)  -  [code](./shader/transition_nodes/ButterflyWaveScrawler.frag)
+
+Colour Distance : [node](./shader/transition_nodes/ColourDistance.xml)  -  [code](./shader/transition_nodes/ColourDistance.frag)
+
+Crazy Parametric Fun : [node](./shader/transition_nodes/CrazyParamFun.xml)  -  [code](./shader/transition_nodes/CrazyParamFun.frag)
+
+Cross Hatch : [node](./shader/transition_nodes/CrossHatch.xml)  -  [code](./shader/transition_nodes/CrossHatch.frag)
+
+Cross Warp : [node](./shader/transition_nodes/CrossWarp.xml)  -  [code](./shader/transition_nodes/CrossWarp.frag)
+
+Cross Zoom : [node](./shader/transition_nodes/CrossZoom.xml)  -  [code](./shader/transition_nodes/CrossZoom.frag)
+
+Cube : [node](./shader/transition_nodes/Cube.xml)  -  [code](./shader/transition_nodes/Cube.frag)
+
+Doom Screen : [node](./shader/transition_nodes/DoomScreen.xml)  -  [code](./shader/transition_nodes/DoomScreen.frag)
+
+Door Way : [node](./shader/transition_nodes/DoorWay.xml)  -  [code](./shader/transition_nodes/DoorWay.frag)
+
+Dreamy Zoom : [node](./shader/transition_nodes/DreamyZoom.xml)  -  [code](./shader/transition_nodes/DreamyZoom.frag)
+
+Film Burn : [node](./shader/transition_nodes/FilmBurn.xml)  -  [code](./shader/transition_nodes/FilmBurn.frag)
+
+Fly Eye : [node](./shader/transition_nodes/FlyEye.xml)  -  [code](./shader/transition_nodes/FlyEye.frag)
+
+Glitch Memories : [node](./shader/transition_nodes/GlitchMemories.xml)  -  [code](./shader/transition_nodes/GlitchMemories.frag)
+
+Grid Flip : [node](./shader/transition_nodes/GridFlip.xml)  -  [code](./shader/transition_nodes/GridFlip.frag)
+
+Inverted Page Curl : [node](./shader/transition_nodes/InvertedPageCurl.xml)  -  [code](./shader/transition_nodes/InvertedPageCurl.frag)
+
+Kaleidoscope : [node](./shader/transition_nodes/Kaleidoscope.xml)  -  [code](./shader/transition_nodes/Kaleidoscope.frag)
+
+Morph : [node](./shader/transition_nodes/Morph.xml)  -  [code](./shader/transition_nodes/Morph.frag)
+
+Mosaic : [node](./shader/transition_nodes/Mosaic.xml)  -  [code](./shader/transition_nodes/Mosaic.frag)
+
+Open Circle : [node](./shader/transition_nodes/OpenCircle.xml)  -  [code](./shader/transition_nodes/OpenCircle.frag)
+
+Perlin : [node](./shader/transition_nodes/Perlin.xml)  -  [code](./shader/transition_nodes/Perlin.frag)
+
+Polka Dots Curtain : [node](./shader/transition_nodes/PolkaDotsCurtain.xml)  -  [code](./shader/transition_nodes/PolkaDotsCurtain.frag)
+
+Rolls : [node](./shader/transition_nodes/Rolls.xml)  -  [code](./shader/transition_nodes/Rolls.frag)
+
+Swap : [node](./shader/transition_nodes/Swap.xml)  -  [code](./shader/transition_nodes/Swap.frag)
+
+Tangent Motion Blur : [node](./shader/transition_nodes/tangentMotionBlur.xml)  -  [code](./shader/transition_nodes/tangentMotionBlur.frag)
+
+TV Static : [node](./shader/transition_nodes/TVStatic.xml)  -  [code](./shader/transition_nodes/TVStatic.frag)
+
+Undulating Burnout : [node](./shader/transition_nodes/WavedBurnout.xml)  -  [code](./shader/transition_nodes/WavedBurnout.frag)
+
+Water Drop : [node](./shader/transition_nodes/WaterDrop.xml)  -  [code](./shader/transition_nodes/WaterDrop.frag)
+
+Window Blinds : [node](./shader/transition_nodes/WindowBlinds.xml)  -  [code](./shader/transition_nodes/WindowBlinds.frag)
+
 
 
 ## Some more sample code
@@ -575,7 +734,6 @@ If you download the [demo project](./shader/filters_demo.zip), you can find more
 + [posterize](./shader/filters/posterize.xml)
 + [radial blur](./shader/filters/radial_blur.xml)
 + [ripple](./shader/filters/ripple.xml)
-+ [slide transition](./shader/filters/slide_transition.xml)
 + [sphere](./shader/filters/sphere.xml)
 + [swirl](./shader/filters/swirl.xml)
 + [tile](./shader/filters/tile.xml)
@@ -636,10 +794,3 @@ In [this example](./shader/channel_blur_demo.zip), we separate the channels, the
 
 ![channel_blur](./shader/images/channel_blur.jpg)
 
-## Video Transitions
-
-The GLSL language can also be used to create transitions between two clips. You can use the "Shader" filter to create a transition in two ways: two nodes that act each one in one clip, (at the end of the first and at the begin of the second), or one node that takes two clips as input.
-
-The following project: [transition demo](./shader/transitions_demo.zip) is an example of 14 transitions inspired by [www.shadertoy.com](https://www.shadertoy.com) and [gl-transitions](https://github.com/gl-transitions/gl-transitions). The project also contains source footage and the credits for each transition.
-
-You can see the result in [this video on YouTube](https://youtu.be/1rIC9HVWSco).

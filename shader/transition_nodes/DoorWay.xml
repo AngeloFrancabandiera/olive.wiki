@@ -1,0 +1,1057 @@
+<?xml version="1.0"?>
+<olive version="230220">
+    <timeline version="1">
+        <node version="1" id="org.olivevideoeditor.Olive.transitionshader" ptr="139844071671712">
+            <label>Door way</label>
+            <input id="enabled_in">
+                <primary>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="length_in">
+                <primary>
+                    <standard>
+                        <track>2/1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="out_block_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="in_block_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="curve_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="center_in">
+                <primary>
+                    <standard>
+                        <track>0/1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="source">
+                <primary>
+                    <standard>
+                        <track>#version 150
+//OVE shader_name: Door way
+//OVE shader_description:
+// author: gre
+// License: MIT
+
+
+//OVE name: Reflection
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 1.0
+//OVE default: 0.3
+//OVE description:
+uniform float reflection;
+
+//OVE name: Perspective
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 1.0
+//OVE default: 0.4
+//OVE description:
+uniform float perspective;
+
+//OVE name: Depth
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 3
+//OVE description:
+uniform float depth;
+
+
+//OVE end
+
+#define LINEAR_CURVE 0
+#define EXPONENTIAL_CURVE 1
+#define LOGARITHMIC_CURVE 2
+
+uniform sampler2D out_block_in;
+uniform sampler2D in_block_in;
+uniform bool out_block_in_enabled;
+uniform bool in_block_in_enabled;
+uniform int curve_in;
+
+/* animated from 0 to 1 */
+uniform float ove_tprog_all;
+
+in vec2 ove_texcoord;
+out vec4 frag_color;
+
+vec4 getFromColor( vec2 p)
+{
+  return texture( in_block_in, p);
+}
+
+vec4 getToColor( vec2 p)
+{
+  return texture( out_block_in, p);
+}
+
+float TransformCurve(float linear) {
+  if (curve_in == EXPONENTIAL_CURVE) {
+    return linear * linear;
+  } else if (curve_in == LOGARITHMIC_CURVE) {
+    return sqrt(linear);
+  } else {
+    return linear;
+  }
+}
+
+
+const vec4 black = vec4(0.0, 0.0, 0.0, 1.0);
+const vec2 boundMin = vec2(0.0, 0.0);
+const vec2 boundMax = vec2(1.0, 1.0);
+
+bool inBounds (vec2 p) {
+  return all(lessThan(boundMin, p)) &amp;&amp; all(lessThan(p, boundMax));
+}
+
+#define SCALE_FAC  0.8
+#define LIFT  0.04
+
+vec2 project (vec2 p) {
+  return vec2(p.x, - p.y) * vec2(1.0, SCALE_FAC) + vec2(0.0, 1.0 + SCALE_FAC + LIFT);
+}
+
+vec4 bgColor (vec2 p, vec2 pto) {
+  vec4 c = black;
+  pto = project(pto);
+  if (inBounds(pto)) {
+    c += mix(black, getToColor(pto), reflection * mix(0.0, 1.0, pto.y));
+  }
+  return c;
+}
+
+
+vec4 transition (vec2 p, float progress) {
+  vec2 pfr = vec2(-1.), pto = vec2(-1.);
+  float middleSlit = 2.0 * abs(p.x-0.5) - progress;
+  if (middleSlit &gt; 0.0) {
+    pfr = p + (p.x &gt; 0.5 ? -1.0 : 1.0) * vec2(0.5*progress, 0.0);
+    float d = 1.0/(1.0+perspective*progress*(1.0-middleSlit));
+    pfr.y -= d/2.;
+    pfr.y *= d;
+    pfr.y += d/2.;
+  }
+  float size = mix(1.0, depth, 1.-progress);
+  pto = (p + vec2(-0.5, -0.5)) * vec2(size, size) + vec2(0.5, 0.5);
+  if (inBounds(pfr)) {
+    return getFromColor(pfr);
+  }
+  else if (inBounds(pto)) {
+    return getToColor(pto);
+  }
+  else {
+    return bgColor(p, pto);
+  }
+}
+
+
+void main(void) {
+    frag_color = transition( ove_texcoord.xy, TransformCurve(1.0 - ove_tprog_all));
+}
+</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="issues">
+                <primary>
+                    <standard>
+                        <track>None</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="reflection">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.30000001192092896</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="perspective">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0.4000000059604645</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="depth">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>3</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="in_block_in" element="-1">
+                    <output>139844070934064</output>
+                </connection>
+                <connection input="out_block_in" element="-1">
+                    <output>139844070897280</output>
+                </connection>
+            </connections>
+            <context>
+                <node ptr="139844070934064">
+                    <x>-1</x>
+                    <y>0.5</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139844070897280">
+                    <x>-1</x>
+                    <y>-0.5</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139844071671712">
+                    <x>0</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <caches>
+                <audio>{bda5565f-f1b4-4208-aca7-d25f2b86d363}</audio>
+                <video>{6e938778-d731-4000-8123-4f3c9f755626}</video>
+                <thumb>{347419cb-d58b-4755-90e2-3887ce593594}</thumb>
+                <waveform>{101e3a86-9e81-4b61-9d63-34858b2d24df}</waveform>
+            </caches>
+            <custom/>
+        </node>
+        <node version="1" id="org.olivevideoeditor.Olive.clip" ptr="139844070934064">
+            <input id="buffer_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="enabled_in">
+                <primary>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="length_in">
+                <primary>
+                    <standard>
+                        <track>3/1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="media_in_in">
+                <primary>
+                    <standard>
+                        <track>1464/25</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="speed_in">
+                <primary>
+                    <standard>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="reverse_in">
+                <primary>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="maintain_audio_pitch_in">
+                <primary>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="autocache_in">
+                <primary>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="loop_in">
+                <primary>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="buffer_in" element="-1">
+                    <output>139844070972304</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="autocache_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="buffer_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="length_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="loop_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="maintain_audio_pitch_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="media_in_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="reverse_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="speed_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <context>
+                <node ptr="139844070934064">
+                    <x>0</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139844070972304">
+                    <x>-3</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139844070344432">
+                    <x>-4</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <caches>
+                <audio>{4ea91e8e-eb40-4632-b623-cb505d700e99}</audio>
+                <video>{4442a563-1038-4231-8e8f-f646e18182a6}</video>
+                <thumb>{dfcb55d6-4a92-4703-9c23-b940e6c2f2b0}</thumb>
+                <waveform>{c2cf55de-cdc2-4ac2-b5e5-d5a2b8f3dbf2}</waveform>
+            </caches>
+            <custom/>
+        </node>
+        <node version="1" id="org.olivevideoeditor.Olive.transform" ptr="139844070972304">
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="pos_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="rot_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="scale_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1</track>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="uniform_scale_in">
+                <primary>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="anchor_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="parent_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="autoscale_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="interpolation_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>2</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>139844070344432</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="anchor_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="autoscale_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="interpolation_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="parent_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="pos_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="rot_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="scale_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types>
+                        <type>10</type>
+                    </types>
+                    <index>-1</index>
+                    <tag>v:0</tag>
+                </hint>
+                <hint input="uniform_scale_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{02962bad-1bdd-4f4a-b1aa-52a9c6b1e02b}</audio>
+                <video>{e96b6919-a117-4e1e-bbcd-980ed961cd7d}</video>
+                <thumb>{d35b3d1e-a322-47d9-862d-9e268c944750}</thumb>
+                <waveform>{c18bc602-cd00-4895-8d78-2545644936e5}</waveform>
+            </caches>
+            <custom/>
+        </node>
+        <node version="1" id="org.olivevideoeditor.Olive.footage" ptr="139844070344432">
+            <label>Cockatiel of Australia a documentary [cIXpGanwn3E].mp4</label>
+            <input id="file_in">
+                <primary>
+                    <standard>
+                        <track>/media/angelo/Windows7_OS/ANGELO/temp/animals/Cockatiel of Australia a documentary [cIXpGanwn3E].mp4</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="video_param_in">
+                <primary>
+                    <standard>
+                        <track>
+                            <width>0</width>
+                            <height>0</height>
+                            <depth>0</depth>
+                            <timebase>0/1</timebase>
+                            <format>-1</format>
+                            <channelcount>0</channelcount>
+                            <pixelaspectratio>1/1</pixelaspectratio>
+                            <interlacing>0</interlacing>
+                            <divider>1</divider>
+                            <enabled>1</enabled>
+                            <x>0</x>
+                            <y>0</y>
+                            <streamindex>0</streamindex>
+                            <videotype>0</videotype>
+                            <framerate>0/1</framerate>
+                            <starttime>0</starttime>
+                            <duration>0</duration>
+                            <premultipliedalpha>0</premultipliedalpha>
+                            <colorspace></colorspace>
+                            <colorrange>0</colorrange>
+                        </track>
+                    </standard>
+                </primary>
+                <subelements count="1">
+                    <element>
+                        <standard>
+                            <track>
+                                <width>1920</width>
+                                <height>1080</height>
+                                <depth>0</depth>
+                                <timebase>1/12800</timebase>
+                                <format>0</format>
+                                <channelcount>4</channelcount>
+                                <pixelaspectratio>1/1</pixelaspectratio>
+                                <interlacing>0</interlacing>
+                                <divider>1</divider>
+                                <enabled>1</enabled>
+                                <x>0</x>
+                                <y>0</y>
+                                <streamindex>0</streamindex>
+                                <videotype>0</videotype>
+                                <framerate>25/1</framerate>
+                                <starttime>0</starttime>
+                                <duration>9392640</duration>
+                                <premultipliedalpha>0</premultipliedalpha>
+                                <colorspace></colorspace>
+                                <colorrange>0</colorrange>
+                            </track>
+                        </standard>
+                    </element>
+                </subelements>
+            </input>
+            <input id="audio_param_in">
+                <primary>
+                    <standard>
+                        <track>
+                            <samplerate>0</samplerate>
+                            <channellayout>0</channellayout>
+                            <format></format>
+                            <enabled>1</enabled>
+                            <streamindex>0</streamindex>
+                            <duration>0</duration>
+                            <timebase>0/1</timebase>
+                        </track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="subtitle_param_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <caches>
+                <audio>{754af03e-1da4-4df8-8ec3-edbee4aa4858}</audio>
+                <video>{e04de6b5-49d5-46a9-8d84-ede5b92810ef}</video>
+                <thumb>{1e585349-50fe-4c92-b58a-2355db3f8529}</thumb>
+                <waveform>{c94af9e1-7efe-4c11-a10c-86c3ffa97e64}</waveform>
+            </caches>
+            <custom>
+                <timestamp>1679167740000</timestamp>
+                <viewer>
+                    <workarea version="1">
+                        <enabled>1</enabled>
+                        <in>1414/25</in>
+                        <out>287/5</out>
+                    </workarea>
+                    <markers/>
+                </viewer>
+            </custom>
+        </node>
+        <node version="1" id="org.olivevideoeditor.Olive.clip" ptr="139844070897280">
+            <input id="buffer_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="enabled_in">
+                <primary>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="length_in">
+                <primary>
+                    <standard>
+                        <track>3/1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="media_in_in">
+                <primary>
+                    <standard>
+                        <track>917/6</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="speed_in">
+                <primary>
+                    <standard>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="reverse_in">
+                <primary>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="maintain_audio_pitch_in">
+                <primary>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="autocache_in">
+                <primary>
+                    <standard>
+                        <track>false</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="loop_in">
+                <primary>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="buffer_in" element="-1">
+                    <output>139844070935488</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="autocache_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="buffer_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="length_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="loop_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="maintain_audio_pitch_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="media_in_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="reverse_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="speed_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <context>
+                <node ptr="139844070897280">
+                    <x>0</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139844070323408">
+                    <x>-4</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+                <node ptr="139844070935488">
+                    <x>-3</x>
+                    <y>0</y>
+                    <expanded>0</expanded>
+                </node>
+            </context>
+            <caches>
+                <audio>{7a1dacf3-2c00-4bbc-83c6-05debb72e9fc}</audio>
+                <video>{de940535-20fc-4061-8665-68eb0d66e032}</video>
+                <thumb>{647643c1-a297-4d4d-a1c3-d516f4f76e84}</thumb>
+                <waveform>{19eff30f-a95d-41a3-8e56-1dd2a4a25c07}</waveform>
+            </caches>
+            <custom/>
+        </node>
+        <node version="1" id="org.olivevideoeditor.Olive.transform" ptr="139844070935488">
+            <input id="tex_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="pos_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="rot_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="scale_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>1.5206620175203427</track>
+                        <track>1</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="uniform_scale_in">
+                <primary>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="anchor_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="parent_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="autoscale_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>0</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="interpolation_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>2</track>
+                    </standard>
+                </primary>
+            </input>
+            <connections>
+                <connection input="tex_in" element="-1">
+                    <output>139844070323408</output>
+                </connection>
+            </connections>
+            <hints>
+                <hint input="anchor_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="autoscale_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="enabled_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="interpolation_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="parent_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="pos_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="rot_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="scale_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+                <hint input="tex_in" element="-1" version="1">
+                    <types>
+                        <type>10</type>
+                    </types>
+                    <index>-1</index>
+                    <tag>v:0</tag>
+                </hint>
+                <hint input="uniform_scale_in" element="-1" version="1">
+                    <types/>
+                    <index>-1</index>
+                    <tag></tag>
+                </hint>
+            </hints>
+            <caches>
+                <audio>{ae053b76-3a91-4e92-b8fd-6b0eea4a4bd1}</audio>
+                <video>{57e5401e-c4b7-4302-b463-a86f14c8123b}</video>
+                <thumb>{a9e2cb6c-3441-4b6f-b018-1a936dbc4503}</thumb>
+                <waveform>{5b1f0f29-341b-47b1-b80f-1c4c3c5fedcc}</waveform>
+            </caches>
+            <custom/>
+        </node>
+        <node version="1" id="org.olivevideoeditor.Olive.footage" ptr="139844070323408">
+            <label>Cheetah - Chase Compilation [xaV1_M2j200].mp4</label>
+            <input id="file_in">
+                <primary>
+                    <standard>
+                        <track>/media/angelo/Windows7_OS/ANGELO/temp/animals/Cheetah - Chase Compilation [xaV1_M2j200].mp4</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="enabled_in">
+                <primary>
+                    <keyframing>0</keyframing>
+                    <standard>
+                        <track>true</track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="video_param_in">
+                <primary>
+                    <standard>
+                        <track>
+                            <width>0</width>
+                            <height>0</height>
+                            <depth>0</depth>
+                            <timebase>0/1</timebase>
+                            <format>-1</format>
+                            <channelcount>0</channelcount>
+                            <pixelaspectratio>1/1</pixelaspectratio>
+                            <interlacing>0</interlacing>
+                            <divider>1</divider>
+                            <enabled>1</enabled>
+                            <x>0</x>
+                            <y>0</y>
+                            <streamindex>0</streamindex>
+                            <videotype>0</videotype>
+                            <framerate>0/1</framerate>
+                            <starttime>0</starttime>
+                            <duration>0</duration>
+                            <premultipliedalpha>0</premultipliedalpha>
+                            <colorspace></colorspace>
+                            <colorrange>0</colorrange>
+                        </track>
+                    </standard>
+                </primary>
+                <subelements count="1">
+                    <element>
+                        <standard>
+                            <track>
+                                <width>1280</width>
+                                <height>720</height>
+                                <depth>0</depth>
+                                <timebase>1/15360</timebase>
+                                <format>0</format>
+                                <channelcount>4</channelcount>
+                                <pixelaspectratio>1/1</pixelaspectratio>
+                                <interlacing>0</interlacing>
+                                <divider>1</divider>
+                                <enabled>1</enabled>
+                                <x>0</x>
+                                <y>0</y>
+                                <streamindex>0</streamindex>
+                                <videotype>0</videotype>
+                                <framerate>30/1</framerate>
+                                <starttime>0</starttime>
+                                <duration>4098560</duration>
+                                <premultipliedalpha>0</premultipliedalpha>
+                                <colorspace></colorspace>
+                                <colorrange>0</colorrange>
+                            </track>
+                        </standard>
+                    </element>
+                </subelements>
+            </input>
+            <input id="audio_param_in">
+                <primary>
+                    <standard>
+                        <track>
+                            <samplerate>0</samplerate>
+                            <channellayout>0</channellayout>
+                            <format></format>
+                            <enabled>1</enabled>
+                            <streamindex>0</streamindex>
+                            <duration>0</duration>
+                            <timebase>0/1</timebase>
+                        </track>
+                    </standard>
+                </primary>
+            </input>
+            <input id="subtitle_param_in">
+                <primary>
+                    <standard>
+                        <track></track>
+                    </standard>
+                </primary>
+            </input>
+            <caches>
+                <audio>{ac0a47d3-5788-4489-8374-d04e853c2b48}</audio>
+                <video>{dd3bbc2a-540b-42c9-9040-7c8a5d48faa9}</video>
+                <thumb>{2ff36aec-3d7d-4edf-b406-8495c0c21b51}</thumb>
+                <waveform>{2df38474-b3a9-42c7-a00b-dd571660d25e}</waveform>
+            </caches>
+            <custom>
+                <timestamp>1644715886000</timestamp>
+                <viewer>
+                    <workarea version="1">
+                        <enabled>1</enabled>
+                        <in>905/6</in>
+                        <out>947/6</out>
+                    </workarea>
+                    <markers/>
+                </viewer>
+            </custom>
+        </node>
+        <properties>
+            <node ptr="139844071671712">
+                <in>0/1</in>
+                <track>v:0</track>
+            </node>
+        </properties>
+    </timeline>
+</olive>
