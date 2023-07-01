@@ -529,7 +529,7 @@ This is an example of output:
 
 
 ## Transition
-Here we come to the second way to use GLSL transitions. If we have two strips and we apply a GLSL transition:
+Here we come to the second way to use GLSL shaders: transitions. If we have two strips and we apply a GLSL transition:
 
    ![base_glsl_transition](./shader/images/menu_transition.png)
 
