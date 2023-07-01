@@ -634,7 +634,7 @@ The uniform `curve_in` is used in function `TransformCurve` in order to modify t
 The definitions LINEAR_CURVE, EXPONENTIAL_CURVE and LOGARITHMIC_CURVE are fixed; they are related to the inputs in the combo box of the UI.
 
 ### Transition gallery
-The following transitions can generate a result similar to [this video](https://....). This is a collection of transitions ported from [GLSL Transitions site](https://github.com/gl-transitions/gl-transitions).
+The following transitions can generate a result similar to [this video](https://youtu.be/4Mhqkyk3eOk). This is a collection of transitions ported from [GLSL Transitions site](https://github.com/gl-transitions/gl-transitions).
 The credits for each transition are inside the project. If you download the XML in the following links,  you must paste in on the time-line (not on the node editor). The XML holds the information of the original clips connected to the transition, so you will have to replace with your own. Otherwise you can create the transition and paste the GLSL code only.
 
 Angular : [node](./shader/transition_nodes/Angular.xml)  -  [code](./shader/transition_nodes/Angular.frag)
