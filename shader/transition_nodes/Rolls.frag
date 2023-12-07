@@ -1,9 +1,7 @@
 #version 150
 //OVE shader_name: Rolls
-//OVE shader_description: 
-// Author: Mark Craig
+//OVE shader_description: by Mark Craig (License: MIT)
 // mrmcsoftware on github and youtube ( http://www.youtube.com/MrMcSoftware )
-// License: MIT
 
 // Rolls Transition by Mark Craig (Copyright (c) 2022)
 

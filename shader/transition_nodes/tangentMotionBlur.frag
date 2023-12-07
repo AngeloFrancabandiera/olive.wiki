@@ -1,9 +1,6 @@
 #version 150
 //OVE shader_name: Tang. Motion Blur
-//OVE shader_description:
-// License: MIT
-// Author: chenkai
-// ported from https://codertw.com/%E7%A8%8B%E5%BC%8F%E8%AA%9E%E8%A8%80/671116/
+//OVE shader_description: by chenkai (License: MIT)
 
 //OVE end
 

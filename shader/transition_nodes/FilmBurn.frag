@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Film Burn
-//OVE shader_description: 
-// author: Anastasia Dunbar
-// license: MIT
+//OVE shader_description: by Anastasia Dunbar (Licence MIT)
 
 
 //OVE name: Seed

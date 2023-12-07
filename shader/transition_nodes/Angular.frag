@@ -1,6 +1,6 @@
 #version 150
 //OVE shader_name: angular
-//OVE shader_description: 
+//OVE shader_description: by Fernando Kuteken (Licence MIT)
 
 //OVE name: Start Angle
 //OVE type: FLOAT
@@ -11,6 +11,14 @@
 //OVE description: angle in degrees where transition starts
 uniform float startingAngle;
 
+
+//OVE name: Blur
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0
+//OVE default: 1
+//OVE description: mask blur factor
+uniform float blur;
 
 
 //OVE end
@@ -66,7 +74,7 @@ vec4 transition (vec2 uv, float progress) {
   return mix(
     getFromColor(uv),
     getToColor(uv),
-    step(normalizedAngle, progress)
+    smoothstep(normalizedAngle - blur/10., normalizedAngle + blur/10., progress)
     );
 }
 

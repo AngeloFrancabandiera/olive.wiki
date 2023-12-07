@@ -1,6 +1,6 @@
 #version 150
 //OVE shader_name: Swap
-//OVE shader_description: 
+//OVE shader_description: by gre (Licence MIT)
 
 //OVE main_input_name: From
 uniform sampler2D tex_in;

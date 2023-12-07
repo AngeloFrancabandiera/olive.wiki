@@ -1,9 +1,6 @@
 #version 150
 //OVE shader_name: Grid Flip
-//OVE shader_description:
-// License: MIT
-// Author: TimDonselaar
-// ported by gre from https://gist.github.com/TimDonselaar/9bcd1c4b5934ba60087bdb55c2ea92e5
+//OVE shader_description: by TimDonselaar and gre (Licence MIT)
 
 
 //OVE name: Width

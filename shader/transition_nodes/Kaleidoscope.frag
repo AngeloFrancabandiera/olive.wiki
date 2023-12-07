@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Kaleidoscope
-//OVE shader_description: 
-// Author: nwoeanhinnogaehr
-// License: MIT
+//OVE shader_description: by nwoeanhinnogaehr (Licence MIT)
 
 //OVE name: Speed
 //OVE type: FLOAT

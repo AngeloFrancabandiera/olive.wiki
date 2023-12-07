@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Color Distance
-//OVE shader_description: 
-// License: MIT
-// Author: P-Seebauer
+//OVE shader_description: by gre (License: MIT)
 // ported by gre from https://gist.github.com/P-Seebauer/2a5fa2f77c883dd661f9
 
 //OVE name: Power

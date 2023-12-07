@@ -1,10 +1,6 @@
 #version 150
 //OVE shader_name: Mosaic
-//OVE shader_description: 
-
-// License: MIT
-// Author: Xaychru
-// ported by gre from https://gist.github.com/Xaychru/130bb7b7affedbda9df5
+//OVE shader_description: by Xaychru and gre (Licence MIT)
 
 
 //OVE name: End X

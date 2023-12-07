@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Water Drop
-//OVE shader_description:
-// author: Paweł Płóciennik
-// license: MIT
+//OVE shader_description: by Paweł Płóciennik (license: MIT)
 
 //OVE name: Amplitude
 //OVE type: FLOAT

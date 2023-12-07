@@ -1,10 +1,6 @@
 #version 150
 //OVE shader_name: Cross Hatch
-//OVE shader_description: 
-
-// License: MIT
-// Author: pthrasher
-// adapted by gre from https://gist.github.com/pthrasher/04fd9a7de4012cbb03f6
+//OVE shader_description: by pthrasher (License: MIT)
 
 
 //OVE name: Center

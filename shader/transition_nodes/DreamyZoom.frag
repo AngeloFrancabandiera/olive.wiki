@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Dreamy Zoom
-//OVE shader_description: 
-// Author: Zeh Fernando
-// License: MIT
+//OVE shader_description: by Zeh Fernando (Licence MIT) 
 
 
 //OVE name: Rotation (deg)

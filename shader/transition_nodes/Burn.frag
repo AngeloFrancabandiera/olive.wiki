@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: burn
-//OVE shader_description: 
-// author: gre
-// License: MIT
+//OVE shader_description: by gre (License: MIT)
 
 //OVE name: Color
 //OVE type: COLOR

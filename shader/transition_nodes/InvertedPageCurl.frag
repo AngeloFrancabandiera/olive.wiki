@@ -1,11 +1,6 @@
 #version 150
 //OVE shader_name: Inverted Page Curl
-//OVE shader_description:
-
-// author: Hewlett-Packard
-// license: BSD 3 Clause
-// Adapted by Sergey Kosarevsky from:
-// http://rectalogic.github.io/webvfx/examples_2transition-shader-pagecurl_8html-example.html
+//OVE shader_description: by Hewlett-Packard / Sergey Kosarevsky (Licence BSD 3 Clause)
 
 
 //OVE end

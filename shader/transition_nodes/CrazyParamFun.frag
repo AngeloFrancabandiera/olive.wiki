@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Crazy Parametric Fun
-//OVE shader_description: 
-// Author: mandubian
-// License: MIT
+//OVE shader_description: by mandubian (License: MIT)
 
 
 //OVE name: A

@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Wind
-//OVE shader_description: 
-// Author: gre
-// License: MIT
+//OVE shader_description: by gre (Licence MIT)
 
 //OVE name: Size
 //OVE type: FLOAT

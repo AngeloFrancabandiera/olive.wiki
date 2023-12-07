@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Butterfly Wave Scrawler
-//OVE shader_description: 
-// Author: mandubian
-// License: MIT
+//OVE shader_description: by mandubian (License: MIT)
 
 //OVE name: Amplitude
 //OVE type: FLOAT

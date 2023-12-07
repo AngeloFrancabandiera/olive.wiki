@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Cross Warp
-//OVE shader_description: 
-// Author: Eke Péter <peterekepeter@gmail.com>
-// License: MIT
+//OVE shader_description: by Eke Péter <peterekepeter@gmail.com> (License: MIT)
 
 
 //OVE end

@@ -1,6 +1,6 @@
 #version 150
 //OVE shader_name: book-flip
-//OVE shader_description: 
+//OVE shader_description: by hong (Licence MIT)
 
 // Author: hong
 // License: MIT

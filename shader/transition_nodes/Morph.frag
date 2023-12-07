@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Morph
-//OVE shader_description: 
-// Author: paniq
-// License: MIT
+//OVE shader_description: by paniq (Licence MIT)
 
 
 //OVE name: Strength

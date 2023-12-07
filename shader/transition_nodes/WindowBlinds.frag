@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Window blinds
-//OVE shader_description: 
-// Author: Fabien Benetou
-// License: MIT
+//OVE shader_description: by Fabien Benetou (Licence MIT)
 
 //OVE end
 

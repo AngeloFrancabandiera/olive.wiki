@@ -1,9 +1,7 @@
 #version 150
 //OVE shader_name: Polka Dots Curtain
-//OVE shader_description: 
+//OVE shader_description: by bobylito (Licence MIT)
 
-// author: bobylito
-// license: MIT
 
 //OVE name: Dot number
 //OVE type: FLOAT

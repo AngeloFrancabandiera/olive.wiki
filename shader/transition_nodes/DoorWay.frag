@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Door way
-//OVE shader_description:
-// author: gre
-// License: MIT
+//OVE shader_description: by gre (Licence MIT)
 
 
 //OVE name: Reflection

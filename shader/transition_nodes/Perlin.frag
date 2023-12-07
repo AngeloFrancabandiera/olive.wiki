@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Perlin
-//OVE shader_description: 
-// Author: Rich Harris
-// License: MIT
+//OVE shader_description: by Rich Harris (Licence MIT)
 
 
 //OVE name: Scale

@@ -1,9 +1,6 @@
 #version 150
 //OVE shader_name: Cross Zoom
-//OVE shader_description: 
-// License: MIT
-// Author: rectalogic
-// ported by gre from https://gist.github.com/rectalogic/b86b90161503a0023231
+//OVE shader_description: by rectalogic and gre (License: MIT)
 
 // Converted from https://github.com/rectalogic/rendermix-basic-effects/blob/master/assets/com/rendermix/CrossZoom/CrossZoom.frag
 // Which is based on https://github.com/evanw/glfx.js/blob/master/src/filters/blur/zoomblur.js

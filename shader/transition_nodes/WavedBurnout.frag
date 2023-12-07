@@ -1,9 +1,6 @@
 #version 150
 //OVE shader_name: Waved Burn Out
-//OVE shader_description: 
-// License: MIT
-// Author: pthrasher
-// adapted by gre from https://gist.github.com/pthrasher/8e6226b215548ba12734
+//OVE shader_description: by pthrasher and gre (Licence MIT)
 
 
 //OVE name: Smoothness

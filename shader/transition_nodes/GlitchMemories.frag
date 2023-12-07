@@ -1,9 +1,6 @@
 #version 150
 //OVE shader_name: Glitch Memories
-//OVE shader_description: 
-// author: Gunnar Roth
-// based on work from natewave
-// license: MIT
+//OVE shader_description: by Gunnar Roth and natewave (license: MIT)
 
 //OVE end
 

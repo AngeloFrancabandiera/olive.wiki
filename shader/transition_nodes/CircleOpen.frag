@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: Circle Open
-//OVE shader_description: 
-// author: gre
-// License: MIT
+//OVE shader_description: by gre (License: MIT)
 
 
 //OVE name: Smoothness
@@ -29,6 +27,15 @@ uniform bool opening;
 //OVE description:
 uniform vec2 center;
 
+//OVE name: Aspect ratio
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.1
+//OVE max: 10.0
+//OVE default: 1.0
+//OVE description: 
+uniform float aspect_ratio; 
+
 //OVE end
 
 #define LINEAR_CURVE 0
@@ -40,6 +47,8 @@ uniform sampler2D in_block_in;
 uniform bool out_block_in_enabled;
 uniform bool in_block_in_enabled;
 uniform int curve_in;
+
+uniform vec2 resolution_in;
 
 /* animated from 0 to 1 */
 uniform float ove_tprog_all;
@@ -70,9 +79,13 @@ float TransformCurve(float linear) {
 
 const float SQRT_2 = 1.414213562373;
 
+vec2 fix_as( vec2 point) {
+    return vec2( point.x*aspect_ratio*resolution_in.x/resolution_in.y, point.y);
+}
+
 vec4 transition (vec2 uv, float progress) {
   float x = opening ? progress : 1.-progress;
-  float m = smoothstep(-smoothness, 0.0, SQRT_2*distance(center, uv) - x*(1.+smoothness));
+  float m = smoothstep(-smoothness, 0.0, SQRT_2*distance(fix_as(center), fix_as(uv)) - x*(1.+smoothness));
   return mix(getFromColor(uv), getToColor(uv), opening ? 1.-m : m);
 }
 

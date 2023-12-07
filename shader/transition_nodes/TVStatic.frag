@@ -1,8 +1,6 @@
 #version 150
 //OVE shader_name: TV static
-//OVE shader_description: 
-// author: Brandon Anzaldi
-// license: MIT
+//OVE shader_description: by Brandon Anzaldi (Licence MIT)
 
 
 //OVE name: Offset
