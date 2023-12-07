@@ -641,101 +641,197 @@ Angular : [node](./shader/transition_nodes/Angular.xml)  -  [code](./shader/tran
 
  [Angular](./shader/transition_nodes/Angular.frag)
  [Book flip](./shader/transition_nodes/Bookflip.frag)
+
  [Bounce in](./shader/transition_nodes/bounce_in.frag)
+
  [Bounce out](./shader/transition_nodes/bounce_out.frag)
+
  [Bow tie horizontal](./shader/transition_nodes/BowTieHorizontal.frag)
+
  [Bow tie vertical](./shader/transition_nodes/BowTieVertical.frag)
+
  [Bow tie with params](./shader/transition_nodes/BowTieWithParams.frag)
+
  [Burn](./shader/transition_nodes/Burn.frag)
+
  [Butterfly wave scrawler](./shader/transition_nodes/ButterflyWaveScrawler.frag)
+
  [Cannabis leaf in](./shader/transition_nodes/CannabisLeafIn.frag)
+
  [Cannabis leaf out](./shader/transition_nodes/CannabisLeafOut.frag)
+
  [Circle](./shader/transition_nodes/Circle.frag)
+
  [Circle crop](./shader/transition_nodes/CircleCrop.frag)
+
  [Circle open](./shader/transition_nodes/CircleOpen.frag)
+
  [Color phase](./shader/transition_nodes/ColorPhase.frag)
+
  [Colour distance](./shader/transition_nodes/ColourDistance.frag)
+
  [Coord from in](./shader/transition_nodes/CoordFromIn.frag)
+
  [Crazy parametric fun](./shader/transition_nodes/CrazyParamFun.frag)
+
  [Cross hatch](./shader/transition_nodes/CrossHatch.frag)
+
  [Cross warp](./shader/transition_nodes/CrossWarp.frag)
+
  [Cross zoom](./shader/transition_nodes/CrossZoom.frag)
+
  [Cube](./shader/transition_nodes/Cube.frag)
+
  [Directional](./shader/transition_nodes/directional.frag)
+
  [Directional ease](./shader/transition_nodes/DirectionalEase.frag)
+
  [Directional scaled](./shader/transition_nodes/DirectionalScaled.frag)
+
  [Directional warp](./shader/transition_nodes/DirectionalWarp.frag)
+
  [Directional wipe](./shader/transition_nodes/DirectionalWipe.frag)
+
  [Displacement](./shader/transition_nodes/Displacement.frag)
+
  [Doom screen](./shader/transition_nodes/DoomScreen.frag)
+
  [Door way](./shader/transition_nodes/DoorWay.frag)
+
  [Dreamy](./shader/transition_nodes/Dreamy.frag)
+
  [Dreamy zoom](./shader/transition_nodes/DreamyZoom.frag)
+
  [Edge transition](./shader/transition_nodes/EdgeTransition.frag)
+
  [Fade](./shader/transition_nodes/Fade.frag)
+
  [Fade color](./shader/transition_nodes/FadeColor.frag)
+
  [Fade gray-scale](./shader/transition_nodes/FadeGrayScale.frag)
+
  [Film burn](./shader/transition_nodes/FilmBurn.frag)
+
  [Fly eye](./shader/transition_nodes/FlyEye.frag)
+
  [Glitch displace](./shader/transition_nodes/GlitchDisplace.frag)
+
  [Glitch memories](./shader/transition_nodes/GlitchMemories.frag)
+
  [Grid flip](./shader/transition_nodes/GridFlip.frag)
+
  [Heart](./shader/transition_nodes/Heart.frag)
+
  [Hexagonalize](./shader/transition_nodes/Hexagonalize.frag)
+
  [Horizontal close](./shader/transition_nodes/HorizontalClose.frag)
+
  [Horizontal open](./shader/transition_nodes/HorizontalOpen.frag)
+
  [Inverted page curl](./shader/transition_nodes/InvertedPageCurl.frag)
+
  [Kaleidoscope](./shader/transition_nodes/Kaleidoscope.frag)
+
  [Left right](./shader/transition_nodes/LeftRight.frag)
+
  [Linear blur](./shader/transition_nodes/LinearBlur.frag)
+
  [Luma](./shader/transition_nodes/Luma.frag)
+
  [Luminance melt](./shader/transition_nodes/LuminanceMelt.frag)
+
  [Morph](./shader/transition_nodes/Morph.frag)
+
  [Mosaic](./shader/transition_nodes/Mosaic.frag)
+
  [Multiply blend](./shader/transition_nodes/MultiplyBlend.frag)
+
  [Overexposure](./shader/transition_nodes/Overexposure.frag)
+
  [Perlin](./shader/transition_nodes/Perlin.frag)
+
  [Pin wheel](./shader/transition_nodes/PinWheel.frag)
+
  [Pixelize](./shader/transition_nodes/Pixelize.frag)
+
  [Polar function](./shader/transition_nodes/PolarFunction.frag)
+
  [Polka dots curtain](./shader/transition_nodes/PolkaDotsCurtain.frag)
+
  [Power-Kaleido](./shader/transition_nodes/PowerKaleido.frag)
+
  [Push](./shader/transition_nodes/Push.frag)
+
  [Radial](./shader/transition_nodes/Radial.frag)
+
  [Random xoise X](./shader/transition_nodes/RandomNoiseX.frag)
+
  [Random squares](./shader/transition_nodes/RandomSquares.frag)
+
  [Rectangle](./shader/transition_nodes/Rectangle.frag)
+
  [Rectangle crop](./shader/transition_nodes/RectangleCrop.frag)
+
  [Ripple](./shader/transition_nodes/Ripple.frag)
+
  [Rolls](./shader/transition_nodes/Rolls.frag)
+
  [Rotate scale fade](./shader/transition_nodes/RotateScaleFade.frag)
+
  [Rotate scale vanish](./shader/transition_nodes/RotateScaleVanish.frag)
+
  [Rotate transition](./shader/transition_nodes/RotateTransition.frag)
+
  [Scale in](./shader/transition_nodes/ScaleIn.frag)
+
  [Simple zoom](./shader/transition_nodes/SimpleZoom.frag)
+
  [Simple zoom out](./shader/transition_nodes/SimpleZoomOut.frag)
+
  [Slides](./shader/transition_nodes/Slides.frag)
+
  [Square wire](./shader/transition_nodes/SquareWire.frag)
+
  [Squeeze](./shader/transition_nodes/Squeeze.frag)
+
  [Static wipe](./shader/transition_nodes/StaticWipe.frag)
+
  [Stereo viewer](./shader/transition_nodes/StereoViewer.frag)
+
  [Swap](./shader/transition_nodes/Swap.frag)
+
  [Swirl](./shader/transition_nodes/Swirl.frag)
+
  [tangent motion blur](./shader/transition_nodes/tangentMotionBlur.frag)
+
  [Top-bottom](./shader/transition_nodes/TopBottom.frag)
+
  [TV static](./shader/transition_nodes/TVStatic.frag)
+
  [Undulating burn-out](./shader/transition_nodes/UndulatingBurnOut.frag)
+
  [Vertical close](./shader/transition_nodes/VerticalClose.frag)
+
  [Vertical open](./shader/transition_nodes/VerticalOpen.frag)
+
  [Water drop](./shader/transition_nodes/WaterDrop.frag)
+
  [Waved burn-out](./shader/transition_nodes/WavedBurnout.frag)
+
  [Wind](./shader/transition_nodes/Wind.frag)
+
  [Window blinds](./shader/transition_nodes/WindowBlinds.frag)
+
  [Window slides](./shader/transition_nodes/WindowSlides.frag)
+
  [Wipe](./shader/transition_nodes/Wipe.frag)
+
  [X-Axis translation](./shader/transition_nodes/XAxisTranslation.frag)
+ 
  [Zoom-in circle](./shader/transition_nodes/ZoomInCircle.frag)
+ 
  [Zoom left wipe](./shader/transition_nodes/ZoomLeftWipe.frag)
+ 
  [Zoom right wipe](./shader/transition_nodes/ZoomRightWipe.frag)
 
 
