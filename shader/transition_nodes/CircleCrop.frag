@@ -15,7 +15,17 @@ uniform vec4 bgcolor; // = vec4(0.0, 0.0, 0.0, 1.0)
 //OVE max: 10.0
 //OVE default: 1.0
 //OVE description: 
-uniform float aspect_ratio; 
+uniform float aspect_ratio;
+
+//OVE name: Smoothness
+//OVE type: FLOAT
+//OVE flag: NOT_CONNECTABLE
+//OVE min: 0.0
+//OVE max: 1.0
+//OVE default: 0.1
+//OVE description: 
+uniform float smoothness;
+
 
 //OVE end
 
@@ -71,7 +81,7 @@ vec4 transition (vec2 uv, float progress) {
   return mix(
     progress < 0.5 ? getFromColor(uv) : getToColor(uv),
     bgcolor,
-    step(s, dist)
+    smoothstep(s-smoothness, s+smoothness , dist)
   );
 }
 

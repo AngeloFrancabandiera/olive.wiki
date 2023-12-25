@@ -2,15 +2,16 @@
 //OVE shader_name: Heart
 //OVE shader_description: by gre (License: MIT)
 
+
 //OVE name: Center
 //OVE type: POINT
 //OVE shape: SQUARE
-//OVE default: (0.5, 0.4)
-//OVE color: RGBA(1,1,0,1)
+//OVE default: (0.4, 0.2)
 //OVE description: 
-uniform vec2 center_in;
+uniform vec2 heart_center;
 
-//OVE end
+
+//OVE end 
 
 #define LINEAR_CURVE 0
 #define EXPONENTIAL_CURVE 1
@@ -63,7 +64,7 @@ vec4 transition (vec2 uv) {
   return mix(
     getFromColor(uv),
     getToColor(uv),
-    inHeart(uv, center_in, progress)
+    inHeart(uv, heart_center, progress)
   );
 }
 

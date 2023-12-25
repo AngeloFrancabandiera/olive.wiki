@@ -31,6 +31,9 @@ uniform bool out_block_in_enabled;
 uniform bool in_block_in_enabled;
 uniform int curve_in;
 
+uniform vec2 resolution_in;
+#define ratio (resolution_in.x / resolution_in.y)
+
 /* animated from 0 to 1 */
 uniform float ove_tprog_all;
 

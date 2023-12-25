@@ -26,6 +26,9 @@ uniform float scale;
 #define EXPONENTIAL_CURVE 1
 #define LOGARITHMIC_CURVE 2
 
+uniform vec2 resolution_in;
+#define ratio (resolution_in.x / resolution_in.y)
+
 uniform sampler2D out_block_in;
 uniform sampler2D in_block_in;
 uniform bool out_block_in_enabled;

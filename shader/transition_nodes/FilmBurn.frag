@@ -51,8 +51,6 @@ float TransformCurve(float linear) {
 }
 
 
-float progress;
-
 float sigmoid(float x, float a) {
     float b = pow(x*2.,a)/2.;
     if (x > .5) {
@@ -77,14 +75,14 @@ float smooth_random(vec2 co, float shft) {
     return smooth_mix(smooth_mix(random(floor(co),shft),random(floor(co+vec2(1.,0.)),shft),fract(co.x)),smooth_mix(random(floor(co+vec2(0.,1.)),shft),random(floor(co+vec2(1.,1.)),shft),fract(co.x)),fract(co.y));
 }
 vec4 texture(vec2 p) {
-    return mix(getFromColor(p), getToColor(p), sigmoid(progress,10.));
+    return mix(getToColor(p), getFromColor(p), sigmoid(ove_tprog_all,10.));
 }
 
 #define pi 3.14159265358979323
 #define clamps(x) clamp(x,0.,1.)
 #define repeats  50.
 
-vec4 transition(vec2 p) {
+vec4 transition(vec2 p, float progress) {
   vec3 f = vec3(0.);
   for (float i = 0.; i < 13.; i++) {
     f += sin(((p.x*rand(i)*6.)+(progress*8.))+rand(i+1.43))*sin(((p.y*rand(i+4.4)*6.)+(progress*6.))+rand(i+2.4));
@@ -113,6 +111,6 @@ vec4 transition(vec2 p) {
 }
 
 void main(void) {
-  progress = TransformCurve(1.0 - ove_tprog_all);
+  float progress = TransformCurve(1.0 - ove_tprog_all);
   frag_color = transition( ove_texcoord.xy, progress);
 }

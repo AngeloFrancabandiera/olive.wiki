@@ -52,7 +52,7 @@ float TransformCurve(float linear) {
 
 // Pseudo-random noise function
 // http://byteblacksmith.com/improvements-to-the-canonical-one-liner-glsl-rand-for-opengl-es-2-0/
-highp float noise(vec2 co)
+highp float noise(vec2 co, float progress)
 {
   highp float a = 12.9898;
   highp float b = 78.233;
@@ -68,7 +68,7 @@ vec4 transition(vec2 p, float progress) {
   } else if (progress > (1.0 - offset)) {
     return getToColor(p);
   } else {
-    return vec4(vec3(noise(p)), 1.0);
+    return vec4(vec3(noise(p, progress)), 1.0);
   }
 }
 

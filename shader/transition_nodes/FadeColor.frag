@@ -8,7 +8,7 @@
 //OVE description: 
 uniform vec4 color;
 
-//OVE name: my float
+//OVE name: Color Phase
 //OVE type: FLOAT
 //OVE flag: NOT_CONNECTABLE
 //OVE min: 0.0
